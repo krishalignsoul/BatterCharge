@@ -1,35 +1,9 @@
 
-# Dependencies
-node_modules/
+# Ignore everything in the root directory
+/*
 
-# Next.js
-.next/
-out/
-build/
+# Allow the frontend folder
+!/frontend/
 
-# Environment variables
-.env
-.env.*
-!.env.example
-
-# Logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# macOS files
-.DS_Store
-
-# Testing
-coverage/
-
-# Vercel
-.vercel/
-
-# TypeScript
-*.tsbuildinfo
-next-env.d.ts
-
-# Private keys
-*.pem
+# Allow the main gitignore file
+!/.gitignore
