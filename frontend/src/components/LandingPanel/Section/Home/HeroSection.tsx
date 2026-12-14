@@ -1,123 +1,115 @@
-"use client";
-
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { LANDING_ROUTES } from "@/constants";
+import { ArrowRight } from "lucide-react";
+import { HERO_SECTION_DATA, LANDING_ROUTES } from "@/constants";
 
 export function HeroSection() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    let rafId = 0;
-    let curProgress = 0;
-    let curTime = 0;
-
-    const tick = () => {
-      const track = trackRef.current;
-      const video = videoRef.current;
-
-      if (track) {
-        const rect = track.getBoundingClientRect();
-        const scrollable = rect.height - window.innerHeight;
-        const targetProgress =
-          scrollable > 0
-            ? Math.min(Math.max(-rect.top / scrollable, 0), 1)
-            : 0;
-
-        curProgress += (targetProgress - curProgress) * 0.14;
-        setProgress(curProgress);
-
-        if (video && Number.isFinite(video.duration) && video.duration > 0) {
-          // Stop before the mid-video crossfade/flip (~3.4s) so the car keeps the same direction
-          const cleanEnd = Math.min(video.duration - 1 / 60, 3.15);
-          const targetTime = curProgress * cleanEnd;
-          curTime += (targetTime - curTime) * 0.18;
-
-          if (!video.seeking && Math.abs(video.currentTime - curTime) > 1 / 60) {
-            video.currentTime = Math.max(0, curTime);
-          }
-        }
-      }
-
-      rafId = requestAnimationFrame(tick);
-    };
-
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, []);
-
-  const heroOpacity = Math.max(1 - progress * 1.85, 0);
-  const heroTranslateY = progress * -36;
-  const calloutProgress = Math.min(Math.max((progress - 0.62) / 0.25, 0), 1);
-
   return (
-    <section className="relative bg-[#101F2B]">
-      <div ref={trackRef} className="relative h-[300vh]">
-        <div className="sticky top-0 h-screen w-full overflow-hidden">
-          {/* Full-Bleed Scroll-Scrubbed Highway EV Video */}
-          <video
-            ref={videoRef}
-            src="/videos/hero-ev-highway.mp4"
-            muted
-            playsInline
-            preload="auto"
-            className="absolute inset-0 h-full w-full object-cover object-center"
-          />
+    <section className="relative overflow-hidden bg-transparent py-16 sm:py-24 lg:py-28">
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-8 lg:grid-cols-12">
+        {/* Left: Content Header */}
+        <div className="relative z-20 lg:col-span-7">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#101F2B]/15 bg-[#DCE7E3]/55 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#101F2B]">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#77B028]" />
+            {HERO_SECTION_DATA.badge}
+          </span>
 
-          {/* Subtle Top Sky Gradient Scrim for Crisp Text Legibility */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[58%] bg-gradient-to-b from-[#101F2B]/75 via-[#101F2B]/35 to-transparent"
-          />
+          <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#101F2B] sm:text-5xl lg:text-6xl">
+            {HERO_SECTION_DATA.titleLead}{" "}
+            <span className="text-[#77B028]">
+              {HERO_SECTION_DATA.titleAccent}
+            </span>
+          </h1>
 
-          {/* Hero Content Overlay Centered in Upper Sky Area */}
-          <div
-            style={{
-              opacity: heroOpacity,
-              transform: `translate3d(0, ${heroTranslateY}px, 0)`,
-            }}
-            className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 pt-16 text-center sm:px-8 sm:pt-24"
-          >
-            <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-[-0.03em] text-[#F7F9F5] drop-shadow-sm sm:text-6xl">
-              Power every journey across India
-            </h1>
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#263D47]/85 sm:text-lg">
+            {HERO_SECTION_DATA.subtitle}
+          </p>
 
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#DCE7E3] sm:text-base">
-              One connected network for finding, charging and paying — plus the
-              software and hardware to run your own charging business.
-            </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+            <Link
+              href={LANDING_ROUTES.HOW_IT_WORKS}
+              className="group inline-flex items-center gap-2 rounded-full bg-[#101F2B] px-6 py-3.5 text-xs font-semibold text-[#F7F9F5] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#263D47] sm:text-sm"
+            >
+              {HERO_SECTION_DATA.primaryCtaLabel}
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
-              <Link
-                href={LANDING_ROUTES.HOW_IT_WORKS}
-                className="inline-flex items-center gap-2 rounded-full bg-[#F7F9F5] px-6 py-3 text-xs font-semibold text-[#101F2B] shadow-md transition-transform duration-300 hover:-translate-y-0.5 hover:bg-[#DCE7E3] sm:text-sm"
-              >
-                Download the app
-              </Link>
-
-              <Link
-                href="#cta"
-                className="inline-flex items-center rounded-full border border-[#F7F9F5]/35 bg-[#101F2B]/40 px-6 py-3 text-xs font-semibold text-[#F7F9F5] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#101F2B]/65 sm:text-sm"
-              >
-                Talk to an expert
-              </Link>
-            </div>
+            <Link
+              href="#cta"
+              className="inline-flex items-center rounded-full border border-[#101F2B]/20 bg-[#F7F9F5] px-6 py-3.5 text-xs font-semibold text-[#101F2B] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#77B028] hover:text-[#77B028] sm:text-sm"
+            >
+              {HERO_SECTION_DATA.secondaryCtaLabel}
+            </Link>
           </div>
 
-          {/* Arrival Callout Pill Revealed as the EV Reaches the Station */}
-          <div
-            style={{
-              opacity: calloutProgress,
-              transform: `translate3d(0, ${(1 - calloutProgress) * 18}px, 0)`,
-            }}
-            className="pointer-events-none absolute inset-x-0 bottom-10 z-10 flex justify-center px-4"
-          >
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#DCE7E3]/30 bg-[#101F2B]/80 px-5 py-2.5 text-xs font-semibold text-[#F7F9F5] shadow-lg backdrop-blur-md sm:text-sm">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#77B028]" />
-              Fast, seamless charging at every stop
-            </div>
+          <p className="mt-6 text-xs font-medium text-[#263D47]/70">
+            {HERO_SECTION_DATA.networksNote}
+          </p>
+        </div>
+
+        {/* Right: EV Charger Only */}
+        <div className="relative flex items-center justify-center lg:col-span-5">
+          <div className="relative z-10 w-full max-w-[340px] sm:max-w-[390px]">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-3 left-1/2 h-7 w-[82%] -translate-x-1/2 rounded-full bg-[#101F2B]/20 blur-lg"
+            />
+            <Image
+              src={HERO_SECTION_DATA.chargerImageSrc}
+              alt={HERO_SECTION_DATA.chargerImageAlt}
+              width={534}
+              height={800}
+              priority
+              className="relative z-10 mx-auto h-auto w-full object-contain drop-shadow-[0_18px_28px_rgba(16,31,43,0.16)]"
+            />
+            {/* Cabinet Bezel Occluder (z-[17]): hides wire start behind upper-left cabinet edge */}
+            <Image
+              src={HERO_SECTION_DATA.chargerImageSrc}
+              alt=""
+              aria-hidden="true"
+              width={534}
+              height={800}
+              priority
+              style={{ clipPath: "inset(21% 88% 71% 9.8%)" }}
+              className="pointer-events-none absolute inset-0 z-[17] mx-auto h-auto w-full object-contain"
+            />
+            {/* Localized Socket Recess & Contact Shadow (fades out as gun detaches) */}
+            <span
+              aria-hidden="true"
+              data-charging-layer="docked-shadow"
+              className="pointer-events-none absolute left-[14.2%] top-[54.2%] z-[17] h-[7.8%] w-[8.6%] rounded-full bg-[#0C0E10]/95 blur-[1.5px]"
+            />
+            {/* Visual State 1: Docked Left Gun (matches right-side gun at 0% scroll) */}
+            <Image
+              src="/images/docked-gun.png"
+              alt=""
+              aria-hidden="true"
+              data-charging-layer="docked-gun"
+              width={1024}
+              height={1024}
+              priority
+              className="pointer-events-none absolute left-[7.2%] top-[52.8%] z-[18] aspect-square w-[19%] object-contain brightness-[0.9] contrast-[1.06] drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)]"
+            />
+            {/* Anchor 1 (tweakable): Cable Exit Behind Upper-Left Cabinet Edge */}
+            <div
+              id="station-cable-anchor"
+              data-cable-anchor=""
+              data-charging-anchor="station-cable"
+              aria-hidden="true"
+              className="pointer-events-none absolute left-[11.2%] top-[24.5%] z-20 h-2 w-2 -translate-x-1/2 -translate-y-1/2"
+            />
+            {/* Docked Gun Cable Boot Anchor (0% resting cable endpoint) */}
+            <span
+              data-charging-anchor="docked-cable"
+              aria-hidden="true"
+              className="pointer-events-none absolute left-[13.1%] top-[61.4%] z-20 h-2 w-2 -translate-x-1/2 -translate-y-1/2"
+            />
+            {/* Anchor 2 (tweakable): Left Gun Socket Docked Position */}
+            <div
+              data-charging-anchor="gun-holster"
+              aria-hidden="true"
+              className="pointer-events-none absolute left-[22.8%] top-[58.5%] z-20 h-2 w-2 -translate-x-1/2 -translate-y-1/2"
+            />
           </div>
         </div>
       </div>

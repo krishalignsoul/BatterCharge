@@ -30,6 +30,18 @@ export const HERO_DATA = {
   playStoreLabel: "Google Play",
 } as const;
 
+export const HERO_DATA_BACKUP = {
+  titleLine1: "Power every journey across India",
+  subtitle:
+    "One connected network for finding, charging and paying — plus the software and hardware to run your own charging business.",
+  primaryCtaLabel: "Download the app",
+  secondaryCtaLabel: "Talk to an expert",
+  arrivalCallout: "Fast, seamless charging at every stop",
+  videoSrc: "/videos/hero-ev-highway.mp4",
+  appStoreLabel: "App Store",
+  playStoreLabel: "Google Play",
+} as const;
+
 export const IMPACT_DATA = {
   headline: "Faster charging for every EV driver",
   subtitle:

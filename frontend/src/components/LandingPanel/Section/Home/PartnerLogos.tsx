@@ -153,8 +153,11 @@ export function PartnerLogos() {
       aria-label="Charging network partners"
       className="overflow-hidden border-t border-[#101F2B]/10 bg-[#F7F9F5] py-16 sm:py-20"
     >
-      <RevealOnScroll className="relative mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="mx-auto mb-10 max-w-2xl text-center">
+      <RevealOnScroll className="relative z-20 mx-auto max-w-7xl px-4 sm:px-8">
+        <div
+          data-charging-anchor="ev-ready-heading"
+          className="mx-auto mb-10 max-w-2xl text-center"
+        >
           <h2 className="text-3xl font-normal tracking-[-0.02em] text-[#101F2B] sm:text-5xl sm:leading-[1.15]">
             {PARTNER_HEADER.line1}
             <span className="block">
@@ -168,9 +171,17 @@ export function PartnerLogos() {
             {PARTNER_HEADER.subtitle}
           </p>
         </div>
-
-        <LogoCloud logos={visibleLogos} />
       </RevealOnScroll>
+
+      {/* Only the 3x6 logo grid sits above the z-[15]/z-[16] charging wire & gun */}
+      <div
+        data-charging-anchor="partner-grid"
+        className="relative z-20 mx-auto max-w-7xl px-4 sm:px-8"
+      >
+        <div className="bg-[#F7F9F5]">
+          <LogoCloud logos={visibleLogos} />
+        </div>
+      </div>
     </section>
   );
 }
