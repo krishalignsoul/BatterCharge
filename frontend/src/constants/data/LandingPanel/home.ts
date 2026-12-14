@@ -1,8 +1,10 @@
 import type {
+  AppFeatureChip,
   FaqItem,
   FeatureStep,
   FooterColumn,
   NavItem,
+  ReviewItem,
   StatItem,
 } from "./landing.types";
 import { LANDING_ROUTES } from "@/constants/routes";
@@ -14,35 +16,139 @@ export const BRAND = {
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "Features", href: LANDING_ROUTES.FEATURES },
-  { label: "Network", href: LANDING_ROUTES.NETWORK, badge: "New" },
-  { label: "Map", href: LANDING_ROUTES.NETWORK },
-  { label: "About", href: LANDING_ROUTES.HOW_IT_WORKS },
+  { label: "How It Works", href: LANDING_ROUTES.HOW_IT_WORKS },
+  { label: "Features", href: LANDING_ROUTES.FEATURES, badge: "New" },
+  { label: "Reviews", href: LANDING_ROUTES.REVIEWS },
+  { label: "Get App", href: LANDING_ROUTES.DOWNLOAD },
 ];
 
 export const HERO_DATA = {
-  titleLine1: "Still charging one car with",
-  titleAccent: "6 different apps?",
-  subtitle: "Every new charger shouldn't need another app.",
+  titleLine1: "Power every journey across India",
+  subtitle:
+    "One connected network for finding, charging and paying — plus the software and hardware to run your own charging business.",
   appStoreLabel: "App Store",
   playStoreLabel: "Google Play",
 } as const;
 
-export const SHOWCASE_DATA = {
-  headingDark: "All Your EV Charging,",
-  headingAccent: "Simplified and Connected.",
+export const IMPACT_DATA = {
+  headline: "Faster charging for every EV driver",
   subtitle:
-    "Find an available charger, plan a trip and pay directly by UPI across networks, anywhere in India.",
-  liveStats: [
-    { value: "40+", label: "Networks Connected" },
-    { value: "25,000+", label: "Charging Stations" },
-    { value: "1,200+", label: "Cities live" },
-  ],
-  upi: {
-    label: "UPI",
-    title: "Add New UPI ID",
-    handle: "driver@okaxis, +2",
-  },
+    "One unified EV charging platform built to eliminate app clutter, dead chargers, and highway range anxiety across India.",
+  stats: [
+    { value: "5,000+", label: "Charging Stations" },
+    { value: "100+", label: "Cities Covered" },
+    { value: "1M+", label: "kWh Delivered" },
+  ] satisfies StatItem[],
+} as const;
+
+export const STEPS_DATA = {
+  title: "How It Works",
+  subtitle:
+    "From finding an available charger to paying from one unified wallet.",
+  steps: [
+    {
+      step: "01",
+      title: "Find any nearby charger.",
+      description:
+        "Open BatterCharge to see real-time port availability, connector types, and per-kWh pricing across every major charging network in one map.",
+    },
+    {
+      step: "02",
+      title: "Reserve your gun & slot.",
+      description:
+        "Pick the exact charging gun and duration you need — 30 min, 1 hr, or custom — and lock in your slot before you even reach the station.",
+    },
+    {
+      step: "03",
+      title: "Plug in and track live.",
+      description:
+        "Scan the station QR or tap Start Charge, watch real-time kW speed and battery percentage, and settle automatically from one EV wallet.",
+    },
+  ] satisfies FeatureStep[],
+} as const;
+
+export const APP_FEATURES_DATA = {
+  title: "What's waiting for you on BatterCharge?",
+  subtitle:
+    "Every tool EV drivers need for daily commutes and intercity highway trips — built into one clean app.",
+  leftFeatures: [
+    { label: "Fast Chargers", icon: "zap" },
+    { label: "Slot Booking", icon: "calendar" },
+    { label: "Route Planner", icon: "route" },
+    { label: "Live Status", icon: "activity" },
+  ] satisfies AppFeatureChip[],
+  rightFeatures: [
+    { label: "Wallet & UPI", icon: "wallet" },
+    { label: "Charge History", icon: "history" },
+    { label: "Member Offers", icon: "tag" },
+    { label: "24/7 Support", icon: "headphones" },
+  ] satisfies AppFeatureChip[],
+} as const;
+
+export const REVIEWS_DATA = {
+  title: "Loved by EV Drivers",
+  badgeText: "4.8 ★ average rating from 10,000+ EV drivers",
+  items: [
+    {
+      quote:
+        "Booked a 60 kW gun on my way to Bharuch and plugged in with zero waiting. Replacing five separate apps with BatterCharge is a huge relief.",
+      name: "Aarav Patel",
+      initials: "AP",
+      vehicleAndCity: "Nexon EV Owner • Surat",
+    },
+    {
+      quote:
+        "The live port status is actually accurate. I can check whether a CCS2 bay is free before turning off the highway and pay in one tap via UPI.",
+      name: "Meera Shah",
+      initials: "MS",
+      vehicleAndCity: "MG ZS EV Owner • Ahmedabad",
+    },
+    {
+      quote:
+        "Super clean interface and instant wallet top-ups. My daily city top-ups take seconds from scan to start without typing OTPs everywhere.",
+      name: "Rohan Deshmukh",
+      initials: "RD",
+      vehicleAndCity: "Tiago EV Owner • Mumbai",
+    },
+    {
+      quote:
+        "Highway trip planning between Pune and Nashik became effortless. Knowing my exact charging slot is reserved saves at least 30 minutes per stop.",
+      name: "Kunal Kulkarni",
+      initials: "KK",
+      vehicleAndCity: "XUV400 Owner • Pune",
+    },
+    {
+      quote:
+        "Love seeing real-time kW speed and battery percentage right on my phone while grabbing a coffee. GST receipts are also neatly organized.",
+      name: "Ananya Nair",
+      initials: "AN",
+      vehicleAndCity: "BYD Atto 3 Owner • Bengaluru",
+    },
+    {
+      quote:
+        "Even late at night, finding a working fast charger on the expressway is reliable. BatterCharge Pass discounts add up quickly every month.",
+      name: "Devansh Joshi",
+      initials: "DJ",
+      vehicleAndCity: "Punch EV Owner • Vadodara",
+    },
+  ] satisfies ReviewItem[],
+} as const;
+
+export const PASS_BANNER_DATA = {
+  badge: "BATTERCHARGE PASS",
+  title: "Zero convenience fees & flat discounts on every kWh",
+  description:
+    "Unlock priority slot reservations, member-only per-kWh rates, and unified fleet billing across 5,000+ partner stations.",
+  primaryCta: "Explore Pass",
+  secondaryCta: "Partner With Us",
+} as const;
+
+export const DOWNLOAD_CTA_DATA = {
+  title: "Ready to power up your drive?",
+  subtitle:
+    "Download BatterCharge on iOS or Android and start charging across India with one app and one wallet.",
+  qrTitle: "Scan to Download",
+  qrSubtitle: "Point your phone camera to install BatterCharge.",
 } as const;
 
 export const PARTNER_HEADER = {
@@ -50,129 +156,6 @@ export const PARTNER_HEADER = {
   accent: "already",
   line2End: "EV-ready.",
   subtitle: "Every one of these charging networks, brought together in one app.",
-} as const;
-
-export const PARTNER_NETWORKS = [
-  "Tata Power EZ",
-  "Jio-bp Pulse",
-  "Statiq",
-  "ChargeZone",
-  "Zeon Charging",
-  "Ather Grid",
-  "Glida",
-  "Bolt.Earth",
-  "Volttic",
-  "Shell Recharge",
-] as const;
-
-export const PHONE_SHOWCASE_DATA = {
-  badge: "Smart QR Charger Scan",
-  titleLine1: "Scan Any Charger",
-  titleLine2: "Start Charging",
-  titleLine3Prefix: "In",
-  titleAccent: "3 Seconds.",
-  description:
-    "BatterCharge connects every major EV charging network into one fast mobile experience. Scan any station QR, monitor live kW output, and pay automatically.",
-  fleetLink: "Managing an EV Fleet? Access Fleet Pro Web →",
-  trustBadges: [
-    "UPI & Card Secure",
-    "3-Second Start",
-    "50K+ EV Drivers",
-    "4.9★ Rating",
-  ],
-  stations: [
-    {
-      name: "Metro EV SuperHub",
-      network: "ChargeZone • Bay 04",
-      connector: "CCS2 • 240 kW",
-      tariff: "₹18.00 / kWh",
-      eta: "18 mins to 80%",
-      detectTime: "1.8s",
-    },
-    {
-      name: "Expressway Fast Plaza",
-      network: "Tata Power EZ • Bay 02",
-      connector: "CCS2 • 120 kW",
-      tariff: "₹16.50 / kWh",
-      eta: "26 mins to 80%",
-      detectTime: "1.4s",
-    },
-  ],
-} as const;
-
-export const MISSION_DATA = {
-  sectionTag: "WHY BATTERCHARGE",
-  highlightedText:
-    "BatterCharge brings every EV charging network into one unified experience.",
-  mutedText:
-    "No more juggling wallets, QR logins, or dead links at highway stations.",
-  stats: [
-    { value: "1 App", label: "For all major charging networks" },
-    { value: "10,000+", label: "Live AC & DC fast chargers" },
-    { value: "1 Wallet", label: "Single UPI & card balance" },
-  ] satisfies StatItem[],
-} as const;
-
-export const BENTO_DATA = {
-  sectionTag: "UNIFIED EXPERIENCE",
-  headingDark: "Everything you need",
-  headingMuted: "to charge anywhere.",
-  cards: [
-    {
-      badge: "DISCOVER",
-      title: "Live Charger Map",
-      description:
-        "See real-time port availability, connector types, and pricing before you arrive.",
-    },
-    {
-      badge: "PAYMENTS",
-      title: "One Unified Wallet",
-      description:
-        "Top up once and pay seamlessly across partner networks without multiple KYC checks.",
-    },
-    {
-      badge: "RELIABILITY",
-      title: "Instant Session Tracking",
-      description:
-        "Monitor kWh delivered, charging speed, and digital receipts in one clean history.",
-    },
-  ],
-} as const;
-
-export const STEPS_DATA = {
-  badge: "HOW IT WORKS",
-  heading: "HOW IT WORKS",
-  description:
-    "From finding an available charger to paying from one unified wallet.",
-  steps: [
-    {
-      step: "01",
-      tag: "01 FIND",
-      title: "Find any nearby charger.",
-      description:
-        "Open BatterCharge to see real-time port availability, connector types, and per-kWh pricing across every major charging network in one map.",
-      youGet:
-        "live availability across 40+ charging networks without switching apps.",
-    },
-    {
-      step: "02",
-      tag: "02 RESERVE",
-      title: "Reserve your gun & slot.",
-      description:
-        "Pick the exact charging gun and duration you need — 30 min, 1 hr, or custom — and lock in your slot before you even reach the station.",
-      youGet:
-        "a guaranteed charging bay waiting for you. No queues, no surprises.",
-    },
-    {
-      step: "03",
-      tag: "03 CHARGE",
-      title: "Plug in and track live.",
-      description:
-        "Scan the station QR or tap Start Charge, watch real-time kW speed and battery percentage, and settle automatically from one EV wallet.",
-      youGet:
-        "seamless UPI & wallet payments with unified GST receipts in one place.",
-    },
-  ] satisfies FeatureStep[],
 } as const;
 
 export const FAQ_DATA = {
@@ -229,23 +212,23 @@ export const FOOTER_DATA = {
     {
       title: "PRODUCT",
       links: [
-        { label: "Driver App", href: LANDING_ROUTES.HOME },
-        { label: "Charger Map", href: LANDING_ROUTES.NETWORK },
-        { label: "For Businesses", href: LANDING_ROUTES.FEATURES },
+        { label: "How It Works", href: LANDING_ROUTES.HOW_IT_WORKS },
+        { label: "Features", href: LANDING_ROUTES.FEATURES },
+        { label: "Reviews", href: LANDING_ROUTES.REVIEWS },
       ],
     },
     {
       title: "COMPANY",
       links: [
         { label: "About", href: LANDING_ROUTES.HOW_IT_WORKS },
-        { label: "Partners", href: "#mission" },
-        { label: "Contact Us", href: "#cta" },
+        { label: "BatterCharge Pass", href: "#pass" },
+        { label: "Download App", href: LANDING_ROUTES.DOWNLOAD },
       ],
     },
     {
       title: "SUPPORT",
       links: [
-        { label: "Help Center", href: LANDING_ROUTES.HOW_IT_WORKS },
+        { label: "Help Center", href: "#faq" },
         { label: "Privacy Policy", href: "#cta" },
         { label: "Terms of Service", href: "#cta" },
       ],

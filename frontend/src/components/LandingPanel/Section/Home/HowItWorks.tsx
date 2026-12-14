@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
 import { STEPS_DATA } from "@/constants";
 
 function StepVisual({ stepIndex }: { stepIndex: number }) {
@@ -23,7 +20,6 @@ function StepVisual({ stepIndex }: { stepIndex: number }) {
     return (
       <div className="relative flex h-[470px] w-[245px] flex-col justify-between rounded-[42px] border-[5px] border-[#101F2B] bg-[#F7F9F5] p-3.5 text-[#101F2B] shadow-[-10px_24px_50px_rgba(16,31,43,0.22)] ring-2 ring-[#DCE7E3] [transform:perspective(1100px)_rotateY(-12deg)_rotateX(2deg)]">
         <div>
-          {/* iPhone Status Bar & Dynamic Island */}
           <div className="flex items-center justify-between px-2 pt-0.5 text-[10px] font-semibold text-[#101F2B]">
             <span>9:41</span>
             <span className="h-4 w-16 rounded-full bg-[#101F2B]" />
@@ -72,7 +68,6 @@ function StepVisual({ stepIndex }: { stepIndex: number }) {
           </div>
         </div>
 
-        {/* Bottom Dark Nav Pill */}
         <div className="flex items-center justify-between rounded-full bg-[#101F2B] px-3 py-2 text-[10px] text-[#DCE7E3]/70">
           <span className="rounded-full bg-[#77B028] px-3 py-1 font-bold text-[#101F2B]">
             Book
@@ -88,7 +83,6 @@ function StepVisual({ stepIndex }: { stepIndex: number }) {
   return (
     <div className="relative flex h-[470px] w-[245px] flex-col justify-between rounded-[42px] border-[5px] border-[#101F2B] bg-[#F7F9F5] p-3.5 text-[#101F2B] shadow-[-10px_24px_50px_rgba(16,31,43,0.22)] ring-2 ring-[#DCE7E3] [transform:perspective(1100px)_rotateY(-12deg)_rotateX(2deg)]">
       <div>
-        {/* iPhone Status Bar & Dynamic Island */}
         <div className="flex items-center justify-between px-2 pt-0.5 text-[10px] font-semibold text-[#101F2B]">
           <span>9:41</span>
           <span className="h-4 w-16 rounded-full bg-[#101F2B]" />
@@ -137,7 +131,6 @@ function StepVisual({ stepIndex }: { stepIndex: number }) {
         </div>
       </div>
 
-      {/* Bottom Dark Nav Pill */}
       <div className="flex items-center justify-between rounded-full bg-[#101F2B] px-3 py-2 text-[10px] text-[#DCE7E3]/70">
         <span>Home</span>
         <span>Map</span>
@@ -150,125 +143,39 @@ function StepVisual({ stepIndex }: { stepIndex: number }) {
   );
 }
 
+const STEP_META = [
+  {
+    badge: "01 · LOCATE",
+    cardBg: "bg-[#EEF4F1]",
+    stickyTop: "lg:top-20",
+    zIndex: "z-10",
+    highlight: "5,000+ live chargers across 100+ cities in one map",
+  },
+  {
+    badge: "02 · RESERVE",
+    cardBg: "bg-[#F2F7EA]",
+    stickyTop: "lg:top-24",
+    zIndex: "z-20",
+    highlight: "Lock your exact CCS2 gun & slot before you arrive",
+  },
+  {
+    badge: "03 · CHARGE",
+    cardBg: "bg-[#EDF1F3]",
+    stickyTop: "lg:top-28",
+    zIndex: "z-30",
+    highlight: "Real-time kW telemetry & 1-tap UPI/wallet settlement",
+  },
+] as const;
+
 export function HowItWorks() {
-  const [activeStep, setActiveStep] = useState(0);
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const track = trackRef.current;
-      if (!track) return;
-
-      const rect = track.getBoundingClientRect();
-      const scrollable = rect.height - window.innerHeight;
-      if (scrollable <= 0) return;
-
-      const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
-      if (progress < 0.34) {
-        setActiveStep(0);
-      } else if (progress < 0.68) {
-        setActiveStep(1);
-      } else {
-        setActiveStep(2);
-      }
-    };
-
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
     <section
       id="how-it-works"
-      className="relative border-t border-[#101F2B]/10 bg-transparent"
+      className="relative overflow-x-clip border-t border-[#101F2B]/10 bg-transparent py-20 sm:py-28"
     >
-      {/* Desktop: Scroll-Reveal Content A (Stacked Steps Left, Floating Phone Right) */}
-      <div ref={trackRef} className="relative hidden lg:block lg:h-[185vh]">
-        <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden">
-          <div className="mx-auto w-full max-w-7xl px-8">
-            {/* Centered Title */}
-            <div className="mb-10 text-center">
-              <h2 className="text-5xl font-normal tracking-[-0.025em] text-[#101F2B]">
-                How It{" "}
-                <span className="font-serif italic font-normal text-[#77B028]">
-                  Works
-                </span>
-              </h2>
-            </div>
-
-            <div className="grid items-center gap-12 lg:grid-cols-12">
-              {/* Left Column: All 3 Numbered Steps */}
-              <div className="divide-y divide-[#101F2B]/12 border-y border-[#101F2B]/12 lg:col-span-6">
-                {STEPS_DATA.steps.map((item, idx) => {
-                  const isActive = activeStep === idx;
-                  return (
-                    <button
-                      key={item.step}
-                      type="button"
-                      onClick={() => setActiveStep(idx)}
-                      className={`group relative flex w-full items-start gap-8 py-8 text-left transition-opacity duration-300 ${
-                        isActive
-                          ? "opacity-100"
-                          : "opacity-35 hover:opacity-75"
-                      }`}
-                    >
-                      <span
-                        className={`absolute left-0 top-0 h-[2px] bg-[#77B028] transition-all duration-500 ${
-                          isActive ? "w-full" : "w-0"
-                        }`}
-                      />
-
-                      <span
-                        className={`pt-1 font-mono text-sm font-bold transition-colors ${
-                          isActive ? "text-[#77B028]" : "text-[#263D47]"
-                        }`}
-                      >
-                        {item.step}
-                      </span>
-
-                      <div>
-                        <h3 className="text-2xl font-bold tracking-tight text-[#101F2B]">
-                          {item.title}
-                        </h3>
-                        <p className="mt-2 max-w-md text-sm leading-relaxed text-[#263D47]/85">
-                          {item.description}
-                        </p>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Right Column: Floating Phone Only (No Outer Card Box) */}
-              <div className="relative h-[520px] overflow-hidden bg-transparent lg:col-span-6">
-                {STEPS_DATA.steps.map((item, idx) => {
-                  const isActive = activeStep === idx;
-                  return (
-                    <div
-                      key={item.step}
-                      className={`absolute inset-0 flex items-center justify-center transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                        isActive
-                          ? "z-20 translate-y-0 opacity-100"
-                          : idx < activeStep
-                            ? "pointer-events-none z-10 -translate-y-full opacity-0"
-                            : "pointer-events-none z-10 translate-y-full opacity-0"
-                      }`}
-                    >
-                      <StepVisual stepIndex={idx} />
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile: Interactive Steps + Floating Phone Only */}
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-8 lg:hidden">
-        <div className="mb-10 text-center">
-          <h2 className="text-4xl font-normal tracking-[-0.025em] text-[#101F2B]">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <div className="mb-14 text-center">
+          <h2 className="text-4xl font-normal tracking-[-0.025em] text-[#101F2B] sm:text-5xl">
             How It{" "}
             <span className="font-serif italic font-normal text-[#77B028]">
               Works
@@ -276,40 +183,69 @@ export function HowItWorks() {
           </h2>
         </div>
 
-        <div className="divide-y divide-[#101F2B]/12 border-y border-[#101F2B]/12">
+        {/* Clay-Style Sticky Stacked Deck of Cards */}
+        <div className="relative flex flex-col gap-10 pb-6">
           {STEPS_DATA.steps.map((item, idx) => {
-            const isActive = activeStep === idx;
+            const meta = STEP_META[idx] ?? STEP_META[0];
             return (
-              <div key={item.step} className="py-6">
-                <button
-                  type="button"
-                  onClick={() => setActiveStep(idx)}
-                  className={`flex w-full items-start gap-5 text-left transition-opacity ${
-                    isActive ? "opacity-100" : "opacity-45"
-                  }`}
-                >
-                  <span
-                    className={`pt-0.5 font-mono text-xs font-bold ${
-                      isActive ? "text-[#77B028]" : "text-[#263D47]"
-                    }`}
-                  >
-                    {item.step}
-                  </span>
+              <div
+                key={item.step}
+                className={`lg:sticky ${meta.stickyTop} ${meta.zIndex} grid min-h-[540px] grid-cols-1 items-stretch overflow-hidden rounded-3xl border border-[#101F2B]/12 ${meta.cardBg} shadow-[0_-12px_40px_rgba(16,31,43,0.08)] lg:grid-cols-12`}
+              >
+                {/* Left Content Column */}
+                <div className="flex flex-col justify-between p-8 sm:p-12 lg:col-span-6">
                   <div>
-                    <h3 className="text-lg font-bold text-[#101F2B]">
+                    {/* 3-Step Progress Pill Motif + Badge */}
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex items-center gap-2 rounded-full bg-[#101F2B] px-3.5 py-1 font-mono text-[11px] font-bold tracking-wider text-[#F7F9F5]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[#77B028]" />
+                        {meta.badge}
+                      </span>
+                      <div className="flex items-center gap-1.5">
+                        {STEPS_DATA.steps.map((s, sIdx) => (
+                          <span
+                            key={s.step}
+                            className={`h-1.5 rounded-full transition-all ${
+                              sIdx === idx
+                                ? "w-5 bg-[#77B028]"
+                                : "w-1.5 bg-[#101F2B]/20"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    <h3 className="mt-6 text-3xl font-bold tracking-tight text-[#101F2B] sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#263D47]/80">
+                    <p className="mt-4 max-w-md text-sm leading-relaxed text-[#263D47]/85 sm:text-base">
                       {item.description}
                     </p>
                   </div>
-                </button>
 
-                {isActive ? (
-                  <div className="mt-6 flex items-center justify-center bg-transparent">
+                  <div className="mt-10 border-t border-[#101F2B]/10 pt-5">
+                    <p className="text-xs font-semibold text-[#263D47]">
+                      {meta.highlight}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Right Media Showcase Column */}
+                <div className="relative flex min-h-[460px] items-center justify-center overflow-hidden border-t border-[#101F2B]/10 bg-[#DCE7E3]/45 p-6 sm:min-h-[540px] lg:col-span-6 lg:border-l lg:border-t-0">
+                  {/* Subtle Grid Box Background */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(16,31,43,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(16,31,43,0.06)_1px,transparent_1px)] bg-[size:48px_52px] [mask-image:radial-gradient(ellipse_80%_65%_at_50%_0%,#000_75%,transparent_110%)]"
+                  />
+                  {/* Subtle Ambient Glow */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#77B028]/15 blur-3xl"
+                  />
+                  <div className="relative z-10 flex items-center justify-center">
                     <StepVisual stepIndex={idx} />
                   </div>
-                ) : null}
+                </div>
               </div>
             );
           })}

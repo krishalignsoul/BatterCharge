@@ -80,10 +80,6 @@ export function HeroSection() {
             }}
             className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 pt-16 text-center sm:px-8 sm:pt-24"
           >
-            <span className="inline-flex items-center gap-2 rounded-full bg-[#77B028] px-4 py-1 text-[10px] font-bold uppercase tracking-wider text-[#F7F9F5] shadow-xs">
-              ONE APP. EVERY CHARGER.
-            </span>
-
             <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-[-0.03em] text-[#F7F9F5] drop-shadow-sm sm:text-6xl">
               Power every journey across India
             </h1>

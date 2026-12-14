@@ -11,10 +11,28 @@ export interface StatItem {
 
 export interface FeatureStep {
   step: string;
-  tag: string;
   title: string;
   description: string;
-  youGet: string;
+}
+
+export interface AppFeatureChip {
+  label: string;
+  icon:
+    | "zap"
+    | "calendar"
+    | "route"
+    | "activity"
+    | "wallet"
+    | "history"
+    | "tag"
+    | "headphones";
+}
+
+export interface ReviewItem {
+  quote: string;
+  name: string;
+  initials: string;
+  vehicleAndCity: string;
 }
 
 export interface FooterColumn {
