@@ -35,6 +35,7 @@ export function LogoCloud({ logos, className, ...props }: LogoCloudProps) {
         return (
           <LogoCard
             key={logo.id}
+            data-charging-anchor={idx === 0 ? "partner-first-row" : undefined}
             className={cn(
               "relative border-[#101F2B]/12",
               idx % 2 === 0 ? "border-r bg-[#DCE7E3]/45" : "bg-[#F7F9F5]",

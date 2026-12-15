@@ -80,6 +80,45 @@ body {
   }
 }
 
+/* The SVG path runs from the station to the car. */
+.charge-flow {
+  opacity: 0;
+}
+
+[data-charging] {
+  --charge-glow: 1;
+}
+
+[data-charging] .charge-flow {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-charging] .charge-reveal {
+    animation: chargeReveal 0.25s linear both;
+  }
+
+  [data-charging] .charge-flow {
+    /* Advance one full dash and gap per cycle for a seamless loop. */
+    animation: chargeFlow 0.24s linear infinite;
+  }
+}
+
+@keyframes chargeReveal {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes chargeFlow {
+  to {
+    stroke-dashoffset: -60;
+  }
+}
+
 @keyframes dashFlow {
   to {
     stroke-dashoffset: -32;

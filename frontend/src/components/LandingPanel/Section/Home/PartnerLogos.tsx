@@ -174,10 +174,7 @@ export function PartnerLogos() {
       </RevealOnScroll>
 
       {/* Only the 3x6 logo grid sits above the z-[15]/z-[16] charging wire & gun */}
-      <div
-        data-charging-anchor="partner-grid"
-        className="relative z-20 mx-auto max-w-7xl px-4 sm:px-8"
-      >
+      <div className="relative z-20 mx-auto max-w-7xl px-4 sm:px-8">
         <div className="bg-[#F7F9F5]">
           <LogoCloud logos={visibleLogos} />
         </div>

@@ -1,12 +1,19 @@
+"use client";
+
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { BRAND, LANDING_ROUTES, NAV_ITEMS } from "@/constants";
 
 export function Navbar() {
+  const [open, setOpen] = useState(false);
+
   return (
-    <header className="relative z-10 border-b border-[#101F2B]/10 bg-transparent">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-8">
+    <header className="relative z-20 border-b border-[#101F2B]/10 bg-transparent">
+      <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between px-4 sm:px-8">
         <Link
           href={LANDING_ROUTES.HOME}
+          onClick={() => setOpen(false)}
           className="flex items-center gap-2.5 text-[#101F2B] transition-opacity hover:opacity-80"
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#101F2B] text-[#77B028]">
@@ -27,40 +34,23 @@ export function Navbar() {
         </Link>
 
         <nav
+          id="primary-navigation"
           aria-label="Primary"
-          className="hidden h-full items-center gap-8 px-10 text-xs font-medium text-[#263D47] md:flex"
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-[#101F2B]/10 bg-[#F7F9F5] px-4 pb-3 text-sm font-medium text-[#263D47] sm:px-8 md:static md:flex md:flex-row md:gap-5 md:border-0 md:bg-transparent md:p-0 md:text-xs lg:gap-8`}
         >
-          {NAV_ITEMS.map((item, idx) => (
-            <Link
+          {NAV_ITEMS.map((item) => (
+            <a
               key={item.label}
               href={item.href}
-              className="flex items-center gap-1.5 transition-colors hover:text-[#101F2B]"
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center transition-colors hover:text-[#77B028]"
             >
-              <span>{item.label}</span>
-              {item.badge ? (
-                <span className="rounded-full bg-[#DCE7E3] px-1.5 py-0.5 text-[10px] font-semibold leading-none text-[#101F2B]">
-                  {item.badge}
-                </span>
-              ) : null}
-              {idx === 0 || idx === 3 ? (
-                <svg
-                  viewBox="0 0 20 20"
-                  fill="currentColor"
-                  className="h-3.5 w-3.5 text-[#263D47]/60"
-                  aria-hidden="true"
-                >
-                  <path
-                    fillRule="evenodd"
-                    d="M5.23 7.21a.75.75 0 0 1 1.06.02L10 11.168l3.71-3.938a.75.75 0 1 1 1.08 1.04l-4.25 4.5a.75.75 0 0 1-1.08 0l-4.25-4.5a.75.75 0 0 1 .02-1.06Z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              ) : null}
-            </Link>
+              {item.label}
+            </a>
           ))}
         </nav>
 
-        <div className="flex items-center">
+        <div className="flex h-16 items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#101F2B]/12 bg-[#DCE7E3]/50 px-3 py-1.5 text-xs font-medium text-[#101F2B]">
             <svg
               viewBox="0 0 24 24"
@@ -75,6 +65,16 @@ export function Navbar() {
             </svg>
             EN
           </span>
+          <button
+            type="button"
+            aria-label={open ? "Close navigation" : "Open navigation"}
+            aria-controls="primary-navigation"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+            className="flex size-11 items-center justify-center rounded-full text-[#101F2B] hover:bg-[#DCE7E3] md:hidden"
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
       </div>
     </header>

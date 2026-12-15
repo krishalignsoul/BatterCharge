@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -84,22 +84,22 @@ function readStoredNumber(
 function buildSRouteFromWaypoints(
   stageWidth: number,
   wp1Station: Point,
-  wp2EvReadyHeading: Point,
-  wp3PartnerGrid: Point,
+  wp2PartnerFirstRow: Point,
+  teslaSectionTop: number,
   wp4CarPort: Point
 ): string {
   const isMobile = stageWidth < S_ROUTE_CONFIG.mobileBreakpointPx;
   const cfg = isMobile ? S_ROUTE_CONFIG.mobile : S_ROUTE_CONFIG.desktop;
 
-  // 4 DOM-derived waypoints: Right (station) -> Left (EV-ready) -> Right (Partner grid) -> Down (Car port)
+  // 4 DOM-derived waypoints: Right (station) -> Left (first partner row) -> Right (Tesla section start) -> Down (Car port)
   const wp1 = wp1Station;
   const wp2: Point = {
     x: stageWidth * cfg.leftSwingVw,
-    y: wp2EvReadyHeading.y - (isMobile ? 8 : 32),
+    y: wp2PartnerFirstRow.y,
   };
   const wp3: Point = {
     x: stageWidth * cfg.rightSwingVw,
-    y: wp3PartnerGrid.y,
+    y: teslaSectionTop,
   };
   const wp4 = wp4CarPort;
 
@@ -175,7 +175,14 @@ function buildCableLoop(
     controls[5],
     routeBlend
   );
-  return `M ${origin.x} ${origin.y} C ${firstX} ${firstY} ${lastX} ${lastY} ${tail.x} ${tail.y}`;
+  // Curve out from behind the cabinet and follow the loop's changing tangent.
+  const dx = firstX - origin.x;
+  const dy = firstY - origin.y;
+  const handle = (width * 0.03) / Math.max(1, Math.hypot(dx, dy));
+  const exitY = origin.y - height * 0.035;
+  return `M ${origin.x + width * 0.065} ${exitY}
+    C ${origin.x + width * 0.025} ${exitY} ${origin.x - dx * handle} ${origin.y - dy * handle} ${origin.x} ${origin.y}
+    C ${firstX} ${firstY} ${lastX} ${lastY} ${tail.x} ${tail.y}`;
 }
 
 function getAnchorCenter(stage: HTMLElement, name: string): Point | null {
@@ -219,6 +226,8 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
   const cableBaseRef = useRef<SVGPathElement>(null);
   const cableMidRef = useRef<SVGPathElement>(null);
   const cableHighlightRef = useRef<SVGPathElement>(null);
+  const revealMaskId = useId();
+  const revealPathRef = useRef<SVGPathElement>(null);
   const cablePulseRef = useRef<SVGPathElement>(null);
   const debugLineRef = useRef<SVGLineElement>(null);
   const debugDistLabelRef = useRef<HTMLSpanElement>(null);
@@ -281,12 +290,10 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
       ).matches;
 
       let scrollTl: gsap.core.Timeline | null = null;
-      let pulseTween: gsap.core.Tween | null = null;
 
       const setupAnimation = () => {
         scrollTl?.scrollTrigger?.kill();
         scrollTl?.kill();
-        pulseTween?.kill();
 
         const holster = getAnchorCenter(stage, "gun-holster");
         const port = getAnchorCenter(stage, "car-port");
@@ -387,17 +394,24 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
             x: stage.clientWidth * 0.5,
             y: holster.y + 520,
           };
-        const partnerGrid =
-          getAnchorCenter(stage, "partner-grid") ?? {
+        const partnerFirstRow =
+          getAnchorCenter(stage, "partner-first-row") ?? {
             x: stage.clientWidth * 0.5,
             y: evReadyHeading.y + 240,
           };
 
+        const teslaSection = stage.querySelector<HTMLElement>(
+          '[data-charging-anchor="tesla-section"]'
+        );
+        if (!teslaSection) return;
+        const teslaSectionTop =
+          teslaSection.getBoundingClientRect().top - stage.getBoundingClientRect().top;
+
         const provisionalD = buildSRouteFromWaypoints(
           stage.clientWidth,
           provisionalStartTail,
-          evReadyHeading,
-          partnerGrid,
+          partnerFirstRow,
+          teslaSectionTop,
           approachTailWorld
         );
         motionPathEl.setAttribute("d", provisionalD);
@@ -426,8 +440,8 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
         const travelD = buildSRouteFromWaypoints(
           stage.clientWidth,
           curveStartTailWorld,
-          evReadyHeading,
-          partnerGrid,
+          partnerFirstRow,
+          teslaSectionTop,
           approachTailWorld
         );
         motionPathEl.setAttribute("d", travelD);
@@ -591,6 +605,7 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
           cableMidRef.current?.setAttribute("d", fullCableD);
           cableHighlightRef.current?.setAttribute("d", fullCableD);
           cablePulseRef.current?.setAttribute("d", fullCableD);
+          revealPathRef.current?.setAttribute("d", fullCableD);
 
           // Only mask connector tip AFTER gun reaches the car socket and begins inserting
           const gunImg = gun.querySelector("img");
@@ -634,11 +649,7 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
           }
 
           // Activate glow, Charging... indicator, and cable pulse ONLY after insertion completes
-          const chargeGlow =
-            clampedP >= 0.96
-              ? Math.min(Math.max((clampedP - 0.96) / 0.04, 0), 1)
-              : 0;
-          stage.style.setProperty("--charge-glow", chargeGlow.toFixed(3));
+          stage.toggleAttribute("data-charging", clampedP >= 0.96);
         };
 
         applyProgressRef.current = applyAtProgress;
@@ -666,15 +677,6 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
           duration: 1,
           ease: "none",
         });
-
-        if (cablePulseRef.current) {
-          pulseTween = gsap.to(cablePulseRef.current, {
-            strokeDashoffset: -120,
-            duration: 1.15,
-            repeat: -1,
-            ease: "none",
-          });
-        }
       };
 
       const initRaf = requestAnimationFrame(() => {
@@ -715,7 +717,6 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
         window.visualViewport?.removeEventListener("resize", handleResize);
         scrollTl?.scrollTrigger?.kill();
         scrollTl?.kill();
-        pulseTween?.kill();
       };
     },
     {
@@ -776,15 +777,27 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
           strokeLinejoin="round"
           opacity="0.45"
         />
+        <mask id={revealMaskId}>
+          <path
+            ref={revealPathRef}
+            className="charge-reveal"
+            fill="none"
+            stroke="white"
+            strokeWidth="32"
+            pathLength="1"
+            strokeDasharray="1 1"
+          />
+        </mask>
         <path
           ref={cablePulseRef}
+          className="charge-flow"
+          mask={`url(#${revealMaskId})`}
           fill="none"
           stroke="#77B028"
           strokeWidth="4"
           strokeLinecap="round"
           strokeDasharray="14 46"
           style={{
-            opacity: "var(--charge-glow, 0)",
             filter: "drop-shadow(0 0 6px rgba(119, 176, 40, 0.85))",
           }}
         />

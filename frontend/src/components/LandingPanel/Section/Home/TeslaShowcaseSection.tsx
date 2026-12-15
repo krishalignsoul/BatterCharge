@@ -79,7 +79,7 @@ export function TeslaShowcaseSection() {
   };
 
   return (
-    <section className="relative border-t border-[#101F2B]/10 bg-transparent py-16 sm:py-24">
+    <section data-charging-anchor="tesla-section" className="relative border-t border-[#101F2B]/10 bg-transparent py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <RevealOnScroll className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#101F2B]/15 bg-[#DCE7E3]/55 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#101F2B]">

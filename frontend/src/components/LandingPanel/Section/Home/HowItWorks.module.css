@@ -1,0 +1,30 @@
+@media (width < 64rem) {
+  .card {
+    /* Let the bottom scroll into view before pinning on short screens. */
+    top: min(1rem, 100svh - 37rem);
+  }
+
+  .card:nth-child(2) {
+    top: min(2rem, 100svh - 36rem);
+  }
+
+  .card:nth-child(3) {
+    top: min(3rem, 100svh - 35rem);
+  }
+
+  .preview {
+    zoom: 0.85;
+  }
+}
+
+@media (width < 64rem) and (height < 48rem) {
+  .preview {
+    zoom: 0.7;
+  }
+}
+
+@media (width < 64rem) and (height < 43rem) {
+  .preview {
+    zoom: 0.58;
+  }
+}

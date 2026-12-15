@@ -17,9 +17,10 @@ export const BRAND = {
 
 export const NAV_ITEMS: NavItem[] = [
   { label: "How It Works", href: LANDING_ROUTES.HOW_IT_WORKS },
-  { label: "Features", href: LANDING_ROUTES.FEATURES, badge: "New" },
-  { label: "Reviews", href: LANDING_ROUTES.REVIEWS },
-  { label: "Get App", href: LANDING_ROUTES.DOWNLOAD },
+  { label: "FAQ", href: LANDING_ROUTES.FAQ },
+  { label: "Find Near By", href: LANDING_ROUTES.FIND_NEAR_BY },
+  { label: "Contact Us", href: LANDING_ROUTES.CONTACT_US },
+  { label: "About Us", href: LANDING_ROUTES.ABOUT_US },
 ];
 
 export const HERO_DATA = {
@@ -232,7 +233,7 @@ export const FOOTER_DATA = {
     {
       title: "COMPANY",
       links: [
-        { label: "About", href: LANDING_ROUTES.HOW_IT_WORKS },
+        { label: "About", href: LANDING_ROUTES.ABOUT_US },
         { label: "BatterCharge Pass", href: "#pass" },
         { label: "Download App", href: LANDING_ROUTES.DOWNLOAD },
       ],

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import styles from "./HowItWorks.module.css";
 import { HOW_IT_WORKS_META, STEPS_DATA } from "@/constants";
 
 function StepVisual({ stepIndex }: { stepIndex: number }) {
@@ -167,10 +168,10 @@ export function HowItWorks() {
             return (
               <div
                 key={item.step}
-                className={`lg:sticky ${meta.stickyTop} ${meta.zIndex} grid min-h-[540px] grid-cols-1 items-stretch overflow-hidden rounded-3xl border border-[#101F2B]/12 ${meta.cardBg} shadow-[0_-12px_40px_rgba(16,31,43,0.08)] lg:grid-cols-12`}
+                className={`sticky ${styles.card} ${meta.stickyTop} ${meta.zIndex} grid min-h-[540px] grid-cols-1 items-stretch overflow-hidden rounded-3xl border border-[#101F2B]/12 ${meta.cardBg} shadow-[0_-12px_40px_rgba(16,31,43,0.08)] lg:grid-cols-12`}
               >
                 {/* Left Content Column */}
-                <div className="flex flex-col justify-between p-8 sm:p-12 lg:col-span-6">
+                <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-6 lg:p-12">
                   <div>
                     {/* 3-Step Progress Pill Motif + Badge */}
                     <div className="flex items-center gap-3">
@@ -192,15 +193,15 @@ export function HowItWorks() {
                       </div>
                     </div>
 
-                    <h3 className="mt-6 text-3xl font-bold tracking-tight text-[#101F2B] sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+                    <h3 className="mt-4 text-2xl lg:mt-6 font-bold tracking-tight text-[#101F2B] sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
                       {item.title}
                     </h3>
-                    <p className="mt-4 max-w-md text-sm leading-relaxed text-[#263D47]/85 sm:text-base">
+                    <p className="mt-3 max-w-md lg:mt-4 text-sm leading-relaxed text-[#263D47]/85 sm:text-base">
                       {item.description}
                     </p>
                   </div>
 
-                  <div className="mt-10 border-t border-[#101F2B]/10 pt-5">
+                  <div className="mt-5 border-t border-[#101F2B]/10 pt-3 lg:mt-10 lg:pt-5">
                     <p className="text-xs font-semibold text-[#263D47]">
                       {meta.highlight}
                     </p>
@@ -208,7 +209,7 @@ export function HowItWorks() {
                 </div>
 
                 {/* Right Media Showcase Column */}
-                <div className="relative flex min-h-[460px] items-center justify-center overflow-hidden border-t border-[#101F2B]/10 bg-[#DCE7E3]/45 p-6 sm:min-h-[540px] lg:col-span-6 lg:border-l lg:border-t-0">
+                <div className="relative flex items-center justify-center overflow-hidden border-t border-[#101F2B]/10 bg-[#DCE7E3]/45 p-4 lg:min-h-[540px] lg:p-6 lg:col-span-6 lg:border-l lg:border-t-0">
                   {/* Subtle Grid Box Background */}
                   <div
                     aria-hidden="true"
@@ -219,7 +220,7 @@ export function HowItWorks() {
                     aria-hidden="true"
                     className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#77B028]/15 blur-3xl"
                   />
-                  <div className="relative z-10 flex items-center justify-center">
+                  <div className={`${styles.preview} relative z-10 flex items-center justify-center`}>
                     <StepVisual stepIndex={idx} />
                   </div>
                 </div>

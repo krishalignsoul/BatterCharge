@@ -49,7 +49,7 @@ export function HeroSection() {
 
         {/* Right: EV Charger Only */}
         <div className="relative flex items-center justify-center lg:col-span-5">
-          <div className="relative z-10 w-full max-w-[340px] sm:max-w-[390px]">
+          <div className="relative w-full max-w-[340px] sm:max-w-[390px]">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -bottom-3 left-1/2 h-7 w-[82%] -translate-x-1/2 rounded-full bg-[#101F2B]/20 blur-lg"
@@ -70,7 +70,7 @@ export function HeroSection() {
               width={534}
               height={800}
               priority
-              style={{ clipPath: "inset(21% 88% 71% 9.8%)" }}
+              style={{ clipPath: "inset(19% 84% 69% 10.25%)" }}
               className="pointer-events-none absolute inset-0 z-[17] mx-auto h-auto w-full object-contain"
             />
             {/* Localized Socket Recess & Contact Shadow (fades out as gun detaches) */}
@@ -90,13 +90,13 @@ export function HeroSection() {
               priority
               className="pointer-events-none absolute left-[7.2%] top-[52.8%] z-[18] aspect-square w-[19%] object-contain brightness-[0.9] contrast-[1.06] drop-shadow-[0_6px_10px_rgba(0,0,0,0.55)]"
             />
-            {/* Anchor 1 (tweakable): Cable Exit Behind Upper-Left Cabinet Edge */}
+            {/* Cable bend just outside the upper-left cabinet edge */}
             <div
               id="station-cable-anchor"
               data-cable-anchor=""
               data-charging-anchor="station-cable"
               aria-hidden="true"
-              className="pointer-events-none absolute left-[11.2%] top-[24.5%] z-20 h-2 w-2 -translate-x-1/2 -translate-y-1/2"
+              className="pointer-events-none absolute left-[6.5%] top-[27%] z-20 h-2 w-2 -translate-x-1/2 -translate-y-1/2"
             />
             {/* Docked Gun Cable Boot Anchor (0% resting cable endpoint) */}
             <span
