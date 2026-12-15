@@ -1,0 +1,59 @@
+.track {
+  --width: min(var(--carousel-max-width, 23rem), 100vw - 3.5rem);
+  position: relative;
+  height: var(--carousel-height, 15rem);
+}
+
+.track > .card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--width);
+  height: calc(100% - var(--depth) * var(--carousel-curve, 0.625rem));
+  transform: translate(calc(-50% + var(--offset) * (100% + var(--carousel-gap, 1rem))), -50%);
+  --card-padding: clamp(0.75rem, var(--width) * 0.045, 1rem);
+  pointer-events: auto;
+  touch-action: pan-y;
+  transition-property: transform, height, opacity, visibility;
+  transition-duration: var(--carousel-duration, 650ms), var(--carousel-duration, 650ms),
+    var(--carousel-duration, 450ms), var(--carousel-duration, 650ms);
+}
+
+.card[inert] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (width >= 60rem) {
+  .track:not([data-radius="0"]) {
+    --width: min(var(--carousel-max-width, 24rem), (100vw - 8rem) / 3);
+  }
+}
+
+@media (width >= 80rem) {
+  .track[data-radius="2"] {
+    --carousel-gap: 0.625rem;
+    --width: min(var(--carousel-max-width, 24rem), (100vw - 8rem) / 5);
+  }
+}
+
+@media (width < 60rem) {
+  .card:not([data-depth="0"]) {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (width < 80rem) {
+  .card[data-depth="2"] {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track > .card { transition: none; }
+}

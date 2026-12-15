@@ -79,20 +79,16 @@ export function TeslaShowcaseSection() {
   };
 
   return (
-    <section data-charging-anchor="tesla-section" className="relative border-t border-[#101F2B]/10 bg-transparent py-16 sm:py-24">
+    <section data-charging-anchor="tesla-section" className="relative border-t border-foreground/10 bg-transparent py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <RevealOnScroll className="mx-auto max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#101F2B]/15 bg-[#DCE7E3]/55 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#101F2B]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#77B028]" />
-            {TESLA_SHOWCASE_DATA.badge}
-          </span>
-          <h2 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-[#101F2B] sm:text-5xl">
+          <h2 className="text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-5xl">
             {TESLA_SHOWCASE_DATA.titleLead}{" "}
-            <span className="font-serif italic font-normal text-[#77B028]">
+            <span className="font-bold text-brand-heading">
               {TESLA_SHOWCASE_DATA.titleAccent}
             </span>
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[#263D47]/80 sm:text-base">
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-body/80 sm:text-base">
             {TESLA_SHOWCASE_DATA.subtitle}
           </p>
         </RevealOnScroll>
@@ -131,7 +127,7 @@ export function TeslaShowcaseSection() {
                 <span
                   aria-hidden="true"
                   style={{ opacity: "var(--charge-glow, 0)" }}
-                  className="pointer-events-none absolute -inset-5 rounded-full bg-[#77B028]/55 blur-md transition-opacity duration-200"
+                  className="pointer-events-none absolute -inset-5 rounded-full bg-brand/55 blur-md transition-opacity duration-200"
                 />
 
                 {/* Minimal Floating Charging Indicator */}
@@ -141,10 +137,10 @@ export function TeslaShowcaseSection() {
                     transform:
                       "translateY(calc((1 - var(--charge-glow, 0)) * 6px))",
                   }}
-                  className="pointer-events-none absolute -top-14 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-[#77B028]/40 bg-[#101F2B]/90 px-3 py-1 text-[11px] font-semibold text-[#F7F9F5] shadow-md backdrop-blur-md"
+                  className="pointer-events-none absolute -top-14 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-brand/40 bg-foreground/90 px-3 py-1 text-[11px] font-semibold text-background shadow-md backdrop-blur-md"
                 >
                   <Zap
-                    className="h-3 w-3 animate-pulse fill-[#77B028] text-[#77B028]"
+                    className="h-3 w-3 animate-pulse fill-brand text-brand"
                     strokeWidth={2}
                   />
                   <span>{TESLA_SHOWCASE_DATA.chargingIndicatorLabel}</span>

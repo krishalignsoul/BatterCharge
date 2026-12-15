@@ -1,5 +1,6 @@
-import { Home } from "@/components/LandingPanel/Section/Home/Home";
+import { redirect } from "next/navigation";
+import { LANDING_ROUTES } from "@/constants";
 
-export default function LandingHomePage() {
-  return <Home />;
+export default function LandingPanelIndexPage() {
+  redirect(LANDING_ROUTES.HOME);
 }

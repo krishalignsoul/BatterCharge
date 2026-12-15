@@ -151,23 +151,23 @@ export function PartnerLogos() {
   return (
     <section
       aria-label="Charging network partners"
-      className="overflow-hidden border-t border-[#101F2B]/10 bg-[#F7F9F5] py-16 sm:py-20"
+      className="overflow-hidden border-t border-foreground/10 bg-background py-16 sm:py-20"
     >
       <RevealOnScroll className="relative z-20 mx-auto max-w-7xl px-4 sm:px-8">
         <div
           data-charging-anchor="ev-ready-heading"
           className="mx-auto mb-10 max-w-2xl text-center"
         >
-          <h2 className="text-3xl font-normal tracking-[-0.02em] text-[#101F2B] sm:text-5xl sm:leading-[1.15]">
+          <h2 className="text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-5xl sm:leading-[1.15]">
             {PARTNER_HEADER.line1}
             <span className="block">
-              <span className="font-serif text-4xl italic font-normal text-[#77B028] sm:text-6xl">
+              <span className="text-4xl font-bold text-brand-heading sm:text-6xl">
                 {PARTNER_HEADER.accent}
               </span>{" "}
               {PARTNER_HEADER.line2End}
             </span>
           </h2>
-          <p className="mt-3 text-xs text-[#263D47]/80 sm:text-sm">
+          <p className="mt-3 text-xs text-body/80 sm:text-sm">
             {PARTNER_HEADER.subtitle}
           </p>
         </div>
@@ -175,7 +175,7 @@ export function PartnerLogos() {
 
       {/* Only the 3x6 logo grid sits above the z-[15]/z-[16] charging wire & gun */}
       <div className="relative z-20 mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="bg-[#F7F9F5]">
+        <div className="bg-background">
           <LogoCloud logos={visibleLogos} />
         </div>
       </div>

@@ -9,14 +9,14 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="relative z-20 border-b border-[#101F2B]/10 bg-transparent">
+    <header className="sticky top-0 z-20 border-b border-foreground/10 bg-background">
       <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between px-4 sm:px-8">
         <Link
           href={LANDING_ROUTES.HOME}
           onClick={() => setOpen(false)}
-          className="flex items-center gap-2.5 text-[#101F2B] transition-opacity hover:opacity-80"
+          className="flex items-center gap-2.5 text-foreground transition-opacity hover:opacity-80"
         >
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#101F2B] text-[#77B028]">
+          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-foreground text-brand">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -36,14 +36,14 @@ export function Navbar() {
         <nav
           id="primary-navigation"
           aria-label="Primary"
-          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-[#101F2B]/10 bg-[#F7F9F5] px-4 pb-3 text-sm font-medium text-[#263D47] sm:px-8 md:static md:flex md:flex-row md:gap-5 md:border-0 md:bg-transparent md:p-0 md:text-xs lg:gap-8`}
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-foreground/10 bg-background px-4 pb-3 text-sm font-medium text-body sm:px-8 md:static md:flex md:flex-row md:gap-5 md:border-0 md:bg-transparent md:p-0 md:text-xs lg:gap-8`}
         >
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.label}
               href={item.href}
               onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center transition-colors hover:text-[#77B028]"
+              className="flex min-h-11 items-center transition-colors hover:text-brand-ink"
             >
               {item.label}
             </Link>
@@ -51,11 +51,11 @@ export function Navbar() {
         </nav>
 
         <div className="flex h-16 items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#101F2B]/12 bg-[#DCE7E3]/50 px-3 py-1.5 text-xs font-medium text-[#101F2B]">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-foreground/12 bg-line/50 px-3 py-1.5 text-xs font-medium text-foreground">
             <svg
               viewBox="0 0 24 24"
               fill="none"
-              className="h-3.5 w-3.5 text-[#101F2B]"
+              className="h-3.5 w-3.5 text-foreground"
               stroke="currentColor"
               strokeWidth={1.8}
               aria-hidden="true"
@@ -71,7 +71,7 @@ export function Navbar() {
             aria-controls="primary-navigation"
             aria-expanded={open}
             onClick={() => setOpen(!open)}
-            className="flex size-11 items-center justify-center rounded-full text-[#101F2B] hover:bg-[#DCE7E3] md:hidden"
+            className="flex size-11 items-center justify-center rounded-full text-foreground hover:bg-line md:hidden"
           >
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>

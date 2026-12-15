@@ -6,15 +6,15 @@ export default function LandingLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="relative flex min-h-screen flex-col bg-[#F7F9F5] text-[#101F2B]">
+    <div className="relative flex min-h-screen flex-col has-[#nearby-map]:min-h-dvh has-[#nearby-map]:[&>footer]:hidden bg-background text-foreground">
       {/* Architectural hairline grid lines in the background everywhere */}
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 flex justify-center overflow-hidden"
       >
         <div className="relative h-full w-full max-w-7xl">
-          <div className="absolute inset-y-0 left-[18%] hidden w-px bg-[#101F2B]/[0.07] md:block" />
-          <div className="absolute inset-y-0 right-[18%] hidden w-px bg-[#101F2B]/[0.07] md:block" />
+          <div className="absolute inset-y-0 left-[18%] hidden w-px bg-foreground/[0.07] md:block" />
+          <div className="absolute inset-y-0 right-[18%] hidden w-px bg-foreground/[0.07] md:block" />
         </div>
       </div>
 

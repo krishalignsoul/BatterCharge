@@ -26,7 +26,7 @@ const S_ROUTE_CONFIG = {
     sagPx: 14,
   },
   mobileBreakpointPx: 768,
-  guideStroke: "#77B028",
+  guideStroke: "var(--color-brand)",
   guideDash: "6 6",
   guideOpacity: 0.24,
   dockPushInPx: 7,
@@ -334,13 +334,24 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
         const seatedCenterX = holster.x - dockedNozzleOff.x;
         const seatedCenterY = holster.y - dockedNozzleOff.y;
 
-        // Removal axis: pull ~14px straight out of the socket along its own axis
+        const tailAnchor = getLocalOffsetFromPct(
+          cablePct,
+          gunW,
+          gunH,
+          dockedRot,
+          dockedScale,
+          1
+        );
+        // Seat animated gun's cable boot on the pulled-out docked boot so handoff has zero jump
         const dockedRad = (dockedRot * Math.PI) / 180;
-        const pullOutDist = 14;
-        const detachedCenterX =
-          seatedCenterX - Math.cos(dockedRad) * pullOutDist;
-        const detachedCenterY =
-          seatedCenterY - Math.sin(dockedRad) * pullOutDist;
+        const pullShiftX = -12;
+        const pullShiftY = 2;
+        const detachedCenterX = dockedCablePt
+          ? dockedCablePt.x + pullShiftX - tailAnchor.x
+          : seatedCenterX - Math.cos(dockedRad) * 14;
+        const detachedCenterY = dockedCablePt
+          ? dockedCablePt.y + pullShiftY - tailAnchor.y
+          : seatedCenterY - Math.sin(dockedRad) * 14;
 
         const finalScale =
           Math.max(0.52, Math.min(0.66, stage.clientWidth / 1680)) *
@@ -476,14 +487,16 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
           const clampedP = Math.min(Math.max(p, 0), 1);
 
           // Phases:
-          // 0%:         Only docked-gun.png visible in left socket + U-cable emerging from behind bezel
-          // 0% - 8%:    Ease-out ~14px pull-out along socket axis, crossfade docked-gun -> charging-gun, rotate & unfold
+          // 0%:         Only docked-gun.png visible in left socket + U-cable
+          // 0% - 3%:    Solid docked-gun pulls straight out along socket axis (zero ghosting)
+          // 3% - 4.2%:  Clean solid handoff from docked-gun to animated charging-gun at same boot anchor
+          // 4% - 8%:    Smoothly rotate into S-curve & begin unfolding
           // 8% - 90%:   S-shaped left-to-right travel across sections
           // 90% - 96%:  Final axial insertion into car charging socket
           // 96% - 100%: Charging glow, indicator, and green cable pulse
-          const pullT = easeOutQuad(Math.min(Math.max(clampedP / 0.05, 0), 1));
+          const pullT = easeOutQuad(Math.min(Math.max(clampedP / 0.03, 0), 1));
           const swapT = smoothstep(
-            Math.min(Math.max((clampedP - 0.01) / 0.04, 0), 1)
+            Math.min(Math.max((clampedP - 0.03) / 0.012, 0), 1)
           );
           const rotT = easeOutQuad(
             Math.min(Math.max((clampedP - 0.04) / 0.04, 0), 1)
@@ -498,11 +511,11 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
               : 0;
 
           if (dockedGunEl) {
-            dockedGunEl.style.opacity = (1 - swapT).toFixed(3);
-            dockedGunEl.style.transform = `translate3d(${(-pullT * 14).toFixed(1)}px, ${(pullT * 3).toFixed(1)}px, 0)`;
+            dockedGunEl.style.opacity = swapT >= 0.98 ? "0" : "1";
+            dockedGunEl.style.transform = `translate3d(${(pullT * pullShiftX).toFixed(1)}px, ${(pullT * pullShiftY).toFixed(1)}px, 0)`;
           }
           if (dockedShadowEl) {
-            dockedShadowEl.style.opacity = (1 - swapT).toFixed(3);
+            dockedShadowEl.style.opacity = (1 - pullT).toFixed(3);
           }
 
           let curRot: number;
@@ -518,10 +531,17 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
             curRot = dockedRot + (startCurveRot - dockedRot) * rotT;
             smoothedRot = curRot;
 
+            const moveT = easeOutQuad(
+              Math.min(Math.max((clampedP - 0.03) / 0.05, 0), 1)
+            );
             gunCenterX =
-              seatedCenterX + (detachedCenterX - seatedCenterX) * pullT;
+              (dockedCablePt ? dockedCablePt.x + pullShiftX - tailAnchor.x : seatedCenterX) +
+              (detachedCenterX - (dockedCablePt ? dockedCablePt.x + pullShiftX - tailAnchor.x : seatedCenterX)) *
+                moveT;
             gunCenterY =
-              seatedCenterY + (detachedCenterY - seatedCenterY) * pullT;
+              (dockedCablePt ? dockedCablePt.y + pullShiftY - tailAnchor.y : seatedCenterY) +
+              (detachedCenterY - (dockedCablePt ? dockedCablePt.y + pullShiftY - tailAnchor.y : seatedCenterY)) *
+                moveT;
 
             const curTailOff = getLocalOffsetFromPct(
               cablePct,
@@ -535,13 +555,13 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
               x: gunCenterX + curTailOff.x,
               y: gunCenterY + curTailOff.y,
             };
-            // At 0% scroll, anchor cable cleanly to the docked gun's boot; blend to animated gun handle as it swaps
-            tailPt = dockedCablePt
-              ? {
-                  x: dockedCablePt.x + (animTail.x - dockedCablePt.x) * swapT,
-                  y: dockedCablePt.y + (animTail.y - dockedCablePt.y) * swapT,
-                }
-              : animTail;
+            tailPt =
+              dockedCablePt && clampedP <= 0.03
+                ? {
+                    x: dockedCablePt.x + pullShiftX * pullT,
+                    y: dockedCablePt.y + pullShiftY * pullT,
+                  }
+                : animTail;
           } else {
             motionTween.progress(arcT);
             const easedInsert = easeOutQuad(insertT);
@@ -793,7 +813,7 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
           className="charge-flow"
           mask={`url(#${revealMaskId})`}
           fill="none"
-          stroke="#77B028"
+          stroke="var(--color-brand)"
           strokeWidth="4"
           strokeLinecap="round"
           strokeDasharray="14 46"
@@ -816,7 +836,7 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
       <div
         ref={gunRef}
         style={{ opacity: 0 }}
-        className="pointer-events-none absolute left-0 top-0 z-[16] aspect-[826/787] w-[74px] overflow-visible will-change-transform sm:w-[88px]"
+        className="pointer-events-none absolute left-0 top-0 z-[19] aspect-[826/787] w-[74px] overflow-visible will-change-transform sm:w-[88px]"
       >
         <Image
           src="/images/charging-gun.png"

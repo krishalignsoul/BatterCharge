@@ -9,40 +9,35 @@ export function HeroSection() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-8 lg:grid-cols-12">
         {/* Left: Content Header */}
         <div className="relative z-20 lg:col-span-7">
-          <span className="inline-flex items-center gap-2 rounded-full border border-[#101F2B]/15 bg-[#DCE7E3]/55 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-[#101F2B]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#77B028]" />
-            {HERO_SECTION_DATA.badge}
-          </span>
-
-          <h1 className="mt-6 text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-[#101F2B] sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-6xl">
             {HERO_SECTION_DATA.titleLead}{" "}
-            <span className="text-[#77B028]">
+            <span className="text-brand-heading">
               {HERO_SECTION_DATA.titleAccent}
             </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#263D47]/85 sm:text-lg">
+          <p className="mt-5 max-w-xl text-base leading-relaxed text-body/85 sm:text-lg">
             {HERO_SECTION_DATA.subtitle}
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <Link
               href={LANDING_ROUTES.HOW_IT_WORKS}
-              className="group inline-flex items-center gap-2 rounded-full bg-[#101F2B] px-6 py-3.5 text-xs font-semibold text-[#F7F9F5] shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#263D47] sm:text-sm"
+              className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-xs font-semibold text-background shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-body sm:text-sm"
             >
               {HERO_SECTION_DATA.primaryCtaLabel}
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
 
             <Link
-              href="#cta"
-              className="inline-flex items-center rounded-full border border-[#101F2B]/20 bg-[#F7F9F5] px-6 py-3.5 text-xs font-semibold text-[#101F2B] transition-all duration-300 hover:-translate-y-0.5 hover:border-[#77B028] hover:text-[#77B028] sm:text-sm"
+              href={LANDING_ROUTES.CONTACT_US}
+              className="inline-flex items-center rounded-full border border-foreground/20 bg-background px-6 py-3.5 text-xs font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand-ink sm:text-sm"
             >
               {HERO_SECTION_DATA.secondaryCtaLabel}
             </Link>
           </div>
 
-          <p className="mt-6 text-xs font-medium text-[#263D47]/70">
+          <p className="mt-6 text-xs font-medium text-body/70">
             {HERO_SECTION_DATA.networksNote}
           </p>
         </div>
@@ -50,17 +45,17 @@ export function HeroSection() {
         {/* Right: EV Charger Only */}
         <div className="relative flex items-center justify-center lg:col-span-5">
           <div className="relative w-full max-w-[340px] sm:max-w-[390px]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-3 left-1/2 h-7 w-[82%] -translate-x-1/2 rounded-full bg-[#101F2B]/20 blur-lg"
-            />
+            {/* Trace the cabinet roof and base to hide the lifting hooks and floor shadow. */}
             <Image
               src={HERO_SECTION_DATA.chargerImageSrc}
               alt={HERO_SECTION_DATA.chargerImageAlt}
               width={534}
               height={800}
               priority
-              className="relative z-10 mx-auto h-auto w-full object-contain drop-shadow-[0_18px_28px_rgba(16,31,43,0.16)]"
+              className="relative z-10 mx-auto h-auto w-full object-contain"
+              style={{
+                clipPath: "polygon(0 6.375%, 49% 3.125%, 51% 3.125%, 100% 9.375%, 100% 93%, 76.6% 93%, 76.6% 94.5%, 53% 97.6%, 50% 97.75%, 10.3% 95.9%, 10.3% 93%, 0 93%)",
+              }}
             />
             {/* Cabinet Bezel Occluder (z-[17]): hides wire start behind upper-left cabinet edge */}
             <Image

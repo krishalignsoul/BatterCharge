@@ -30,7 +30,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${manrope.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#F7F9F5] text-[#101F2B]">
+      <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}
       </body>
     </html>

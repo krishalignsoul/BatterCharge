@@ -90,7 +90,7 @@ export function ChargingGunSvg({ isCharging = false }: { isCharging?: boolean })
         width="22"
         height="4"
         rx="2"
-        fill={isCharging ? "#77B028" : "#4A5562"}
+        fill={isCharging ? "var(--color-brand)" : "#4A5562"}
         className="transition-colors duration-300"
       />
       {isCharging ? (
@@ -100,7 +100,7 @@ export function ChargingGunSvg({ isCharging = false }: { isCharging?: boolean })
           width="26"
           height="8"
           rx="4"
-          fill="#77B028"
+          fill="var(--color-brand)"
           opacity="0.35"
         />
       ) : null}

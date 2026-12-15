@@ -1,0 +1,83 @@
+/* Aero EV Charging Card 1, Figma 224:13932 */
+article.content {
+  --curve-radius: 27.64px;
+  --card-shadow: var(--shadow-panel);
+  height: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  font-family: "Outfit Variable", var(--font-sans-main, sans-serif);
+}
+
+.header, .metadata, .specs, .footer {
+  display: flex;
+  align-items: center;
+}
+
+.header {
+  gap: clamp(6px, 3cqw, 10px);
+  font-size: clamp(12px, 4.3cqw, 14px);
+}
+
+.symbol {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(30px, 12cqw, 38px);
+  aspect-ratio: 1;
+  border: 1px solid;
+  border-radius: 50%;
+}
+
+.metadata, .caption, .footer {
+  color: var(--color-muted);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.metadata {
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+.metadata > span + span {
+  flex: none;
+}
+
+.metadata > span + span::before {
+  content: "·";
+  margin-inline: clamp(3px, 1.8cqw, 6px);
+  color: var(--color-brand);
+}
+
+.specs {
+  justify-content: space-between;
+  gap: 4px;
+  padding-block: 2px;
+  font-size: clamp(12px, 5cqw, 16px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.specs > div:first-child {
+  flex: none;
+}
+
+.caption {
+  text-wrap: balance;
+}
+
+.footer {
+  gap: 12px;
+  border-top: 1px solid var(--color-line);
+  padding-top: 8px;
+  min-width: 0;
+}
+
+@container (width < 260px) {
+  .header { gap: 6px; }
+  .metadata { font-size: 9px; }
+  .metadata > span + span::before { margin-inline: 2px; }
+  .caption { line-height: 1.1; }
+}

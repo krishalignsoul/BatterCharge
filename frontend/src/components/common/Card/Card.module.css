@@ -1,0 +1,21 @@
+.card {
+  --card-radius: var(--curve-radius, var(--radius-panel));
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  justify-content: space-between;
+  padding: var(--card-padding, 1rem);
+  border-radius: var(--card-radius);
+  color: var(--card-ink, var(--color-foreground));
+  background: var(--card-surface, var(--color-surface));
+  box-shadow: var(--card-shadow, var(--shadow-floating));
+}
+
+.caption {
+  font-size: clamp(10px, 3.2cqw, 12px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-muted);
+}

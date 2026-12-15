@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer
       id="cta"
-      className="relative z-10 overflow-hidden border-t border-[#101F2B]/10 bg-transparent pt-16 text-[#101F2B]"
+      className="relative z-10 overflow-hidden border-t border-foreground/10 bg-transparent pt-16 text-foreground"
     >
       {/* Oversized Subtle Watermark Behind Bottom Area */}
       <div
@@ -25,26 +25,26 @@ export function Footer() {
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
         <div className="grid gap-12 pb-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <h2 className="max-w-sm text-2xl font-semibold tracking-tight text-[#101F2B] sm:text-3xl">
+            <h2 className="max-w-sm text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
               {FOOTER_DATA.ctaHeading}
             </h2>
-            <p className="mt-3 text-xs text-[#263D47]/80">
+            <p className="mt-3 text-xs text-body/80">
               {FOOTER_DATA.ctaSubtext}
             </p>
 
-            <form className="mt-6 flex max-w-md items-center rounded-full bg-[#DCE7E3]/70 p-1.5 pl-5">
+            <form className="mt-6 flex max-w-md items-center rounded-full bg-line/70 p-1.5 pl-5">
               <input
                 type="email"
                 placeholder={FOOTER_DATA.inputPlaceholder}
                 aria-label={FOOTER_DATA.inputPlaceholder}
-                className="w-full bg-transparent text-sm text-[#101F2B] placeholder:text-[#263D47]/70 focus:outline-none"
+                className="w-full bg-transparent text-sm text-foreground placeholder:text-body/70 focus:outline-none"
               />
               <button
                 type="button"
-                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#101F2B] py-2 pl-4 pr-2 text-xs font-semibold text-[#F7F9F5] transition-colors hover:bg-[#263D47]"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full bg-foreground py-2 pl-4 pr-2 text-xs font-semibold text-background transition-colors hover:bg-body"
               >
                 <span>{FOOTER_DATA.ctaButton}</span>
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#F7F9F5] text-[#101F2B]">
+                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-background text-foreground">
                   →
                 </span>
               </button>
@@ -54,7 +54,7 @@ export function Footer() {
               {["in", "X", "IG"].map((social) => (
                 <span
                   key={social}
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-[#77B028] text-[11px] font-bold text-[#F7F9F5]"
+                  className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-foreground"
                 >
                   {social}
                 </span>
@@ -65,7 +65,7 @@ export function Footer() {
           <div className="grid grid-cols-3 gap-8 lg:col-span-7">
             {FOOTER_DATA.columns.map((column) => (
               <div key={column.title}>
-                <p className="text-[11px] font-semibold tracking-wider text-[#263D47]/65">
+                <p className="text-[11px] font-semibold tracking-wider text-body/65">
                   {column.title}
                 </p>
                 <ul className="mt-4 space-y-2.5">
@@ -73,7 +73,7 @@ export function Footer() {
                     <li key={link.label}>
                       <Link
                         href={link.href}
-                        className="text-xs font-medium text-[#263D47] transition-colors hover:text-[#77B028]"
+                        className="text-xs font-medium text-body transition-colors hover:text-brand-ink"
                       >
                         {link.label}
                       </Link>
@@ -85,14 +85,14 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#101F2B]/10 py-6 text-[11px] font-medium text-[#263D47]/70">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-foreground/10 py-6 text-[11px] font-medium text-body/70">
           <p>{BRAND.copyright}</p>
 
           <div className="flex items-center gap-6">
-            <Link href="#cta" className="transition-colors hover:text-[#101F2B]">
+            <Link href="#cta" className="transition-colors hover:text-foreground">
               Privacy Policy
             </Link>
-            <Link href="#cta" className="transition-colors hover:text-[#101F2B]">
+            <Link href="#cta" className="transition-colors hover:text-foreground">
               Terms &amp; Conditions
             </Link>
           </div>

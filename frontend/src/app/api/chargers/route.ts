@@ -34,10 +34,27 @@ export async function GET(req: NextRequest) {
   let centerLat = rawLat ? Number(rawLat) : NaN;
   let centerLng = rawLng ? Number(rawLng) : NaN;
 
+  // Keep the Surat carousel full when a provider returns only a few local pins.
+  function stationResults(stations: ChargingStationItem[], lat: number, lng: number) {
+    if (query.toLowerCase() !== "surat") return stations;
+    const results: ChargingStationItem[] = [];
+    for (const station of [...stations, ...CURATED_STATIONS]) {
+      const distanceKm = haversineKm(lat, lng, station.lat, station.lng);
+      if (distanceKm > 15) continue;
+      const duplicate = results.some((other) =>
+        other.id === station.id ||
+        haversineKm(other.lat, other.lng, station.lat, station.lng) < 0.1
+      );
+      if (duplicate) continue;
+      results.push({ ...station, distanceKm });
+    }
+    return results.sort((a, b) => (a.distanceKm ?? 0) - (b.distanceKm ?? 0)).slice(0, 10);
+  }
+
   // Resolve city preset first for instant response
   if ((!Number.isFinite(centerLat) || !Number.isFinite(centerLng)) && query) {
     const matchedPreset = CITY_PRESETS.find((c) =>
-      query.toLowerCase().includes(c.name.toLowerCase())
+      query.toLowerCase() === c.name.toLowerCase()
     );
     if (matchedPreset) {
       centerLat = matchedPreset.lat;
@@ -113,7 +130,7 @@ export async function GET(req: NextRequest) {
           return NextResponse.json({
             source: "google-places",
             center: { lat: resolvedLat, lng: resolvedLng },
-            stations,
+            stations: stationResults(stations, resolvedLat, resolvedLng),
           });
         }
       }
@@ -143,6 +160,11 @@ export async function GET(req: NextRequest) {
     } catch {
       // Ignore geocoding timeout
     }
+  }
+
+  // A failed search must not silently return stations from the default city.
+  if (query && (!Number.isFinite(centerLat) || !Number.isFinite(centerLng))) {
+    return NextResponse.json({ error: "Location not found" }, { status: 404 });
   }
 
   const finalLat = Number.isFinite(centerLat) ? centerLat : CITY_PRESETS[0].lat;
@@ -203,7 +225,7 @@ export async function GET(req: NextRequest) {
         return NextResponse.json({
           source: "openstreetmap",
           center: { lat: finalLat, lng: finalLng },
-          stations: mapped,
+          stations: stationResults(mapped, finalLat, finalLng),
         });
       }
     }
@@ -220,6 +242,6 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({
     source: "curated",
     center: { lat: finalLat, lng: finalLng },
-    stations: fallback,
+    stations: stationResults(fallback, finalLat, finalLng),
   });
 }

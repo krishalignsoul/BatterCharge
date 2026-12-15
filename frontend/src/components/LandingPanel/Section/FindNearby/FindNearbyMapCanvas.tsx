@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { useEffect, useRef, useState } from "react";
 import type { ChargingStationItem } from "@/constants";
 
 interface GoogleMapInstance {
+  addListener: (event: string, cb: () => void) => { remove: () => void };
+  panBy: (x: number, y: number) => void;
   setCenter: (pos: { lat: number; lng: number }) => void;
   setZoom: (zoom: number) => void;
 }
@@ -14,7 +17,9 @@ interface GoogleMarkerInstance {
 }
 
 interface GoogleInfoWindowInstance {
-  setContent: (html: string) => void;
+  addListener: (event: string, cb: () => void) => { remove: () => void };
+  close: () => void;
+  setContent: (content: HTMLElement) => void;
   open: (map: GoogleMapInstance, marker: GoogleMarkerInstance) => void;
 }
 
@@ -25,6 +30,8 @@ interface GoogleMapsNamespace {
       opts: {
         center: { lat: number; lng: number };
         zoom: number;
+        gestureHandling: "greedy";
+        zoomControl?: boolean;
         mapTypeControl?: boolean;
         streetViewControl?: boolean;
         fullscreenControl?: boolean;
@@ -54,19 +61,25 @@ declare global {
   }
 }
 
-interface FindNearbyMapCanvasProps {
+const StationMap = dynamic(() => import("./StationMap"), { ssr: false });
+
+export interface FindNearbyMapCanvasProps {
+  padding: { left: number; top: number; bottom: number };
+  exploring: boolean;
+  onReleaseFocus: () => void;
   googleMapsKey: string;
   center: { lat: number; lng: number };
-  activeCity: string;
   stations: ChargingStationItem[];
   selectedStation: ChargingStationItem | null;
   onSelectStation: (station: ChargingStationItem) => void;
 }
 
 export function FindNearbyMapCanvas({
+  padding,
+  exploring,
+  onReleaseFocus,
   googleMapsKey,
   center,
-  activeCity,
   stations,
   selectedStation,
   onSelectStation,
@@ -115,13 +128,23 @@ export function FindNearbyMapCanvas({
       mapInstanceRef.current = new gm.Map(mapContainerRef.current, {
         center,
         zoom: 13,
+        gestureHandling: "greedy",
+        zoomControl: false,
         mapTypeControl: false,
         streetViewControl: false,
         fullscreenControl: true,
       });
       infoWindowRef.current = new gm.InfoWindow();
-    } else {
-      mapInstanceRef.current.setCenter(center);
+    }
+    const map = mapInstanceRef.current;
+    infoWindowRef.current?.close();
+    if (!exploring) {
+      map.setZoom(selectedStation ? 15 : 13);
+      map.setCenter(selectedStation
+        ? { lat: selectedStation.lat, lng: selectedStation.lng }
+        : center
+      );
+      map.panBy(-padding.left / 2, (padding.bottom - padding.top) / 2);
     }
 
     for (const m of markersRef.current) {
@@ -129,6 +152,7 @@ export function FindNearbyMapCanvas({
     }
     markersRef.current = [];
 
+    const palette = getComputedStyle(mapContainerRef.current);
     for (const station of stations) {
       const isSelected = selectedStation?.id === station.id;
       const marker = new gm.Marker({
@@ -138,63 +162,46 @@ export function FindNearbyMapCanvas({
         icon: {
           path: gm.SymbolPath.CIRCLE,
           scale: isSelected ? 10 : 8,
-          fillColor: isSelected ? "#101F2B" : "#77B028",
+          fillColor: palette.getPropertyValue(isSelected ? "--color-brand" : "--color-foreground").trim(),
           fillOpacity: 1,
-          strokeColor: "#F7F9F5",
+          strokeColor: palette.getPropertyValue("--color-surface").trim(),
           strokeWeight: 2.5,
         },
       });
-      marker.addListener("click", () => {
-        onSelectStation(station);
-        mapInstanceRef.current?.setCenter({ lat: station.lat, lng: station.lng });
-        mapInstanceRef.current?.setZoom(14);
-        if (infoWindowRef.current && mapInstanceRef.current) {
-          infoWindowRef.current.setContent(
-            `<div style="font-family:sans-serif;padding:4px 2px;color:#101F2B;max-width:220px;">
-              <strong style="font-size:13px;">${station.name}</strong>
-              <p style="font-size:11px;margin:4px 0;color:#263D47;">${station.address}</p>
-              <span style="font-size:11px;font-weight:700;color:#77B028;">${station.powerKw} kW • ${station.connectors.join(", ")}</span>
-            </div>`
-          );
-          infoWindowRef.current.open(mapInstanceRef.current, marker);
-        }
-      });
+      marker.addListener("click", () => onSelectStation(station));
+      if (isSelected && infoWindowRef.current) {
+        const content = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = station.name;
+        const address = document.createElement("p");
+        address.textContent = station.address;
+        content.append(title, address, `${station.powerKw} kW • ${station.connectors.join(", ")}`);
+        infoWindowRef.current.setContent(content);
+        infoWindowRef.current.open(map, marker);
+      }
       markersRef.current.push(marker);
     }
-  }, [googleMapsKey, mapsSdkReady, center, stations, selectedStation, onSelectStation]);
 
-  // Embedded Google Maps URL displayed directly inside our website when no JS API key is set
-  const embeddedMapUrl = useMemo(() => {
-    if (selectedStation) {
-      return `https://maps.google.com/maps?q=${encodeURIComponent(
-        `${selectedStation.lat},${selectedStation.lng} (${selectedStation.name})`
-      )}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
-    }
-    const qParam =
-      activeCity && activeCity !== "Near Me"
-        ? `EV charging stations in ${activeCity}`
-        : `EV charging stations near ${center.lat.toFixed(4)},${center.lng.toFixed(4)}`;
-    return `https://maps.google.com/maps?q=${encodeURIComponent(
-      qParam
-    )}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
-  }, [selectedStation, activeCity, center]);
+    if (exploring) return;
+    const listeners = [
+      map.addListener("dragstart", onReleaseFocus),
+      map.addListener("zoom_changed", onReleaseFocus),
+      infoWindowRef.current?.addListener("closeclick", onReleaseFocus),
+    ];
+    return () => listeners.forEach((listener) => listener?.remove());
+  }, [googleMapsKey, mapsSdkReady, padding, center, stations, selectedStation, onSelectStation, exploring, onReleaseFocus]);
 
-  return (
-    <div className="lg:col-span-7">
-      <div className="relative h-[460px] w-full overflow-hidden rounded-2xl border border-[#101F2B]/15 bg-[#DCE7E3]/40 shadow-sm sm:h-[600px]">
-        {googleMapsKey ? (
-          <div ref={mapContainerRef} className="h-full w-full" />
-        ) : (
-          <iframe
-            title="Nearby EV Charging Stations Map"
-            src={embeddedMapUrl}
-            loading="lazy"
-            referrerPolicy="no-referrer-when-downgrade"
-            className="h-full w-full border-0"
-            allowFullScreen
-          />
-        )}
-      </div>
-    </div>
+  return googleMapsKey ? (
+    <div ref={mapContainerRef} className="h-full w-full" />
+  ) : (
+    <StationMap
+      padding={padding}
+      exploring={exploring}
+      onReleaseFocus={onReleaseFocus}
+      center={center}
+      stations={stations}
+      selectedStation={selectedStation}
+      onSelectStation={onSelectStation}
+    />
   );
 }

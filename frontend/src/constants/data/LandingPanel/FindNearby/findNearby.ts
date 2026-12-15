@@ -31,7 +31,7 @@ export const FIND_NEARBY_DATA = {
   titleLead: "Find nearby",
   titleAccent: "EV chargers",
   subtitle:
-    "Explore verified EV fast-charging hubs across every major Indian network right here — search by city, connector, or your live GPS location.",
+    "Search by city, area or pincode to compare charging speeds, connectors and prices.",
   searchPlaceholder: "Search city, area, or pincode (e.g. Surat, Bandra, Indiranagar)...",
   nearMeLabel: "Use My Location",
   connectors: ["All", "CCS2", "Type 2", "CHAdeMO"] as const,
@@ -45,6 +45,15 @@ export const CITY_PRESETS: CityPreset[] = [
   { name: "Bengaluru", lat: 12.9716, lng: 77.5946 },
   { name: "Delhi", lat: 28.6139, lng: 77.209 },
 ];
+
+const smcCharger = {
+  operator: "SMC",
+  connectors: ["CCS2", "CHAdeMO", "Type 2"],
+  powerKw: 50,
+  powerRange: "22–50 kW",
+  priceRange: "₹14 + GST",
+  status: "Fast DC",
+} satisfies Pick<ChargingStationItem, "operator" | "connectors" | "powerKw" | "powerRange" | "priceRange" | "status">;
 
 export const CURATED_STATIONS: ChargingStationItem[] = [
   {
@@ -97,6 +106,64 @@ export const CURATED_STATIONS: ChargingStationItem[] = [
     reliabilityLabel: "Highly Reliable",
     status: "24/7 Open",
     rating: 4.7,
+  },
+  // https://www.suratmunicipal.gov.in/Information/EVChargingStations
+  // https://beeindia.gov.in/WriteReadData/RTF1984/EV_PCS_Data_29277.pdf (pp. 176–179)
+  {
+    id: "surat-smc-parley-point",
+    name: "Parley Point Bridge",
+    address: "Below Parley Point Bridge, Surat Dumas Road, Surat",
+    lat: 21.174802,
+    lng: 72.794563,
+    ...smcCharger,
+  },
+  {
+    id: "surat-smc-katargam",
+    name: "Katargam Community Hall",
+    address: "Vastadevi Road, Katargam, Surat",
+    lat: 21.21715,
+    lng: 72.834451,
+    ...smcCharger,
+  },
+  {
+    id: "surat-smc-night-food-plaza",
+    name: "Night Food Plaza",
+    address: "Lake View Garden parking, Piplod, Surat",
+    lat: 21.163531,
+    lng: 72.781095,
+    ...smcCharger,
+  },
+  {
+    id: "surat-smc-sanjeev-kumar",
+    name: "Sanjeev Kumar Auditorium",
+    address: "Behind Rajhans Cinema, Pal, Surat",
+    lat: 21.18581,
+    lng: 72.784725,
+    ...smcCharger,
+  },
+  {
+    id: "surat-smc-sarthana",
+    name: "Sarthana Nature Park",
+    address: "Sarthana Jakat Naka, Surat–Kamrej Road, Surat",
+    lat: 21.230115,
+    lng: 72.898626,
+    ...smcCharger,
+  },
+  {
+    id: "surat-smc-ved-road",
+    name: "SMC Health Club",
+    address: "Ved Road, Surat",
+    lat: 21.2211,
+    lng: 72.822063,
+    ...smcCharger,
+  },
+  {
+    id: "surat-smc-dumbhal",
+    name: "South East Zone Office",
+    address: "Model Town Road, Dumbhal, Surat",
+    lat: 21.183735,
+    lng: 72.86,
+    ...smcCharger,
   },
   {
     id: "ahm-sg-1",

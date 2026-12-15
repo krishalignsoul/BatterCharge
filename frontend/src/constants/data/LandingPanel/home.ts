@@ -241,7 +241,8 @@ export const FOOTER_DATA = {
     {
       title: "SUPPORT",
       links: [
-        { label: "Help Center", href: "#faq" },
+        { label: "Help Center", href: LANDING_ROUTES.FAQ },
+        { label: "Contact Us", href: LANDING_ROUTES.CONTACT_US },
         { label: "Privacy Policy", href: "#cta" },
         { label: "Terms of Service", href: "#cta" },
       ],
