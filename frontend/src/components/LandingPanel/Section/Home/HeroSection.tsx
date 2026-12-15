@@ -22,7 +22,7 @@ export function HeroSection() {
 
           <div className="mt-8 flex flex-wrap items-center gap-3.5">
             <Link
-              href={LANDING_ROUTES.HOW_IT_WORKS}
+              href={LANDING_ROUTES.DOWNLOAD}
               className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-xs font-semibold text-background shadow-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-body sm:text-sm"
             >
               {HERO_SECTION_DATA.primaryCtaLabel}

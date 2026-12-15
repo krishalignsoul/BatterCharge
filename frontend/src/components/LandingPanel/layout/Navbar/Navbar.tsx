@@ -1,20 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Download, Menu, X } from "lucide-react";
 import Link from "next/link";
-import { BRAND, LANDING_ROUTES, NAV_ITEMS } from "@/constants";
+import { GridLines } from "../GridLines";
+import { BRAND, HERO_SECTION_DATA, LANDING_ROUTES, NAV_ITEMS } from "@/constants";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-20 border-b border-foreground/10 bg-background">
-      <div className="mx-auto flex min-h-16 max-w-7xl flex-wrap items-center justify-between px-4 sm:px-8">
+      <GridLines />
+      <div className="relative mx-auto flex min-h-16 items-center justify-between px-4 sm:px-8 lg:grid lg:grid-cols-[1fr_min(64%,51.2rem)_1fr] lg:px-0 lg:max-w-[96rem]">
         <Link
           href={LANDING_ROUTES.HOME}
           onClick={() => setOpen(false)}
-          className="flex items-center gap-2.5 text-foreground transition-opacity hover:opacity-80"
+          className="flex items-center gap-2.5 lg:justify-self-center lg:gap-2 xl:gap-2.5 text-foreground transition-opacity hover:opacity-80"
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-foreground text-brand">
             <svg
@@ -36,46 +38,50 @@ export function Navbar() {
         <nav
           id="primary-navigation"
           aria-label="Primary"
-          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-foreground/10 bg-background px-4 pb-3 text-sm font-medium text-body sm:px-8 md:static md:flex md:flex-row md:gap-5 md:border-0 md:bg-transparent md:p-0 md:text-xs lg:gap-8`}
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-foreground/10 bg-background px-4 pb-3 text-sm font-medium text-body sm:px-8 max-h-[calc(100dvh-4rem)] overflow-y-auto lg:static lg:contents`}
         >
-          {NAV_ITEMS.map((item) => (
+          <div className="flex flex-col lg:flex-row lg:justify-center lg:gap-6 lg:text-xs xl:gap-8">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="flex min-h-11 items-center whitespace-nowrap transition-colors hover:text-brand-ink"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold lg:mt-0 lg:flex-nowrap lg:justify-center lg:gap-1.5 lg:whitespace-nowrap lg:text-[11px] min-[87.5rem]:gap-2 min-[87.5rem]:text-xs">
             <Link
-              key={item.label}
-              href={item.href}
+              href={LANDING_ROUTES.PARTNER}
               onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center transition-colors hover:text-brand-ink"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-foreground/20 px-4 text-foreground transition-colors hover:border-brand hover:text-brand-ink lg:min-h-10 lg:px-2 min-[87.5rem]:px-3"
             >
-              {item.label}
+              Partner with us
             </Link>
-          ))}
+            <Link
+              href={LANDING_ROUTES.DOWNLOAD}
+              onClick={() => setOpen(false)}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-foreground px-4 text-background transition-colors hover:bg-body lg:min-h-10 lg:px-2 min-[87.5rem]:px-3"
+            >
+              <Download size={15} aria-hidden className="lg:hidden min-[87.5rem]:block" />
+              <span className="lg:hidden min-[87.5rem]:inline">{HERO_SECTION_DATA.primaryCtaLabel}</span>
+              <span className="hidden lg:inline min-[87.5rem]:hidden">Download</span>
+            </Link>
+          </div>
         </nav>
 
-        <div className="flex h-16 items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-foreground/12 bg-line/50 px-3 py-1.5 text-xs font-medium text-foreground">
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              className="h-3.5 w-3.5 text-foreground"
-              stroke="currentColor"
-              strokeWidth={1.8}
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="9" />
-              <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
-            </svg>
-            EN
-          </span>
-          <button
-            type="button"
-            aria-label={open ? "Close navigation" : "Open navigation"}
-            aria-controls="primary-navigation"
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-            className="flex size-11 items-center justify-center rounded-full text-foreground hover:bg-line md:hidden"
-          >
-            {open ? <X size={22} /> : <Menu size={22} />}
-          </button>
-        </div>
+        <button
+          type="button"
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-controls="primary-navigation"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className="flex size-11 items-center justify-center rounded-full text-foreground hover:bg-line lg:hidden"
+        >
+          {open ? <X size={22} /> : <Menu size={22} />}
+        </button>
       </div>
     </header>
   );

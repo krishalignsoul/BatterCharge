@@ -9,6 +9,8 @@ import type {
 } from "./landing.types";
 import { LANDING_ROUTES } from "@/constants/routes";
 
+export const CONTACT_EMAIL = "info@alignsoul.com";
+
 export const BRAND = {
   name: "BatterCharge",
   tagline: "One app for every EV charger",
@@ -16,8 +18,7 @@ export const BRAND = {
 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "How It Works", href: LANDING_ROUTES.HOW_IT_WORKS },
-  { label: "FAQ", href: LANDING_ROUTES.FAQ },
+  { label: "Features", href: LANDING_ROUTES.FEATURES },
   { label: "Find Near By", href: LANDING_ROUTES.FIND_NEAR_BY },
   { label: "Contact Us", href: LANDING_ROUTES.CONTACT_US },
   { label: "About Us", href: LANDING_ROUTES.ABOUT_US },

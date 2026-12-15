@@ -7,13 +7,13 @@ import {
   FIND_NEARBY_DATA,
   type ChargingStationItem,
 } from "@/constants";
-import { LocationSearchBar } from "@/components/common";
+import { MapSearchSection } from "./MapSearchSection";
 import { FindNearbyMapCanvas } from "./FindNearbyMapCanvas";
 import { FindNearbyStationsList } from "./FindNearbyStationsList";
 
 const GOOGLE_MAPS_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "";
 
-export function NearbyChargersMap() {
+export function FindNearby() {
   const mapArea = useRef<HTMLElement>(null);
   const searchPanel = useRef<HTMLDivElement>(null);
   const cardPanel = useRef<HTMLDivElement>(null);
@@ -72,7 +72,7 @@ export function NearbyChargersMap() {
         const response = await fetch(`/api/chargers?${params}`, { signal });
         if (signal.aborted) return;
         if (response.status === 404) {
-          setError("Location not found. Try a city, area or pincode.");
+          setError(FIND_NEARBY_DATA.locationError);
           return;
         }
         if (!response.ok) throw new Error("Station lookup failed");
@@ -94,7 +94,7 @@ export function NearbyChargersMap() {
           );
         }
       } catch {
-        if (search && !signal.aborted) setError("Couldn’t load stations. Please try again.");
+        if (search && !signal.aborted) setError(FIND_NEARBY_DATA.lookupError);
       } finally {
         if (!signal.aborted) setLoading(false);
       }
@@ -120,32 +120,15 @@ export function NearbyChargersMap() {
       </div>
       <div className="pointer-events-none flex min-h-0 flex-1 flex-col">
         <div ref={searchPanel} className="pointer-events-none relative z-20 mx-3 mt-3 max-w-[450px] shrink-0 sm:ml-5 sm:mt-5 lg:my-auto lg:ml-9">
-          <div
-            aria-hidden="true"
-            className="absolute -inset-x-[25%] -inset-y-12 -z-10 rounded-[50%] lg:-inset-y-24 lg:-left-[55%] lg:-right-[24%]"
-            style={{
-              background: "radial-gradient(ellipse closest-side, var(--color-background) 42%, color-mix(in srgb, var(--color-background) 90%, transparent) 60%, transparent 100%)",
+          <MapSearchSection
+            loading={loading}
+            error={error}
+            onSearch={(location) => {
+              setError(null);
+              setLoading(true);
+              setSearch({ location });
             }}
           />
-          <h1 className="mb-3 text-[clamp(1.25rem,5.8vw,2rem)] font-bold leading-[1.08] tracking-[-0.04em] lg:mb-4 lg:text-5xl lg:[@media(max-height:680px)]:text-3xl">
-            {FIND_NEARBY_DATA.titleLead}{" "}
-            <span className="lg:block">{FIND_NEARBY_DATA.titleAccent}</span>
-          </h1>
-          <p className="mb-6 hidden max-w-[370px] text-base font-medium leading-relaxed lg:[@media(min-height:681px)]:block">
-            {FIND_NEARBY_DATA.subtitle}
-          </p>
-          <div className="pointer-events-auto">
-            <LocationSearchBar
-              buttonLabel="Find chargers"
-              loading={loading}
-              error={error}
-              onSearch={(location) => {
-                setError(null);
-                setLoading(true);
-                setSearch({ location });
-              }}
-            />
-          </div>
         </div>
       </div>
       <div ref={cardPanel} className="pointer-events-none relative z-10 mb-[max(2rem,env(safe-area-inset-bottom))] shrink-0">

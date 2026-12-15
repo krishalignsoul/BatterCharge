@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NearbyChargersMap } from "@/components/LandingPanel/Section/FindNearby";
+import { FindNearby } from "@/components/LandingPanel/Section/FindNearby";
 
 export const metadata: Metadata = {
   title: "Find Nearby EV Chargers — BatterCharge",
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function FindNearbyPage() {
-  return <NearbyChargersMap />;
+  return <FindNearby />;
 }

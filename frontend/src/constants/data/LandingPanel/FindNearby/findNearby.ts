@@ -32,6 +32,9 @@ export const FIND_NEARBY_DATA = {
   titleAccent: "EV chargers",
   subtitle:
     "Search by city, area or pincode to compare charging speeds, connectors and prices.",
+  buttonLabel: "Find chargers",
+  locationError: "Location not found. Try a city, area or pincode.",
+  lookupError: "Couldn’t load stations. Please try again.",
   searchPlaceholder: "Search city, area, or pincode (e.g. Surat, Bandra, Indiranagar)...",
   nearMeLabel: "Use My Location",
   connectors: ["All", "CCS2", "Type 2", "CHAdeMO"] as const,

@@ -7,3 +7,4 @@ export { HowItWorks } from "./HowItWorks";
 export { ReliabilityFactsSection } from "./ReliabilityFactsSection";
 export { ReviewsSection } from "./ReviewsSection";
 export { FAQSection } from "./FAQSection";
+export { DownloadSection } from "./DownloadSection";
