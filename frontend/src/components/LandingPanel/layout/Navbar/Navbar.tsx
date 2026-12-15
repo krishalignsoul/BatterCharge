@@ -39,14 +39,14 @@ export function Navbar() {
           className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-[#101F2B]/10 bg-[#F7F9F5] px-4 pb-3 text-sm font-medium text-[#263D47] sm:px-8 md:static md:flex md:flex-row md:gap-5 md:border-0 md:bg-transparent md:p-0 md:text-xs lg:gap-8`}
         >
           {NAV_ITEMS.map((item) => (
-            <a
+            <Link
               key={item.label}
               href={item.href}
               onClick={() => setOpen(false)}
               className="flex min-h-11 items-center transition-colors hover:text-[#77B028]"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
