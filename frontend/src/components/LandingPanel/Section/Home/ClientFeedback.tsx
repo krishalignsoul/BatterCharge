@@ -60,13 +60,13 @@ export function ClientFeedback() {
         </article>
 
         {/* 3-Column Asymmetric Bento Grid */}
-        <div className="mt-12 flex w-full flex-col gap-3 lg:grid lg:grid-cols-3">
+        <div className="mt-12 grid w-full gap-3 lg:grid-cols-3">
           {/* Left Column: Tall Sage Card + Short Green Card */}
-          <div className="flex h-full flex-col gap-3 md:flex-row lg:flex-col">
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-1 lg:grid-rows-[1fr_auto]">
             <TimelineContent
               animationNum={0}
               timelineRef={testimonialRef}
-              className="relative flex flex-[7] flex-col justify-between overflow-hidden bc-panel p-6 text-foreground"
+              className="relative flex flex-col justify-between overflow-hidden bc-panel p-6 text-foreground lg:pt-16"
             >
               <div className="pointer-events-none absolute inset-0 bg-grid-lines [mask-image:radial-gradient(ellipse_80%_55%_at_50%_0%,currentColor_70%,transparent_110%)]" />
               <article className="relative z-10 mt-auto">
@@ -93,7 +93,7 @@ export function ClientFeedback() {
             <TimelineContent
               animationNum={1}
               timelineRef={testimonialRef}
-              className="relative flex flex-[3] flex-col justify-between overflow-hidden rounded-panel border border-brand-ink bg-brand-ink p-6 text-background"
+              className="relative flex flex-col justify-between overflow-hidden rounded-panel border border-brand-ink bg-brand-ink p-6 text-background"
             >
               <article className="mt-auto">
                 <StarRow light />
@@ -118,13 +118,13 @@ export function ClientFeedback() {
           </div>
 
           {/* Center Column: 2 Dark Navy Cards */}
-          <div className="flex h-full flex-col gap-3">
+          <div className="grid auto-rows-fr gap-3 md:grid-cols-2 lg:grid-cols-1">
             {[reviews[2], reviews[3]].map((item, idx) => (
               <TimelineContent
                 key={item.name}
                 animationNum={idx + 2}
                 timelineRef={testimonialRef}
-                className="relative flex flex-1 flex-col justify-between overflow-hidden rounded-panel border border-foreground bg-foreground p-6 text-background"
+                className="relative flex flex-col justify-between overflow-hidden rounded-panel border border-foreground bg-foreground p-6 text-background"
               >
                 <article className="mt-auto">
                   <StarRow />
@@ -150,11 +150,11 @@ export function ClientFeedback() {
           </div>
 
           {/* Right Column: Short Green Card + Tall Sage Card */}
-          <div className="flex h-full flex-col gap-3 md:flex-row lg:flex-col">
+          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-1 lg:grid-rows-[auto_1fr]">
             <TimelineContent
               animationNum={4}
               timelineRef={testimonialRef}
-              className="relative flex flex-[3] flex-col justify-between overflow-hidden rounded-panel border border-brand-ink bg-brand-ink p-6 text-background"
+              className="relative flex flex-col justify-between overflow-hidden rounded-panel border border-brand-ink bg-brand-ink p-6 text-background"
             >
               <article className="mt-auto">
                 <StarRow light />
@@ -180,7 +180,7 @@ export function ClientFeedback() {
             <TimelineContent
               animationNum={5}
               timelineRef={testimonialRef}
-              className="relative flex flex-[7] flex-col justify-between overflow-hidden bc-panel p-6 text-foreground"
+              className="relative flex flex-col justify-between overflow-hidden bc-panel p-6 text-foreground lg:pt-16"
             >
               <div className="pointer-events-none absolute inset-0 bg-grid-lines [mask-image:radial-gradient(ellipse_80%_55%_at_50%_0%,currentColor_70%,transparent_110%)]" />
               <article className="relative z-10 mt-auto">
