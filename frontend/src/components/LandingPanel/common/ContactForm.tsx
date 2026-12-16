@@ -10,33 +10,23 @@ import { BRAND } from "@/constants/common";
 import { CONTACT_FORM_DATA as data } from "@/constants/LandingPanel";
 import styles from "@/styles/LandingPanel/Section/ContactUs/ContactForm.module.css";
 
-const labelStyle = "mb-2 block text-[11px] font-bold uppercase tracking-[0.14em] text-body";
-const controlStyle = "w-full rounded-2xl border border-line bg-background py-4 pr-4 text-base placeholder:text-body/70 focus:outline-2 focus:outline-brand sm:text-sm";
 const iconStyle = "pointer-events-none absolute top-4.5 left-4 text-body";
 
 interface FieldProps {
   label: string;
-  floating: boolean;
   fullWidth?: boolean;
   children: ReactNode;
 }
 
-function Field({ label, floating, fullWidth, children }: FieldProps) {
+function Field({ label, fullWidth, children }: FieldProps) {
   return (
     <label className={`min-w-0 ${fullWidth ? "sm:col-span-2" : ""}`}>
-      {floating ? (
-        <span className={styles.field}>
-          {children}
-          <span aria-hidden className={styles.highlight} />
-          <span aria-hidden className={styles.bar} />
-          <span className={styles.label}>{label}</span>
-        </span>
-      ) : (
-        <>
-          <span className={labelStyle}>{label}</span>
-          <span className="relative block">{children}</span>
-        </>
-      )}
+      <span className={styles.field}>
+        {children}
+        <span aria-hidden className={styles.highlight} />
+        <span aria-hidden className={styles.bar} />
+        <span className={styles.label}>{label}</span>
+      </span>
     </label>
   );
 }
@@ -44,13 +34,10 @@ function Field({ label, floating, fullWidth, children }: FieldProps) {
 interface ContactFormProps {
   email: string;
   partnership?: boolean;
-  floatingLabels?: boolean;
 }
 
-export function ContactForm({ email, partnership = false, floatingLabels = false }: ContactFormProps) {
+export function ContactForm({ email, partnership = false }: ContactFormProps) {
   const form = partnership ? data.partnership : data.contact;
-
-  const control = floatingLabels ? styles.control : controlStyle;
 
   function openDraft(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -67,7 +54,7 @@ export function ContactForm({ email, partnership = false, floatingLabels = false
   return (
     <section
       id="contact-form"
-      className={`scroll-mt-20 min-w-0 ${partnership ? "" : "bc-panel p-5 sm:p-10 xl:p-12"}`}
+      className="bc-panel min-w-0 scroll-mt-20 p-5 sm:p-10 xl:p-12"
     >
       <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
         {form.titleLead} <span className="text-brand-heading">{form.titleAccent}</span>
@@ -75,10 +62,10 @@ export function ContactForm({ email, partnership = false, floatingLabels = false
       <p className="mt-3 text-sm text-body">{form.note}</p>
       <form onSubmit={openDraft} className="mt-8 grid gap-6 sm:grid-cols-2">
         {form.fields.map(({ name, label, type, placeholder, icon: Icon }) => (
-          <Field key={name} label={`${label} *`} floating={floatingLabels} fullWidth={name === "name"}>
+          <Field key={name} label={`${label} *`} fullWidth={name === "name"}>
             <Icon className={iconStyle} size={18} aria-hidden="true" />
             <input
-              className={`${control} pl-12`}
+              className={`${styles.control} pl-12`}
               name={name}
               autoComplete={name}
               type={type}
@@ -90,16 +77,16 @@ export function ContactForm({ email, partnership = false, floatingLabels = false
             />
           </Field>
         ))}
-        <Field label={`${form.topicLabel} *`} floating={floatingLabels} fullWidth>
-          <select name="topic" defaultValue="" required className={`${control} pl-4`}>
+        <Field label={`${form.topicLabel} *`} fullWidth>
+          <select name="topic" defaultValue="" required className={`${styles.control} pl-4`}>
             <option disabled value="">{form.topicPlaceholder}</option>
             {form.topics.map((topic) => <option key={topic}>{topic}</option>)}
           </select>
-          {floatingLabels && <ChevronDown className={styles.chevron} size={18} aria-hidden />}
+          <ChevronDown className={styles.chevron} size={18} aria-hidden />
         </Field>
-        <Field label={data.messageLabel} floating={floatingLabels} fullWidth>
+        <Field label={data.messageLabel} fullWidth>
           <MessageSquare className={iconStyle} size={18} aria-hidden="true" />
-          <textarea className={`${control} block min-h-32 pl-12`} rows={4} name="message" maxLength={1000} placeholder={form.placeholder} />
+          <textarea className={`${styles.control} block min-h-32 pl-12`} rows={4} name="message" maxLength={1000} placeholder={form.placeholder} />
         </Field>
         <div className="sm:col-span-2">
           <button type="submit" className="inline-flex cursor-pointer items-center gap-3 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background transition-colors hover:bg-body">

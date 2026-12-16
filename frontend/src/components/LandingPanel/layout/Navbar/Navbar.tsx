@@ -11,11 +11,11 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-foreground/10 bg-background">
-      <div className="relative mx-auto flex min-h-16 max-w-7xl items-center justify-between px-4 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] min-[116rem]:max-w-none min-[116rem]:grid-cols-[1fr_var(--container-7xl)_1fr] min-[116rem]:px-0">
+      <div className="relative mx-auto flex min-h-16 max-w-7xl items-center justify-between px-4 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] min-[119rem]:max-w-none min-[119rem]:grid-cols-[1fr_var(--container-7xl)_1fr] min-[119rem]:px-0">
         <Link
           href={LANDING_ROUTES.HOME}
           onClick={() => setOpen(false)}
-          className="flex items-center gap-2.5 lg:justify-self-start min-[116rem]:justify-self-end min-[116rem]:mr-3 lg:gap-2 xl:gap-2.5 text-foreground transition-opacity hover:opacity-80"
+          className="flex items-center gap-2.5 lg:justify-self-start min-[119rem]:justify-self-end min-[119rem]:mr-3 lg:gap-2 xl:gap-2.5 text-foreground transition-opacity hover:opacity-80"
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-foreground text-brand">
             <svg
@@ -31,15 +31,15 @@ export function Navbar() {
               <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />
             </svg>
           </span>
-          <span className="text-lg font-bold tracking-tight">{BRAND.name}</span>
+          <span className="text-xl font-bold tracking-tight">{BRAND.name}</span>
         </Link>
 
         <nav
           id="primary-navigation"
           aria-label="Primary"
-          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-foreground/10 bg-background px-4 pb-3 text-sm font-medium text-body sm:px-8 max-h-[calc(100dvh-4rem)] overflow-y-auto lg:static lg:contents`}
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-foreground/10 bg-background px-4 pb-3 text-base font-medium text-body sm:px-8 max-h-[calc(100dvh-4rem)] overflow-y-auto lg:static lg:contents`}
         >
-          <div className="flex flex-col lg:flex-row lg:justify-center lg:gap-6 lg:text-xs xl:gap-8">
+          <div className="flex flex-col lg:flex-row lg:justify-center lg:gap-6 xl:gap-8">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.label}
@@ -51,7 +51,7 @@ export function Navbar() {
               </Link>
             ))}
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold lg:mt-0 lg:flex-nowrap lg:justify-self-end min-[116rem]:justify-self-start min-[116rem]:ml-3 lg:gap-1.5 lg:whitespace-nowrap lg:text-[11px] min-[87.5rem]:gap-2 min-[87.5rem]:text-xs">
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold lg:mt-0 lg:flex-nowrap lg:justify-self-end min-[119rem]:justify-self-start min-[119rem]:ml-3 lg:gap-1.5 lg:whitespace-nowrap min-[87.5rem]:gap-2">
             <Link
               href={LANDING_ROUTES.PARTNER}
               onClick={() => setOpen(false)}
