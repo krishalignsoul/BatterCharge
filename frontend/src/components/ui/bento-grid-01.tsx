@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { TimelineContent } from "@/components/common/TimelineContent/TimelineContent";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { BatteryCharging, Car, Check, MapPin, PlugZap, Zap } from "lucide-react";
 
@@ -203,40 +204,41 @@ const cards = [
   },
 ];
 
-function FeatureCard({ card, index, animate }: { card: (typeof cards)[number]; index: number; animate: boolean }) {
-  const ref = useRef<HTMLElement>(null);
+function FeaturePreview({ Preview }: { Preview: (typeof cards)[number]["Preview"] }) {
+  const ref = useRef<HTMLDivElement>(null);
   const visible = useInView(ref, { amount: 0.2 });
-  const { Preview, title, text, style } = card;
+  const reduced = useReducedMotion();
+
   return (
-    <motion.article
-      ref={ref}
-      className={`flex min-w-0 flex-col overflow-hidden rounded-panel border border-line p-5 shadow-panel lg:p-7 ${style}`}
-      initial={false}
-      whileInView={
-        animate ? { opacity: [0, 1], y: [28, 0], transition: { duration: 0.5, delay: index * 0.07 } } : undefined
-      }
-      viewport={{ once: true }}
-      whileHover={animate ? { scale: 1.015 } : undefined}
-    >
-      <div aria-hidden className="grid min-h-24 flex-1 place-items-center py-2">
-        <Preview running={animate && visible} />
-      </div>
-      <h3 className="mt-4 text-xl font-bold tracking-tight lg:text-2xl">{title}</h3>
-      <p className="mt-1 text-sm leading-relaxed opacity-80 lg:text-base">{text}</p>
-    </motion.article>
+    <div ref={ref} aria-hidden className="grid min-h-24 flex-1 place-items-center py-2">
+      <Preview running={visible && !reduced} />
+    </div>
   );
 }
 
 export default function FeatureBentoGrid() {
-  const reduced = useReducedMotion();
   return (
-    <section aria-labelledby="feature-grid-heading" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-      <h2 id="feature-grid-heading" className="mb-9 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+    <section aria-label="Charging tools" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+      <TimelineContent
+        as="h2"
+        rootMargin="0px 0px -96px 0px"
+        className="mb-9 text-3xl font-bold tracking-tight motion-reduce:transition-none sm:text-4xl lg:text-5xl"
+      >
         Charging tools <span className="text-brand-heading">at a glance</span>
-      </h2>
+      </TimelineContent>
       <div className="grid grid-flow-row-dense grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 sm:auto-rows-[minmax(14rem,auto)]">
-        {cards.map((card, index) => (
-          <FeatureCard key={card.title} card={card} index={index} animate={!reduced} />
+        {cards.map(({ Preview, title, text, style }, index) => (
+          <TimelineContent
+            key={title}
+            as="article"
+            rootMargin="0px 0px -96px 0px"
+            animationNum={index % 3}
+            className={`flex min-w-0 flex-col overflow-hidden rounded-panel border border-line p-5 shadow-panel motion-reduce:transition-none lg:p-7 ${style}`}
+          >
+            <FeaturePreview Preview={Preview} />
+            <h3 className="mt-4 text-xl font-bold tracking-tight lg:text-2xl">{title}</h3>
+            <p className="mt-1 text-sm leading-relaxed opacity-80 lg:text-base">{text}</p>
+          </TimelineContent>
         ))}
       </div>
     </section>

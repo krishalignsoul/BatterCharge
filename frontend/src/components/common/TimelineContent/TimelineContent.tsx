@@ -1,27 +1,31 @@
 "use client";
 
 import { useInViewOnce } from "@/hooks/common/useInViewOnce";
-import type React from "react";
+import { useRef, type ElementType, type RefObject, type ReactNode } from "react";
 
 type TimelineContentProps = {
-  as?: React.ElementType;
+  as?: ElementType;
   animationNum?: number;
-  timelineRef: React.RefObject<HTMLElement | null>;
+  timelineRef?: RefObject<HTMLElement | null>;
+  rootMargin?: string;
   className?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 };
 
 export function TimelineContent({
   as: Component = "div",
   animationNum = 0,
   timelineRef,
+  rootMargin,
   className = "",
   children,
 }: TimelineContentProps) {
-  const visible = useInViewOnce(timelineRef, 0.12);
+  const itemRef = useRef<HTMLElement>(null);
+  const visible = useInViewOnce(timelineRef ?? itemRef, 0.12, rootMargin);
 
   return (
     <Component
+      ref={timelineRef ? undefined : itemRef}
       style={{ transitionDelay: `${animationNum * 110}ms` }}
       className={`transition-all duration-700 ease-out ${
         visible

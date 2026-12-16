@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type RefObject } from "react";
 
-export function useInViewOnce(ref: RefObject<HTMLElement | null>, threshold: number) {
+export function useInViewOnce(ref: RefObject<HTMLElement | null>, threshold: number, rootMargin = "0px") {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -16,12 +16,12 @@ export function useInViewOnce(ref: RefObject<HTMLElement | null>, threshold: num
           observer.disconnect();
         }
       },
-      { threshold },
+      { threshold, rootMargin },
     );
 
     observer.observe(node);
     return () => observer.disconnect();
-  }, [ref, threshold]);
+  }, [ref, threshold, rootMargin]);
 
   return visible;
 }
