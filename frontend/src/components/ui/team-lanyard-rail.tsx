@@ -3,11 +3,6 @@
 import * as React from "react";
 import { useInView } from "framer-motion";
 
-export interface LanyardLink {
-  label: string;
-  href: string;
-}
-
 export interface LanyardMember {
   id: string;
   /** Accessible name, printed on both faces of the badge. */
@@ -20,12 +15,6 @@ export interface LanyardMember {
   /** Optional crop for portraits in a shared image sheet. */
   imagePosition?: string;
   imageSize?: string;
-  /** One or two sentences printed on the back. */
-  bio?: string;
-  /** Short chips on the back such as "Design systems" or "Since 2021". */
-  tags?: string[];
-  /** Contact links on the back. */
-  links?: LanyardLink[];
   /** Team colour: palette index 1–5 for the ribbon and the badge band. */
   tone?: 1 | 2 | 3 | 4 | 5;
   /** Extra lanyard length in pixels at a 124 px badge; it scales with the badge. */
@@ -260,24 +249,6 @@ function cardEdge(s: Sim, g: EdgeGeometry, i: number, side: 1 | -1) {
   ] as const;
 }
 
-function LinkIcon({ label }: { label: string }) {
-  if (/mail|@/i.test(label)) {
-    return (
-      <svg aria-hidden="true" viewBox="0 0 16 16" className="size-[1.05em] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round">
-        <rect x="2" y="3.5" width="12" height="9" rx="1.6" />
-        <path d="M2.6 4.6 8 8.9l5.4-4.3" />
-      </svg>
-    );
-  }
-  return (
-    <svg aria-hidden="true" viewBox="0 0 16 16" className="size-[1.05em] shrink-0" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M5 11 11 5M6.2 5H11v4.8" />
-    </svg>
-  );
-}
-
-const LINK_ROW = "inline-flex items-center gap-[0.3em] rounded-[0.4em] px-[0.3em] py-[0.14em] text-[0.68em] font-medium leading-tight";
-
 function Band({ tone, tall }: { tone: string; tall?: boolean }) {
   return (
     <span
@@ -323,8 +294,6 @@ const BadgeFaces = React.memo(function BadgeFaces({ item, tone }: { item: Lanyar
   const qr = React.useMemo(() => qrPath(seed), [seed]);
   const bars = React.useMemo(() => barcode(seed), [seed]);
   const digits = String(seed % 1000000000).padStart(9, "0");
-  const tags = (item.tags ?? []).slice(0, 3);
-  const links = (item.links ?? []).slice(0, 3);
   return (
     <>
       <span data-face="front" className="absolute inset-0 flex flex-col items-center overflow-hidden rounded-[0.85em] border border-line bg-surface px-[0.8em] pb-[0.7em] text-foreground [backface-visibility:hidden]" style={{ transform: "translateZ(1px)" }}>
@@ -356,21 +325,6 @@ const BadgeFaces = React.memo(function BadgeFaces({ item, tone }: { item: Lanyar
           <span className="block text-[0.87em] font-semibold leading-tight">{item.name}</span>
           <span className="block text-[0.72em] leading-snug text-muted">{item.role}</span>
         </span>
-        {item.bio && (
-          <span className="absolute inset-x-[0.85em] top-[6.4em] block">
-            <span data-bio className="line-clamp-4 block text-[0.74em] leading-[1.4]">{item.bio}</span>
-          </span>
-        )}
-        {tags.length > 0 && (
-          <span className="absolute inset-x-[0.85em] top-[10.8em] flex flex-wrap gap-[0.28em]">
-            {tags.map((tag) => <span key={tag} className="block rounded-full border border-line bg-mist/60 px-[0.6em] py-[0.16em] text-[0.6em] leading-tight text-muted">{tag}</span>)}
-          </span>
-        )}
-        {links.length > 0 && (
-          <span aria-hidden="true" className="absolute bottom-[0.75em] left-[0.6em] flex flex-col items-start gap-[0.1em] transition-opacity duration-150 motion-reduce:transition-none" style={{ opacity: "var(--drawn, 1)" }}>
-            {links.map((link) => <span key={link.label} className={LINK_ROW}><LinkIcon label={link.label} />{link.label}</span>)}
-          </span>
-        )}
         <svg aria-hidden="true" viewBox="-1 -1 23 23" className="absolute bottom-[0.8em] right-[0.8em] size-[3.9em] text-foreground">
           <path d={qr} fill="currentColor" />
         </svg>
@@ -410,7 +364,6 @@ export function TeamLanyardRail({
   const buttons = React.useRef([] as (HTMLButtonElement | null)[]);
   const flips = React.useRef([] as (HTMLSpanElement | null)[]);
   const shadows = React.useRef([] as (HTMLSpanElement | null)[]);
-  const linkLayers = React.useRef([] as (HTMLDivElement | null)[]);
   const sim = React.useRef(emptySim());
   const [size, setSize] = React.useState({ width: 0, W: MAX_W, carousel: false });
   const [innerActive, setInnerActive] = React.useState(null as number | null);
@@ -450,9 +403,6 @@ export function TeamLanyardRail({
   const setFlipped = React.useCallback((index: number | null) => {
     const L = live.current;
     if (L.flipped === index) return;
-    const old = L.flipped;
-    // the contact links unmount with the back face: keep keyboard focus on the badge instead of dropping it to <body>
-    if (old !== null && linkLayers.current[old]?.contains(document.activeElement)) buttons.current[old]?.focus({ preventScroll: true });
     L.flipped = index;
     if (!L.flippedControlled) setInnerFlipped(index);
     callbacks.current.onFlippedChange?.(index);
@@ -514,14 +464,6 @@ export function TeamLanyardRail({
       shadow.style.transform = `translate3d(${(g.W * 0.045 + lift * 3 * g.u).toFixed(2)}px,${(g.H * 0.03 + lift * 7 * g.u).toFixed(2)}px,0) scale(${(Math.max(0.12, facing) * (1 + 0.03 * lift + 0.05 * pop)).toFixed(3)},${(1 + 0.03 * lift + 0.05 * pop).toFixed(3)})`;
       shadow.style.opacity = (0.72 + 0.28 * lift).toFixed(3);
     }
-    const layer = linkLayers.current[i];
-    // shown from 9° off the back, kept through the spring overshoot (±24°) so focused links never blink out
-    const on = !!layer && Math.abs(ry - 180) < (layer.style.visibility === "visible" ? 24 : 9);
-    if (layer) {
-      layer.style.opacity = on ? "1" : "0";
-      layer.style.visibility = on ? "visible" : "hidden";
-    }
-    flip?.style.setProperty("--drawn", on ? "0" : "1");
   }, []);
 
   const step = React.useCallback(function step(now: number) {
@@ -1017,7 +959,6 @@ export function TeamLanyardRail({
           const reelTop = g.reelTops[i] ?? 0;
           const clipTop = g.clipTops[i] ?? 0;
           const cardOffset = (g.cardTops[i] ?? 0) - clipTop;
-          const links = (item.links ?? []).slice(0, 3);
           return (
             <div
               key={item.id}
@@ -1098,18 +1039,6 @@ export function TeamLanyardRail({
                     <span className="absolute block bg-white/50" style={{ left: "30%", right: "30%", top: 1, height: 1 }} />
                     <span className="absolute left-1/2 block -translate-x-1/2 rounded-full bg-background" style={{ top: g.clipH * 0.14, width: g.clipH * 0.34, height: g.clipH * 0.34, boxShadow: "inset 0 1px 1px color-mix(in oklab, black 45%, transparent)" }} />
                   </span>
-                  {isFlipped && links.length > 0 && (
-                    <div ref={(node) => { linkLayers.current[i] = node; }} data-links className="pointer-events-none absolute left-0 transition-opacity duration-150 motion-reduce:transition-none" style={{ top: cardOffset, width: W, height: g.H, fontSize: base, opacity: 0, visibility: "hidden" }}>
-                      <div className="absolute bottom-[0.75em] left-[0.6em] flex flex-col items-start gap-[0.1em]">
-                        {links.map((link) => (
-                          <a key={link.label} href={link.href} onPointerDown={(event) => { event.stopPropagation(); stop(); }} onFocus={stop} className={`${LINK_ROW} pointer-events-auto text-foreground outline-none hover:bg-mist focus-visible:ring-2 focus-visible:ring-brand-ink`}>
-                            <LinkIcon label={link.label} />
-                            {link.label}
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  )}
                 </span>
               </span>
             </div>
@@ -1136,7 +1065,6 @@ export function TeamLanyardRail({
         <div id={`${uid}-caption`} aria-live={playing ? "off" : "polite"} className="min-h-[2.6rem]">
           <p className="text-sm font-medium">{line1}</p>
           <p className="mt-0.5 text-[13px] text-muted">{line2}</p>
-          {showingBack && person?.bio && <span className="sr-only">{person.bio}</span>}
         </div>
         {action}
       </div>

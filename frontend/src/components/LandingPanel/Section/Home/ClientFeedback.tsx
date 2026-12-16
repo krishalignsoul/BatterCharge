@@ -117,9 +117,9 @@ export function ClientFeedback() {
             </TimelineContent>
           </div>
 
-          {/* Center Column: 3 Dark Navy Cards */}
+          {/* Center Column: 2 Dark Navy Cards */}
           <div className="flex h-full flex-col gap-3">
-            {[reviews[2], reviews[3], reviews[4]].map((item, idx) => (
+            {[reviews[2], reviews[3]].map((item, idx) => (
               <TimelineContent
                 key={item.name}
                 animationNum={idx + 2}
@@ -152,33 +152,33 @@ export function ClientFeedback() {
           {/* Right Column: Short Green Card + Tall Sage Card */}
           <div className="flex h-full flex-col gap-3 md:flex-row lg:flex-col">
             <TimelineContent
-              animationNum={5}
+              animationNum={4}
               timelineRef={testimonialRef}
               className="relative flex flex-[3] flex-col justify-between overflow-hidden rounded-panel border border-brand-ink bg-brand-ink p-6 text-background"
             >
               <article className="mt-auto">
                 <StarRow light />
                 <p className="text-sm leading-relaxed">
-                  &ldquo;{reviews[5].quote}&rdquo;
+                  &ldquo;{reviews[4].quote}&rdquo;
                 </p>
                 <div className="flex items-center justify-between pt-5">
                   <div>
                     <h3 className="text-base font-bold lg:text-lg">
-                      {reviews[5].name}
+                      {reviews[4].name}
                     </h3>
                     <p className="text-xs text-background/85">
-                      {reviews[5].vehicleAndCity}
+                      {reviews[4].vehicleAndCity}
                     </p>
                   </div>
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-foreground text-sm font-bold text-background">
-                    {reviews[5].initials}
+                    {reviews[4].initials}
                   </span>
                 </div>
               </article>
             </TimelineContent>
 
             <TimelineContent
-              animationNum={6}
+              animationNum={5}
               timelineRef={testimonialRef}
               className="relative flex flex-[7] flex-col justify-between overflow-hidden bc-panel p-6 text-foreground"
             >
@@ -186,22 +186,19 @@ export function ClientFeedback() {
               <article className="relative z-10 mt-auto">
                 <StarRow />
                 <p className="text-sm leading-relaxed text-body sm:text-base">
-                  &ldquo;Switching our entire intercity EV fleet to BatterCharge
-                  cut charging downtime in half. Real-time gun availability and
-                  automated monthly GST billing work seamlessly across every
-                  corridor.&rdquo;
+                  &ldquo;{reviews[5].quote}&rdquo;
                 </p>
                 <div className="flex items-center justify-between pt-6">
                   <div>
                     <h3 className="text-base font-bold text-foreground lg:text-lg">
-                      Vikram Malhotra
+                      {reviews[5].name}
                     </h3>
                     <p className="text-xs text-body/80">
-                      Ioniq 5 Owner • Delhi NCR
+                      {reviews[5].vehicleAndCity}
                     </p>
                   </div>
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-foreground text-sm font-bold text-brand">
-                    VM
+                    {reviews[5].initials}
                   </span>
                 </div>
               </article>

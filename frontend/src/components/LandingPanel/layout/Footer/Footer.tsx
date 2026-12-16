@@ -50,17 +50,6 @@ export function Footer() {
                 </span>
               </button>
             </form>
-
-            <div className="mt-8 flex items-center gap-2">
-              {["in", "X", "IG"].map((social) => (
-                <span
-                  key={social}
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-foreground"
-                >
-                  {social}
-                </span>
-              ))}
-            </div>
           </div>
 
           <div className="grid grid-cols-3 gap-8 lg:col-span-7">
@@ -96,6 +85,17 @@ export function Footer() {
             <Link href="#cta" className="transition-colors hover:text-foreground">
               Terms &amp; Conditions
             </Link>
+          </div>
+
+          <div className="ml-auto flex shrink-0 items-center gap-2">
+            {["in", "X", "IG"].map((social) => (
+              <span
+                key={social}
+                className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-foreground"
+              >
+                {social}
+              </span>
+            ))}
           </div>
         </div>
       </div>

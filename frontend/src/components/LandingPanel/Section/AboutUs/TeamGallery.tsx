@@ -3,15 +3,14 @@ import { TEAM_GALLERY_DATA as data, TEAM_MEMBERS } from "@/constants/LandingPane
 import { BRAND } from "@/constants/common";
 
 // The portrait sheet contains four columns and three rows.
-const members: LanyardMember[] = TEAM_MEMBERS.map(([name, role], index) => ({
+const members: LanyardMember[] = TEAM_MEMBERS.map(([name, role, portrait]) => ({
   id: name.toLowerCase().replaceAll(" ", "-"),
   name,
   role,
   team: BRAND.name,
   image: "/LandingPanel/images/team-portraits.webp",
   imageSize: "400% 300%",
-  imagePosition: `${((index % 4) / 3) * 100}% ${Math.floor(index / 4) * 50}%`,
-  bio: data.roles[role],
+  imagePosition: `${((portrait % 4) / 3) * 100}% ${Math.floor(portrait / 4) * 50}%`,
 }));
 
 export function TeamGallery() {

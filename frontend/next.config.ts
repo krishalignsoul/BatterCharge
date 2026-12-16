@@ -1,6 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      { source: "/LandingPanel", destination: "/home", permanent: true },
+      {
+        source: "/LandingPanel/:page(home|features|find-nearby|contact-us|about-us|partner-with-us)",
+        destination: "/:page",
+        permanent: true,
+      },
+    ];
+  },
   // Keep existing bookmarks and cached pages working after the asset move.
   async rewrites() {
     return [

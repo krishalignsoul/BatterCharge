@@ -7,7 +7,7 @@ const lanIp = Object.values(networkInterfaces())
   ?.address;
 
 if (lanIp) {
-  console.log(`\n  ➜  LAN URL:   http://${lanIp}:3000/LandingPanel\n`);
+  console.log(`\n  ➜  LAN URL:   http://${lanIp}:3000/home\n`);
 }
 
 const child = spawn("npx", ["next", "dev", "-H", "0.0.0.0"], {
