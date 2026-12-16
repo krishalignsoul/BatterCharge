@@ -15,7 +15,8 @@ export const TEAM_MEMBERS = [
 ];
 
 export const TEAM_GALLERY_DATA = {
-  titleLead: "Meet the",
-  titleEnd: "team",
+  titleLead: "Meet the minds behind the",
+  titleAccent: "magic",
+  subtitle: "Our team of passionate designers, engineers, and strategists are dedicated to building the best products in the world.",
   note: "These AI-generated portraits are illustrative and do not depict the team members.",
 } as const;

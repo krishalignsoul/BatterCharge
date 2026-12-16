@@ -1,6 +1,5 @@
 "use client";
 
-import { BRAND } from "@/constants/common";
 import { TEAM_GALLERY_DATA as data, TEAM_MEMBERS as team } from "@/constants/LandingPanel";
 import { useEffect, useRef } from "react";
 import styles from "@/styles/LandingPanel/Section/AboutUs/TeamGallery.module.css";
@@ -76,9 +75,14 @@ export function TeamGallery() {
 
   return (
     <section aria-labelledby="team-title" className={`${styles.section} overflow-hidden border-y border-line py-16 text-center lg:py-24`}>
-      <h2 id="team-title" className="px-4 text-3xl font-bold tracking-tight sm:text-5xl">
-        {data.titleLead} <span className="text-brand-heading">{BRAND.name}</span> {data.titleEnd}
-      </h2>
+      <header className="mx-auto max-w-4xl px-4">
+        <h2 id="team-title" className="text-balance text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+          {data.titleLead} <span className="text-brand-heading sm:block">{data.titleAccent}</span>
+        </h2>
+        <p className="mx-auto mt-5 max-w-3xl text-balance leading-relaxed text-body sm:text-xl sm:leading-relaxed">
+          {data.subtitle}
+        </p>
+      </header>
       <p className="mt-3 px-4 text-sm text-muted">
         {data.note}
       </p>
