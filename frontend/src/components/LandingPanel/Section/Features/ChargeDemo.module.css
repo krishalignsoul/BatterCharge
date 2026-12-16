@@ -1,0 +1,75 @@
+.demo {
+  --play-state: paused;
+  width: min(100%, 21rem);
+  justify-self: center;
+  min-width: 0;
+}
+
+.demo[data-running="true"] {
+  --play-state: running;
+}
+
+.phone {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 285px);
+  min-height: 548px;
+  margin-inline: auto;
+  padding: 14px 15px 10px;
+  overflow: hidden;
+  border: 5px solid var(--color-foreground);
+  border-radius: 42px;
+  background: var(--color-background);
+  box-shadow: 0 0 0 2px var(--color-line), var(--shadow-floating);
+  font-variant-numeric: tabular-nums;
+}
+
+.screen {
+  padding-bottom: 1rem;
+}
+
+.sheet {
+  border: 1px solid var(--color-line);
+  border-radius: 20px;
+  background: var(--color-surface);
+  padding: 12px;
+  font-size: 0.8125rem;
+}
+
+.progress {
+  display: block;
+  height: 100%;
+  background: var(--color-brand-ink);
+  transform-origin: left;
+  animation: advance 4.5s linear both;
+  animation-play-state: var(--play-state);
+}
+
+.demo[data-running="false"] button[aria-current] > span {
+  background: var(--color-mint);
+  outline: 1px solid var(--color-brand-ink);
+}
+
+@keyframes advance {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen {
+    animation: appear 350ms ease-out both;
+  }
+
+  .demo[data-running="true"] .charging {
+    animation: fillBattery 3.8s ease-out both;
+  }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes fillBattery {
+  from { stroke-dashoffset: var(--start-offset); }
+}
