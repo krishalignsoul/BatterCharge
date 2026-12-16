@@ -82,6 +82,8 @@ export function CurvedCarousel({
   }, [collapsed, paused, focused, count, move, intervalMs]);
 
   const radius = count >= 5 ? 2 : count >= 3 ? 1 : 0;
+  // Keep every entering and leaving card mounted for a jump from either edge to centre.
+  const bufferedRadius = count <= 1 ? 0 : radius + Math.max(1, radius);
   const controls = "pointer-events-auto grid size-9 cursor-pointer place-items-center rounded-full border border-foreground/15 bg-surface text-foreground shadow-md hover:bg-lime-wash";
 
   return (
@@ -131,9 +133,8 @@ export function CurvedCarousel({
               touchStart.current = null;
             }}
           >
-            {/* Keep one extra card on either side for seamless wraparound. */}
-            {Array.from({ length: count === 1 ? 1 : radius * 2 + 3 }, (_, i) => {
-              const offset = count === 1 ? 0 : i - radius - 1;
+            {Array.from({ length: bufferedRadius * 2 + 1 }, (_, i) => {
+              const offset = i - bufferedRadius;
               const slot = position + offset;
               const index = ((slot % count) + count) % count;
               const depth = Math.abs(offset);

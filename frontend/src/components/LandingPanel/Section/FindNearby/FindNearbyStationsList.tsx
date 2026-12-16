@@ -25,7 +25,7 @@ export function FindNearbyStationsList({
       wrapInCard={false}
       intervalMs={0}
       label="Nearby stations"
-      className="[--carousel-duration:0ms] [--carousel-max-width:358px] [--carousel-height:162.15px] [--carousel-curve:3px]"
+      className="[--carousel-duration:500ms] [--carousel-max-width:358px] [--carousel-height:162.15px] [--carousel-curve:3px]"
       selectedIndex={stations.findIndex((s) => s.id === selectedStation?.id)}
       emptyMessage="No nearby stations found."
     >
