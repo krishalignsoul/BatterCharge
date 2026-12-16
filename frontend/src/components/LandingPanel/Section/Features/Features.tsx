@@ -1,7 +1,7 @@
 import { FeaturesHeroSection } from "./FeaturesHeroSection";
 import { FeatureListSection } from "./FeatureListSection";
 import { ConnectedNetworksSection } from "./ConnectedNetworksSection";
-import { ChargeEstimate } from "./ChargeEstimate";
+import { EcosystemSection } from "./EcosystemSection";
 import { DownloadCtaSection } from "./DownloadCtaSection";
 
 export function Features() {
@@ -9,7 +9,7 @@ export function Features() {
     <>
       <FeaturesHeroSection />
       <FeatureListSection />
-      <ChargeEstimate />
+      <EcosystemSection />
       <ConnectedNetworksSection />
       <DownloadCtaSection />
     </>
