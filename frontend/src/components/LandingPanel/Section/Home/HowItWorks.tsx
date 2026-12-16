@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { AppPreview } from "../AppPreview";
 import styles from "./HowItWorks.module.css";
 import { HOW_IT_WORKS_META, STEPS_DATA } from "@/constants";
@@ -6,33 +7,31 @@ export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className="relative overflow-x-clip border-t border-foreground/10 bg-transparent py-20 sm:py-28"
+      className={`${styles.section} relative overflow-x-clip border-t border-line`}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
-        <div className="mb-14 text-center">
-          <h2 className="text-4xl font-bold tracking-[-0.025em] text-foreground sm:text-5xl">
-            How It{" "}
-            <span className="font-bold text-brand-heading">
-              Works
-            </span>
-          </h2>
-        </div>
-
-        {/* Clay-Style Sticky Stacked Deck of Cards */}
-        <div className="relative flex flex-col gap-10 pb-20">
-          {STEPS_DATA.steps.map((item, idx) => {
-            const meta = HOW_IT_WORKS_META[idx] ?? HOW_IT_WORKS_META[0];
-            return (
-              <div
-                key={item.step}
-                className={`sticky ${styles.card} ${meta.stickyTop} ${meta.zIndex} grid min-h-[540px] grid-cols-1 items-stretch overflow-hidden rounded-panel border border-line ${meta.cardBg} shadow-[0_-12px_40px_rgba(16,31,43,0.08)] lg:grid-cols-12`}
-              >
+      <div className={`${styles.deck} mx-auto flex max-w-7xl flex-col px-4 sm:px-8`}>
+        {STEPS_DATA.steps.map((item, idx) => {
+          const meta = HOW_IT_WORKS_META[idx] ?? HOW_IT_WORKS_META[0];
+          return (
+            <div
+              key={item.step}
+              className={styles.step}
+              style={{ "--step": idx, "--remaining": STEPS_DATA.steps.length - idx - 1 } as CSSProperties}
+            >
+              {idx === 0 && (
+                <div className={styles.heading}>
+                  <h2 className="text-4xl font-bold tracking-[-0.025em] text-foreground sm:text-5xl">
+                    How It <span className="text-brand-heading">Works</span>
+                  </h2>
+                </div>
+              )}
+              <div className={`${styles.card} grid min-h-[540px] grid-cols-1 items-stretch overflow-hidden rounded-panel border border-line ${meta.cardBg} shadow-[0_-12px_40px_color-mix(in_srgb,_var(--color-foreground)_8%,_transparent)] lg:grid-cols-12`}>
                 {/* Left Content Column */}
                 <div className="flex flex-col justify-between p-5 sm:p-8 lg:col-span-6 lg:p-12">
                   <div>
                     {/* Step label and progress */}
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-[11px] font-bold tracking-wider text-foreground">
+                      <span className="font-sans text-[11px] font-bold tracking-wider text-foreground">
                         {meta.badge}
                       </span>
                       <div className="flex items-center gap-1.5">
@@ -69,7 +68,7 @@ export function HowItWorks() {
                   {/* Subtle Grid Box Background */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(16,31,43,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(16,31,43,0.06)_1px,transparent_1px)] bg-[size:48px_52px] [mask-image:radial-gradient(ellipse_80%_65%_at_50%_0%,#000_75%,transparent_110%)]"
+                    className="pointer-events-none absolute inset-0 bg-grid-lines [mask-image:radial-gradient(ellipse_80%_65%_at_50%_0%,currentColor_75%,transparent_110%)]"
                   />
                   {/* Subtle Ambient Glow */}
                   <div
@@ -81,9 +80,9 @@ export function HowItWorks() {
                   </div>
                 </div>
               </div>
-            );
-          })}
-        </div>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

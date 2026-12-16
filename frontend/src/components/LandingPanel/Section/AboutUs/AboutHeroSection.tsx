@@ -2,7 +2,7 @@ import { ABOUT_HERO_DATA as data } from "@/constants";
 
 export function AboutHeroSection() {
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-14 text-center sm:px-8 lg:pt-24">
+    <section className="mx-auto max-w-7xl px-4 pt-14 pb-8 text-center sm:px-8 lg:pt-24 lg:pb-12">
       <h1 className="text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
         {data.titleLead} <span className="text-brand-heading">{data.titleAccent}</span>
       </h1>

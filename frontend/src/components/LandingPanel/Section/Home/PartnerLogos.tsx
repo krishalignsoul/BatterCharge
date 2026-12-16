@@ -151,7 +151,7 @@ export function PartnerLogos() {
   return (
     <section
       aria-label="Charging network partners"
-      className="overflow-hidden border-t border-foreground/10 bg-background py-16 sm:py-20"
+      className="overflow-hidden border-t border-line bg-background py-16 sm:py-20"
     >
       <RevealOnScroll className="relative z-20 mx-auto max-w-7xl px-4 sm:px-8">
         <div

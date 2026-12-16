@@ -7,7 +7,7 @@ article.content {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
-  font-family: "Outfit Variable", var(--font-sans-main, sans-serif);
+  font-family: var(--font-sans-main);
 }
 
 .header, .metadata, .specs, .footer {

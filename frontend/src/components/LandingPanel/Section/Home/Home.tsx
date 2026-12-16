@@ -6,8 +6,6 @@ import { HowItWorks } from "./HowItWorks";
 import { ReliabilityFactsSection } from "./ReliabilityFactsSection";
 import { ReviewsSection } from "./ReviewsSection";
 import { FAQSection } from "./FAQSection";
-import { DownloadSection } from "./DownloadSection";
-
 export function Home() {
   return (
     <div className="bg-transparent">
@@ -20,7 +18,6 @@ export function Home() {
       <ReliabilityFactsSection />
       <FAQSection />
       <ReviewsSection />
-      <DownloadSection />
     </div>
   );
 }

@@ -30,7 +30,7 @@ export function ClientFeedback() {
     <section
       id="reviews"
       ref={testimonialRef}
-      className="relative border-t border-foreground/10 bg-transparent py-20 sm:py-28"
+      className="relative border-t border-line bg-transparent py-20 sm:py-28"
     >
       <div className="relative mx-auto max-w-7xl px-4 pb-16 sm:px-8">
         {/* Header */}
@@ -68,7 +68,7 @@ export function ClientFeedback() {
               timelineRef={testimonialRef}
               className="relative flex flex-[7] flex-col justify-between overflow-hidden bc-panel p-6 text-foreground"
             >
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(16,31,43,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(16,31,43,0.06)_1px,transparent_1px)] bg-[size:48px_52px] [mask-image:radial-gradient(ellipse_80%_55%_at_50%_0%,#000_70%,transparent_110%)]" />
+              <div className="pointer-events-none absolute inset-0 bg-grid-lines [mask-image:radial-gradient(ellipse_80%_55%_at_50%_0%,currentColor_70%,transparent_110%)]" />
               <article className="relative z-10 mt-auto">
                 <StarRow />
                 <p className="text-sm leading-relaxed text-body sm:text-base">
@@ -182,7 +182,7 @@ export function ClientFeedback() {
               timelineRef={testimonialRef}
               className="relative flex flex-[7] flex-col justify-between overflow-hidden bc-panel p-6 text-foreground"
             >
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(16,31,43,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(16,31,43,0.06)_1px,transparent_1px)] bg-[size:48px_52px] [mask-image:radial-gradient(ellipse_80%_55%_at_50%_0%,#000_70%,transparent_110%)]" />
+              <div className="pointer-events-none absolute inset-0 bg-grid-lines [mask-image:radial-gradient(ellipse_80%_55%_at_50%_0%,currentColor_70%,transparent_110%)]" />
               <article className="relative z-10 mt-auto">
                 <StarRow />
                 <p className="text-sm leading-relaxed text-body sm:text-base">

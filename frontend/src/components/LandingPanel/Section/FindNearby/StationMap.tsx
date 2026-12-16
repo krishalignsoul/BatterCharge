@@ -43,7 +43,7 @@ export default function StationMap({
       label.textContent = station.name;
       L.circleMarker(point, {
         radius: selected ? 14 : 10,
-        color: "#fff",
+        color: palette.getPropertyValue("--color-surface").trim(),
         weight: 3,
         fillOpacity: 1,
         fillColor: palette.getPropertyValue(selected ? "--color-brand" : "--color-foreground").trim(),

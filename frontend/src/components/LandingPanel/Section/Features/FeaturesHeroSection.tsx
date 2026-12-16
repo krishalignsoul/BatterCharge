@@ -6,8 +6,7 @@ import { FEATURES_HERO_DATA as data } from "@/constants";
 
 export function FeaturesHeroSection() {
   return (
-    <section className="relative isolate overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-y-[9%] right-0 -z-10 hidden w-[78%] rounded-l-full bg-lime-wash lg:block" />
+    <section className="relative isolate overflow-hidden border-b border-line">
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[42%_1fr] lg:py-20">
         <div className="relative flex items-center justify-center max-lg:order-last max-lg:h-80">
           <div aria-hidden="true" className="absolute aspect-square w-[min(85%,300px)] lg:w-[min(95%,410px)] rounded-full border border-brand/30 bg-brand/10 outline-1 outline-offset-[22px] outline-brand/15" />

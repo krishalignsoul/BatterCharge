@@ -7,7 +7,7 @@ const STAT_ICONS = [MapPin, Globe2, Zap] as const;
 
 export function BrandImpactStats() {
   return (
-    <section className="relative overflow-hidden border-t border-foreground/10 bg-transparent py-20 sm:py-28">
+    <section className="relative overflow-hidden border-t border-line bg-transparent py-20 sm:py-28">
       <RevealOnScroll className="relative z-10 mx-auto max-w-6xl px-4 sm:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-[200px_1fr] xl:grid-cols-[220px_1fr] xl:gap-12">
           {/* Isolated EV Charger Pedestal */}
@@ -18,7 +18,7 @@ export function BrandImpactStats() {
                 alt="BatterCharge EV fast-charging pedestal"
                 width={481}
                 height={967}
-                className="relative z-10 mx-auto h-auto w-full max-w-[220px] object-contain drop-shadow-[0_20px_32px_rgba(16,31,43,0.16)]"
+                className="relative z-10 mx-auto h-auto w-full max-w-[220px] object-contain drop-shadow-[0_20px_32px_color-mix(in_srgb,_var(--color-foreground)_16%,_transparent)]"
               />
             </div>
           </div>
@@ -37,7 +37,7 @@ export function BrandImpactStats() {
             </div>
 
             {/* Bottom Elevated Dark Stats Bar */}
-            <div className="mt-10 grid divide-y divide-line/10 rounded-2xl border border-foreground/15 bg-foreground shadow-[0_18px_44px_rgba(16,31,43,0.14)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="mt-10 grid divide-y divide-line/10 rounded-2xl border border-foreground/15 bg-foreground shadow-[0_18px_44px_color-mix(in_srgb,_var(--color-foreground)_14%,_transparent)] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {IMPACT_DATA.stats.map((stat, idx) => {
                 const Icon = STAT_ICONS[idx] ?? Zap;
                 return (

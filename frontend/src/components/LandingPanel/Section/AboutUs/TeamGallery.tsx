@@ -74,7 +74,7 @@ export function TeamGallery() {
   }, []);
 
   return (
-    <section aria-labelledby="team-title" className="overflow-hidden border-y border-line py-16 text-center lg:py-24">
+    <section aria-labelledby="team-title" className={`${styles.section} overflow-hidden border-y border-line py-16 text-center lg:py-24`}>
       <h2 id="team-title" className="px-4 text-3xl font-bold tracking-tight sm:text-5xl">
         {data.titleLead} <span className="text-brand-heading">{BRAND.name}</span> {data.titleEnd}
       </h2>

@@ -79,7 +79,7 @@ export function TeslaShowcaseSection() {
   };
 
   return (
-    <section data-charging-anchor="tesla-section" className="relative border-t border-foreground/10 bg-transparent py-16 sm:py-24">
+    <section data-charging-anchor="tesla-section" className="relative border-t border-line bg-transparent py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
         <RevealOnScroll className="mx-auto max-w-2xl text-center">
           <h2 className="text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-5xl">
@@ -150,10 +150,10 @@ export function TeslaShowcaseSection() {
                 {IS_DEV && showDevAnchors ? (
                   <span
                     aria-hidden="true"
-                    className="absolute left-1/2 top-1/2 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-[#22C55E] bg-[#22C55E]/20 shadow"
+                    className="absolute left-1/2 top-1/2 flex h-6 w-6 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-2 border-brand bg-brand/20 shadow"
                   >
-                    <span className="h-5 w-0.5 bg-[#22C55E]" />
-                    <span className="absolute h-0.5 w-5 bg-[#22C55E]" />
+                    <span className="h-5 w-0.5 bg-brand" />
+                    <span className="absolute h-0.5 w-5 bg-brand" />
                   </span>
                 ) : null}
               </div>

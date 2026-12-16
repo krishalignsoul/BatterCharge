@@ -1,40 +1,25 @@
-/* BatterCharge Aero. Map renderers also read these colors. */
+/* Supporting styles for the palette in globals.css. */
 @theme static {
-  --color-background: #F1F5F1;
-  --color-surface: #ffffff;
-  --color-foreground: #101f2b;
-  --color-body: #263d47;
-  --color-muted: #596976;
-  --color-line: #dce7e3;
-  --color-brand: #77b028;
-  --color-brand-heading: #5f901f;
-  --color-brand-ink: #487810;
-  --color-brand-hover: #659920;
-  --color-mint: #eef4f1;
-  --color-lime-wash: #f2f7ea;
-  --color-mist: #edf1f3;
-  --color-frame-border: rgb(255 255 255 / 10%);
-  --color-rating: var(--color-amber-400);
-  --color-search-action: var(--color-blue-600);
-  --color-search-hover: var(--color-blue-700);
   --radius-frame: 2px;
   --radius-detail: 1rem;
   --radius-panel: 26px;
   --shadow-frame: inset 0 0 0 1px var(--color-frame-border);
-  --shadow-panel: 0 4px 18px rgb(16 31 43 / 6%);
-  --shadow-floating: 0 4px 16px rgb(16 31 43 / 18%);
+  --shadow-panel: 0 4px 18px color-mix(in srgb, var(--color-foreground) 6%, transparent);
+  --shadow-floating: 0 4px 16px color-mix(in srgb, var(--color-foreground) 18%, transparent);
 }
 
 @theme inline {
   --font-sans: var(--font-sans-main);
-  --font-mono: var(--font-geist-mono);
 }
 
 @layer base {
-  body {
+  html, body {
     background: var(--color-background);
+  }
+
+  body {
     color: var(--color-foreground);
-    font-family: var(--font-sans-main), system-ui, sans-serif;
+    font-family: var(--font-sans-main);
   }
 
   :focus-visible {
@@ -49,6 +34,15 @@
 }
 
 @layer components {
+  /* Extend dividers beyond centred grids without widening the page. */
+  .section-divider {
+    height: 1px;
+    border: 0;
+    background-color: var(--color-line);
+    box-shadow: 0 0 0 100vw var(--color-line);
+    clip-path: inset(0 -100vw);
+  }
+
   /* Inner stroke on the Figma Components frame, independent of card corners. */
   .bc-frame {
     background: var(--color-background);
@@ -59,7 +53,7 @@
   .bc-panel {
     border: 1px solid var(--color-line);
     border-radius: var(--radius-panel);
-    background: var(--color-surface);
+    background: var(--color-surface) var(--gradient-white);
     box-shadow: var(--shadow-panel);
   }
 }

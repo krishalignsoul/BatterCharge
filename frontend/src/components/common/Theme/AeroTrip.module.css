@@ -1,18 +1,18 @@
 /* Aero / 02 Trip, Figma 177:2938. Local to the planner and opt-in consumers. */
 .theme {
-  --trip-ink: var(--color-foreground, #101f2b);
-  --trip-paper: var(--color-surface, #fff);
-  --trip-muted: #5c7079;
-  --trip-line: #d0ddd9;
-  --trip-green: #487b10;
-  --trip-soft: #e4f0cf;
+  --trip-ink: var(--color-foreground);
+  --trip-paper: var(--color-surface);
+  --trip-muted: var(--color-muted);
+  --trip-line: var(--color-line);
+  --trip-green: var(--color-brand-ink);
+  --trip-soft: var(--color-mint);
   --trip-curve: 20px;
   --trip-gap: 16px;
   --trip-padding: 12px;
-  --trip-shadow: 0 8px 20px rgb(16 31 43 / 6%);
-  background: linear-gradient(#f7f9f5, #f4fbf7);
+  --trip-shadow: 0 8px 20px color-mix(in srgb, var(--color-foreground) 6%, transparent);
+  background: var(--color-background);
   color: var(--trip-ink);
-  font-family: "Outfit Variable", var(--font-sans-main, sans-serif);
+  font-family: var(--font-sans-main);
   font-size: 16px;
   line-height: 1.25;
 }
@@ -83,7 +83,7 @@
   background: var(--trip-ink);
   color: var(--trip-paper);
   border: 1px solid var(--trip-line);
-  box-shadow: 0 1px 4px rgb(16 31 43 / 28%);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--color-foreground) 28%, transparent);
 }
 
 .circle {

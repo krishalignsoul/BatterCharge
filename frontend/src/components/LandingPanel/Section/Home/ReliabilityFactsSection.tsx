@@ -5,7 +5,7 @@ export function ReliabilityFactsSection() {
   return (
     <section
       id="facts"
-      className="relative overflow-hidden border-t border-foreground/10 bg-transparent py-20 sm:py-28"
+      className="relative overflow-hidden border-t border-line bg-transparent py-20 sm:py-28"
     >
       
       <RevealOnScroll className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">

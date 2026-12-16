@@ -2,7 +2,7 @@ import { BRAND, DOWNLOAD_STORES, HOME_DOWNLOAD_DATA as data } from "@/constants"
 
 export function DownloadSection() {
   return (
-    <section id="download" className="scroll-mt-16 border-t border-foreground/10 px-4 py-16 text-center sm:py-20">
+    <section id="download" className="scroll-mt-16 border-t border-line px-4 py-16 text-center sm:py-20">
       <h2 className="text-3xl font-bold tracking-tight sm:text-5xl">
         {data.titleLead} <span className="text-brand-heading">{BRAND.name}</span>
       </h2>

@@ -53,7 +53,7 @@ export function HeroSectionBackup() {
   const calloutProgress = Math.min(Math.max((progress - 0.62) / 0.25, 0), 1);
 
   return (
-    <section className="relative bg-[#101F2B]">
+    <section className="relative bg-foreground">
       <div ref={trackRef} className="relative h-[300vh]">
         <div className="sticky top-0 h-screen w-full overflow-hidden">
           {/* Full-Bleed Scroll-Scrubbed Highway EV Video */}
@@ -69,7 +69,7 @@ export function HeroSectionBackup() {
           {/* Subtle Top Sky Gradient Scrim for Crisp Text Legibility */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-x-0 top-0 h-[58%] bg-gradient-to-b from-[#101F2B]/75 via-[#101F2B]/35 to-transparent"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[58%] bg-gradient-to-b from-foreground/75 via-foreground/35 to-transparent"
           />
 
           {/* Hero Content Overlay Centered in Upper Sky Area */}
@@ -80,11 +80,11 @@ export function HeroSectionBackup() {
             }}
             className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-4 pt-16 text-center sm:px-8 sm:pt-24"
           >
-            <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-[-0.03em] text-[#F7F9F5] drop-shadow-sm sm:text-6xl">
+            <h1 className="mt-5 text-4xl font-semibold leading-[1.1] tracking-[-0.03em] text-background drop-shadow-sm sm:text-6xl">
               Power every journey across India
             </h1>
 
-            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#DCE7E3] sm:text-base">
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-line sm:text-base">
               One connected network for finding, charging and paying — plus the
               software and hardware to run your own charging business.
             </p>
@@ -92,14 +92,14 @@ export function HeroSectionBackup() {
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3.5">
               <Link
                 href={LANDING_ROUTES.HOW_IT_WORKS}
-                className="inline-flex items-center gap-2 rounded-full bg-[#F7F9F5] px-6 py-3 text-xs font-semibold text-[#101F2B] shadow-md transition-transform duration-300 hover:-translate-y-0.5 hover:bg-[#DCE7E3] sm:text-sm"
+                className="inline-flex items-center gap-2 rounded-full bg-background px-6 py-3 text-xs font-semibold text-foreground shadow-md transition-transform duration-300 hover:-translate-y-0.5 hover:bg-line sm:text-sm"
               >
                 Download the app
               </Link>
 
               <Link
                 href="#cta"
-                className="inline-flex items-center rounded-full border border-[#F7F9F5]/35 bg-[#101F2B]/40 px-6 py-3 text-xs font-semibold text-[#F7F9F5] backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#101F2B]/65 sm:text-sm"
+                className="inline-flex items-center rounded-full border border-background/35 bg-foreground/40 px-6 py-3 text-xs font-semibold text-background backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 hover:bg-foreground/65 sm:text-sm"
               >
                 Talk to an expert
               </Link>
@@ -114,8 +114,8 @@ export function HeroSectionBackup() {
             }}
             className="pointer-events-none absolute inset-x-0 bottom-10 z-10 flex justify-center px-4"
           >
-            <div className="inline-flex items-center gap-2.5 rounded-full border border-[#DCE7E3]/30 bg-[#101F2B]/80 px-5 py-2.5 text-xs font-semibold text-[#F7F9F5] shadow-lg backdrop-blur-md sm:text-sm">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#77B028]" />
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-line/30 bg-foreground/80 px-5 py-2.5 text-xs font-semibold text-background shadow-lg backdrop-blur-md sm:text-sm">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-brand" />
               Fast, seamless charging at every stop
             </div>
           </div>

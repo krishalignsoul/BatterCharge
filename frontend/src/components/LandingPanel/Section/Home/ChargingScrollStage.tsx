@@ -766,7 +766,7 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
         <path
           ref={cableShadowRef}
           fill="none"
-          stroke="rgba(16, 20, 24, 0.28)"
+          stroke="color-mix(in srgb, var(--color-foreground) 28%, transparent)"
           strokeWidth="11.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -775,7 +775,7 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
         <path
           ref={cableBaseRef}
           fill="none"
-          stroke="#111214"
+          stroke="var(--color-foreground)"
           strokeWidth="8.8"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -783,7 +783,7 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
         <path
           ref={cableMidRef}
           fill="none"
-          stroke="#222427"
+          stroke="var(--color-body)"
           strokeWidth="4.4"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -791,7 +791,7 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
         <path
           ref={cableHighlightRef}
           fill="none"
-          stroke="#3B3E42"
+          stroke="color-mix(in srgb, var(--color-body) 85%, var(--color-line))"
           strokeWidth="1.4"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -802,7 +802,7 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
             ref={revealPathRef}
             className="charge-reveal"
             fill="none"
-            stroke="white"
+            stroke="var(--color-surface)"
             strokeWidth="32"
             pathLength="1"
             strokeDasharray="1 1"
@@ -818,13 +818,13 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
           strokeLinecap="round"
           strokeDasharray="14 46"
           style={{
-            filter: "drop-shadow(0 0 6px rgba(119, 176, 40, 0.85))",
+            filter: "drop-shadow(0 0 6px color-mix(in srgb, var(--color-brand) 85%, transparent))",
           }}
         />
         {IS_DEV && showAnchorEditor ? (
           <line
             ref={debugLineRef}
-            stroke="#F97316"
+            stroke="var(--color-brand)"
             strokeWidth="2"
             strokeDasharray="5 4"
             opacity="0.9"
@@ -847,7 +847,7 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
           onLoad={() =>
             window.dispatchEvent(new Event("charging-layout-ready"))
           }
-          className="h-full w-full object-contain drop-shadow-[0_12px_18px_rgba(16,31,43,0.32)]"
+          className="h-full w-full object-contain drop-shadow-[0_12px_18px_color-mix(in_srgb,_var(--color-foreground)_32%,_transparent)]"
         />
 
         {/* Gun Tip Anchor */}

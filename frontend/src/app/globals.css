@@ -1,6 +1,84 @@
 @import "tailwindcss";
 @import "../components/common/Theme/theme.css";
 
+:root {
+  /* BatterCharge palette */
+  --color-dark: #101F2B;
+  --color-slate-blue: #263D47;
+  --color-primary: #77B028;
+  --color-off-white: #F7F9F5;
+  --color-white-paper: #FFFFFF;
+  --color-pale-mint: #DCE7E3;
+
+  /* Backgrounds */
+  --gradient-white: linear-gradient(180deg, #FFFFFD, var(--color-white-paper));
+
+  /* Typography */
+  --font-sans-main: "Outfit Variable", system-ui, sans-serif;
+}
+
+/* Semantic aliases for Tailwind utilities and map renderers */
+@theme static {
+  --font-headline: var(--font-orbitron), var(--font-sans-main);
+  --font-title: var(--font-aldrich), var(--font-sans-main);
+  --color-foreground: var(--color-dark);
+  --color-body: var(--color-slate-blue);
+  --color-brand: var(--color-primary);
+  --color-background: var(--color-off-white);
+  --color-line: var(--color-pale-mint);
+  --color-mint: #E4F0D0;
+  --color-surface: var(--color-white-paper);
+  --color-muted: color-mix(in srgb, var(--color-body) 78%, var(--color-surface));
+  --color-brand-heading: color-mix(in srgb, var(--color-brand) 73%, var(--color-dark));
+  --color-brand-ink: color-mix(in srgb, var(--color-brand) 56%, var(--color-dark));
+  --color-brand-hover: color-mix(in srgb, var(--color-brand) 86%, var(--color-dark));
+  --color-lime-wash: color-mix(in srgb, var(--color-mint) 50%, var(--color-surface));
+  --color-mist: color-mix(in srgb, var(--color-line) 50%, var(--color-background));
+  --color-frame-border: color-mix(in srgb, var(--color-surface) 10%, transparent);
+  --color-rating: var(--color-brand-ink);
+  --color-search-action: var(--color-brand-ink);
+  --color-search-hover: var(--color-foreground);
+  --background-image-white-gradient: var(--gradient-white);
+}
+
+@layer base {
+  h1, h2 {
+    overflow-wrap: anywhere;
+  }
+
+  h1 {
+    font-family: var(--font-headline);
+  }
+
+  h2 {
+    font-family: var(--font-title);
+  }
+}
+
+/* Leaflet ships its own type and colour defaults. */
+body .leaflet-container {
+  font-family: var(--font-sans-main);
+  background-color: var(--color-background);
+}
+
+.leaflet-container .leaflet-tooltip {
+  color: var(--color-foreground);
+  background-color: var(--color-surface);
+  border-color: var(--color-line);
+}
+
+.leaflet-container .leaflet-control-attribution a {
+  color: var(--color-brand-ink);
+}
+
+@utility bg-grid-lines {
+  --grid-line: color-mix(in srgb, var(--color-foreground) 6%, transparent);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 48px 52px;
+}
+
 @keyframes textRevealWipe {
   0% {
     opacity: 0;

@@ -1,30 +1,93 @@
-@media (width < 64rem) {
+.section {
+  --nav-height: 65px;
+  --heading-space: clamp(6rem, 100svh - 42rem, 13.5rem);
+  --stack-gap: 1rem;
+  scroll-margin-top: var(--nav-height);
+  padding-bottom: 5rem;
+}
+
+.deck {
+  gap: clamp(2.5rem, 100svh - var(--nav-height) - var(--heading-space) - 550px, 12rem);
+}
+
+.heading {
+  display: grid;
+  place-items: center;
+  height: var(--heading-space);
+  padding-top: min(5svh, 3rem);
+  text-align: center;
+}
+
+.step {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--heading-space) + var(--step) * var(--stack-gap));
+  margin-bottom: calc(var(--remaining) * var(--stack-gap));
+}
+
+.step:first-child {
+  top: var(--nav-height);
+}
+
+/* Hold the completed stack briefly before the whole section scrolls away. */
+.deck::after {
+  content: "";
+  height: 10svh;
+}
+
+@media (width >= 64rem) {
   .card {
-    /* Let the bottom scroll into view before pinning on short screens. */
-    top: min(1rem, 100svh - 37rem);
-  }
-
-  .card:nth-child(2) {
-    top: min(2rem, 100svh - 36rem);
-  }
-
-  .card:nth-child(3) {
-    top: min(3rem, 100svh - 35rem);
-  }
-
-  .preview {
-    zoom: 0.85;
+    min-height: 550px;
   }
 }
 
-@media (width < 64rem) and (height < 48rem) {
-  .preview {
-    zoom: 0.7;
+@media (width >= 64rem) and (height < 47rem) {
+  .section {
+    --heading-space: 5rem;
+    --stack-gap: 0.5rem;
+  }
+
+  .heading {
+    padding-top: 0;
+  }
+
+  .card {
+    zoom: 0.84;
   }
 }
 
-@media (width < 64rem) and (height < 43rem) {
+@media (width < 64rem) {
+  .section {
+    --heading-space: 6rem;
+    --stack-gap: 0.5rem;
+  }
+
+  .deck {
+    gap: 2.5rem;
+  }
+
+  .preview {
+    zoom: 0.75;
+  }
+}
+
+@media (width < 64rem) and (height < 55rem) {
   .preview {
     zoom: 0.58;
+  }
+}
+
+/* Keep every step readable when the full stack cannot fit. */
+@media (height < 40rem), (width < 64rem) and (height < 51rem) {
+  .step {
+    position: relative;
+    margin-bottom: 0;
+  }
+
+  .step, .step:first-child {
+    top: auto;
+  }
+
+  .deck::after {
+    content: none;
   }
 }

@@ -3,7 +3,6 @@
 import { Navigation, ShieldCheck, Star, Zap } from "lucide-react";
 import type { ChargingStationItem } from "@/constants";
 import { directionsUrl } from "../Direction/directionsUrl";
-import "@fontsource-variable/outfit";
 import cardTheme from "../Card/Card.module.css";
 import styles from "./StationCard.module.css";
 
@@ -56,7 +55,7 @@ export function StationCard({ station, selected, onSelectStation }: StationCardP
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Get directions to ${station.name}`}
-          className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full bg-brand text-surface hover:bg-brand-hover"
+          className="relative z-10 grid size-10 shrink-0 place-items-center rounded-full bg-brand text-foreground hover:bg-brand-hover"
         >
           <Navigation size={14} strokeWidth={2.5} />
         </a>

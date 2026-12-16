@@ -6,7 +6,7 @@ export function Footer() {
   return (
     <footer
       id="cta"
-      className="relative z-10 overflow-hidden border-t border-foreground/10 bg-transparent pt-16 text-foreground"
+      className="relative z-10 overflow-hidden border-t border-line bg-transparent pt-16 text-foreground"
     >
       {/* Oversized Subtle Watermark Behind Bottom Area */}
       <div

@@ -8,20 +8,20 @@ export function ChargeEstimate() {
   const energy = (target - data.startPercent) * data.capacityKwh / 100;
 
   return (
-    <section className="relative isolate overflow-hidden bg-foreground text-background">
-      <div aria-hidden="true" className="absolute inset-x-0 -top-[4vw] -z-10 text-center text-[22vw] leading-none font-bold tracking-tighter opacity-[0.04]">
+    <section className="relative isolate overflow-hidden border-t border-line bg-background text-foreground">
+      {/* <div aria-hidden="true" className="absolute inset-x-0 -top-[4vw] -z-10 text-center text-[22vw] leading-none font-bold tracking-tighter opacity-[0.04]">
         {data.watermark}
-      </div>
+      </div> */}
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-2 lg:gap-20 lg:py-28">
         <div>
           <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            {data.titleLead} <br />{data.titleEnd} <span className="text-brand">{data.titleAccent}</span>
+            {data.titleLead} <br />{data.titleEnd} <span className="text-brand-ink">{data.titleAccent}</span>
           </h2>
-          <p className="mt-5 max-w-md leading-relaxed text-line">
+          <p className="mt-5 max-w-md leading-relaxed text-body">
             {data.description}
           </p>
         </div>
-        <div className="rounded-panel bg-surface p-6 text-foreground sm:p-9">
+        <div className="rounded-panel bg-white-gradient p-6 text-foreground sm:p-9">
           <label htmlFor="target-charge" className="flex items-center justify-between font-semibold">
             {data.targetLabel} <span className="text-3xl font-bold text-brand-ink">{target}%</span>
           </label>

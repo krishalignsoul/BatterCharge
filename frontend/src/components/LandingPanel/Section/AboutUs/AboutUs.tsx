@@ -7,6 +7,7 @@ export function AboutUs() {
   return (
     <>
       <AboutHeroSection />
+      <hr className="border-line" />
       <VisionSection />
       <TeamGallery />
       <PartnerCtaSection />

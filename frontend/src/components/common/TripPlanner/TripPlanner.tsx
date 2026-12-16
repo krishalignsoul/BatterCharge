@@ -2,7 +2,6 @@
 
 import { useState, type ReactNode } from "react";
 import { ArrowDownUp, ArrowUpRight, CarFront, History, LocateFixed, MapPin } from "lucide-react";
-import "@fontsource-variable/outfit";
 import styles from "../Theme/AeroTrip.module.css";
 
 export interface TripPlannerProps {

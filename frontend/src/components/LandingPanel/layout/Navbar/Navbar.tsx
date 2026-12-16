@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Download, Menu, X } from "lucide-react";
 import Link from "next/link";
-import { GridLines } from "../GridLines";
 import { BRAND, HERO_SECTION_DATA, LANDING_ROUTES, NAV_ITEMS } from "@/constants";
 
 export function Navbar() {
@@ -11,12 +10,11 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-20 border-b border-foreground/10 bg-background">
-      <GridLines />
-      <div className="relative mx-auto flex min-h-16 items-center justify-between px-4 sm:px-8 lg:grid lg:grid-cols-[1fr_min(64%,51.2rem)_1fr] lg:px-0 lg:max-w-[96rem]">
+      <div className="relative mx-auto flex min-h-16 items-center justify-between px-4 sm:px-8 lg:grid lg:grid-cols-[1fr_var(--guide-width)_1fr] lg:px-0">
         <Link
           href={LANDING_ROUTES.HOME}
           onClick={() => setOpen(false)}
-          className="flex items-center gap-2.5 lg:justify-self-center lg:gap-2 xl:gap-2.5 text-foreground transition-opacity hover:opacity-80"
+          className="flex items-center gap-2.5 lg:justify-self-end lg:mr-3 lg:gap-2 xl:gap-2.5 text-foreground transition-opacity hover:opacity-80"
         >
           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-foreground text-brand">
             <svg
@@ -52,7 +50,7 @@ export function Navbar() {
               </Link>
             ))}
           </div>
-          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold lg:mt-0 lg:flex-nowrap lg:justify-center lg:gap-1.5 lg:whitespace-nowrap lg:text-[11px] min-[87.5rem]:gap-2 min-[87.5rem]:text-xs">
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-xs font-semibold lg:mt-0 lg:flex-nowrap lg:justify-self-start lg:ml-3 lg:gap-1.5 lg:whitespace-nowrap lg:text-[11px] min-[87.5rem]:gap-2 min-[87.5rem]:text-xs">
             <Link
               href={LANDING_ROUTES.PARTNER}
               onClick={() => setOpen(false)}

@@ -1,3 +1,26 @@
+.section {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--color-background);
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url("/images/alignsoul-team.png") center / cover no-repeat;
+  opacity: 0.31;
+  mask-image: linear-gradient(to bottom, transparent, black 16rem);
+}
+
+@media (min-width: 64rem) and (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .section::before {
+    background-attachment: fixed;
+  }
+}
+
 .gallery {
   --gap: clamp(12px, 1.5vw, 24px);
   display: grid;

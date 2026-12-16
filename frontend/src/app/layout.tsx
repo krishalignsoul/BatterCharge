@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
-import { Geist_Mono, Manrope } from "next/font/google";
+import { Aldrich, Orbitron } from "next/font/google";
+import "@fontsource-variable/outfit";
 import "./globals.css";
 
-const manrope = Manrope({
-  variable: "--font-sans-main",
+const orbitron = Orbitron({
+  variable: "--font-orbitron",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const aldrich = Aldrich({
+  variable: "--font-aldrich",
+  weight: "400",
   subsets: ["latin"],
 });
 
@@ -28,7 +29,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${manrope.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
+      className={`${orbitron.variable} ${aldrich.variable} h-full scroll-smooth antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}

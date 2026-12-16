@@ -105,7 +105,7 @@ export function FindNearby() {
   }, [search, selectStation]);
 
   return (
-    <section ref={mapArea} id="nearby-map" className="absolute inset-0 flex flex-col overflow-hidden bg-line/40">
+    <section ref={mapArea} id="nearby-map" className="absolute inset-0 flex flex-col overflow-hidden bg-background">
       <div className="absolute inset-0">
         <FindNearbyMapCanvas
           padding={padding}

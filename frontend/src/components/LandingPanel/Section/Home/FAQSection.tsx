@@ -16,7 +16,7 @@ export function FAQSection() {
   return (
     <section
       id="faq"
-      className="relative border-t border-foreground/10 bg-transparent py-20 sm:py-28"
+      className="relative border-t border-line bg-transparent py-20 sm:py-28"
     >
       <RevealOnScroll className="mx-auto max-w-7xl px-4 sm:px-8">
         {/* Centered Header */}
@@ -31,7 +31,7 @@ export function FAQSection() {
 
         {/* Counter + Progress Bar */}
         <div className="mb-6 flex items-center gap-4">
-          <span className="shrink-0 font-mono text-xs font-semibold tracking-wider text-brand-ink">
+          <span className="shrink-0 font-sans text-xs font-semibold tracking-wider text-brand-ink">
             {activeNumber}{" "}
             <span className="text-body/65">/ {totalLabel}</span>
           </span>
@@ -44,7 +44,7 @@ export function FAQSection() {
         </div>
 
         {/* Numbered FAQ List */}
-        <div className="bc-panel divide-y divide-line px-5 sm:px-8">
+        <div className="divide-y divide-line border-b border-line">
           {FAQ_DATA.items.map((item, idx) => {
             const isOpen = openIndex === idx;
             const num = String(idx + 1).padStart(2, "0");
@@ -59,7 +59,7 @@ export function FAQSection() {
                 >
                   <div className="flex items-baseline gap-5 sm:gap-7">
                     <span
-                      className={`font-mono text-xl font-bold transition-colors sm:text-2xl ${
+                      className={`font-sans text-xl font-bold transition-colors sm:text-2xl ${
                         isOpen
                           ? "text-brand-ink"
                           : "text-body/35 group-hover:text-brand-ink"

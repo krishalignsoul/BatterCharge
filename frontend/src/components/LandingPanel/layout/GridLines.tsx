@@ -2,12 +2,7 @@ export function GridLines() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 flex justify-center overflow-hidden"
-    >
-      <div className="relative h-full w-full max-w-7xl">
-        <div className="absolute inset-y-0 left-[18%] hidden w-px bg-foreground/[0.07] md:block" />
-        <div className="absolute inset-y-0 right-[18%] hidden w-px bg-foreground/[0.07] md:block" />
-      </div>
-    </div>
+      className="pointer-events-none absolute inset-y-0 inset-x-8 z-30 mx-auto lg:w-[var(--guide-width)] lg:inset-x-0 hidden border-x border-foreground/[0.07] md:block"
+    />
   );
 }

@@ -101,7 +101,7 @@ export function FindNearbySearchSection({
         </div>
 
         {locationError ? (
-          <p className="mt-2.5 text-xs font-medium text-amber-700">{locationError}</p>
+          <p className="mt-2.5 text-xs font-medium text-body">{locationError}</p>
         ) : null}
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-foreground/10 pt-3.5">
