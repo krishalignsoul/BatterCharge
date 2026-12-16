@@ -1,8 +1,8 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { BatteryCharging, Car, Check, MapPin, Pause, Play, PlugZap, Zap } from "lucide-react";
+import { BatteryCharging, Car, Check, MapPin, PlugZap, Zap } from "lucide-react";
 
 type PreviewProps = { running: boolean };
 
@@ -229,25 +229,14 @@ function FeatureCard({ card, index, animate }: { card: (typeof cards)[number]; i
 
 export default function FeatureBentoGrid() {
   const reduced = useReducedMotion();
-  const [paused, setPaused] = useState(false);
   return (
     <section aria-labelledby="feature-grid-heading" className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
-      <div className="mb-9 flex items-center justify-between gap-4">
-        <h2 id="feature-grid-heading" className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
-          Charging tools <span className="text-brand-heading">at a glance</span>
-        </h2>
-        <button
-          type="button"
-          aria-label={paused ? "Play animations" : "Pause animations"}
-          onClick={() => setPaused((value) => !value)}
-          className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-line bg-surface hover:bg-mint motion-reduce:hidden"
-        >
-          {paused ? <Play size={18} /> : <Pause size={18} />}
-        </button>
-      </div>
+      <h2 id="feature-grid-heading" className="mb-9 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+        Charging tools <span className="text-brand-heading">at a glance</span>
+      </h2>
       <div className="grid grid-flow-row-dense grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 sm:auto-rows-[minmax(14rem,auto)]">
         {cards.map((card, index) => (
-          <FeatureCard key={card.title} card={card} index={index} animate={!reduced && !paused} />
+          <FeatureCard key={card.title} card={card} index={index} animate={!reduced} />
         ))}
       </div>
     </section>
