@@ -1,5 +1,5 @@
-import { CONTACT_EMAIL } from "@/constants";
-import { ContactForm } from "./ContactForm";
+import { CONTACT_EMAIL } from "@/constants/common";
+import { ContactForm } from "@/components/LandingPanel/common/ContactForm";
 import { ContactDetailsSection } from "./ContactDetailsSection";
 import { LocationSection } from "./LocationSection";
 

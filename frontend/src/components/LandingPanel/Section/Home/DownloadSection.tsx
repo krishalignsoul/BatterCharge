@@ -1,4 +1,5 @@
-import { BRAND, DOWNLOAD_STORES, HOME_DOWNLOAD_DATA as data } from "@/constants";
+import { BRAND } from "@/constants/common";
+import { DOWNLOAD_STORES, HOME_DOWNLOAD_DATA as data } from "@/constants/LandingPanel";
 
 export function DownloadSection() {
   return (

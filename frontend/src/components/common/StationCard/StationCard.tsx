@@ -1,10 +1,10 @@
 "use client";
 
 import { Navigation, ShieldCheck, Star, Zap } from "lucide-react";
-import type { ChargingStationItem } from "@/constants";
-import { directionsUrl } from "../Direction/directionsUrl";
-import cardTheme from "../Card/Card.module.css";
-import styles from "./StationCard.module.css";
+import type { ChargingStationItem } from "@/types/common/station.types";
+import { directionsUrl } from "@/services/common/directionsUrl";
+import cardTheme from "@/styles/common/Card/Card.module.css";
+import styles from "@/styles/common/StationCard/StationCard.module.css";
 
 export interface StationCardProps {
   station: ChargingStationItem;

@@ -1,6 +1,6 @@
 import { MapPin, PlugZap, Zap } from "lucide-react";
-import { CHARGING_FEATURES } from "@/constants";
-import { BookingScreen, LiveScreen, PhoneFrame } from "../AppPreview";
+import { CHARGING_FEATURES } from "@/constants/LandingPanel";
+import { BookingScreen, LiveScreen, PhoneFrame } from "@/components/LandingPanel/common/AppPreview";
 
 type Screen = (typeof CHARGING_FEATURES)[number]["screen"];
 

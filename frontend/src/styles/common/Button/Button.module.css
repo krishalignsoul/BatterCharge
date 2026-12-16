@@ -1,0 +1,53 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md, var(--shadow-panel));
+  cursor: pointer;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (min-width: 40rem) {
+  .button {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
+@media (hover: hover) {
+  .button:not(:disabled):hover {
+    background-color: var(--color-body);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition: transform 300ms, background-color 300ms;
+  }
+
+  .button > svg:last-child {
+    transition: transform 300ms;
+  }
+
+  @media (hover: hover) {
+    .button:not(:disabled):hover {
+      transform: translateY(-2px);
+    }
+
+    .button:not(:disabled):hover > svg:last-child {
+      transform: translateX(4px);
+    }
+  }
+}

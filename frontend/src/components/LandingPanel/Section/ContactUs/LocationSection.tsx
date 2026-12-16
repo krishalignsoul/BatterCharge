@@ -1,5 +1,6 @@
 import { ExternalLink } from "lucide-react";
-import { BRAND, OFFICE_MAP, CONTACT_LOCATION_DATA as data } from "@/constants";
+import { BRAND } from "@/constants/common";
+import { OFFICE_MAP, CONTACT_LOCATION_DATA as data } from "@/constants/LandingPanel";
 
 export function LocationSection() {
   return (

@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
-import { AppPreview } from "../AppPreview";
-import styles from "./HowItWorks.module.css";
-import { HOW_IT_WORKS_META, STEPS_DATA } from "@/constants";
+import { AppPreview } from "@/components/LandingPanel/common/AppPreview";
+import styles from "@/styles/LandingPanel/Section/Home/HowItWorks.module.css";
+import { HOW_IT_WORKS_META, STEPS_DATA } from "@/constants/LandingPanel";
 
 export function HowItWorks() {
   return (

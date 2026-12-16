@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { VISION_DATA as data } from "@/constants";
+import { VISION_DATA as data } from "@/constants/LandingPanel";
 
 export function VisionSection() {
   return (

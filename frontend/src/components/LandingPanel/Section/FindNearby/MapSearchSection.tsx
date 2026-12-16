@@ -1,5 +1,5 @@
 import { LocationSearchBar } from "@/components/common";
-import { FIND_NEARBY_DATA } from "@/constants";
+import { FIND_NEARBY_DATA } from "@/constants/LandingPanel";
 
 type MapSearchProps = {
   loading: boolean;

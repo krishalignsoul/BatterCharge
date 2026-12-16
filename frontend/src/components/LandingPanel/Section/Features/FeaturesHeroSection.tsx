@@ -1,8 +1,8 @@
-import { AppPreview } from "../AppPreview";
+import { AppPreview } from "@/components/LandingPanel/common/AppPreview";
 import Link from "next/link";
-import { LANDING_ROUTES } from "@/constants/routes";
+import { LANDING_ROUTES } from "@/constants/LandingPanel/routes";
 import { ArrowRight } from "lucide-react";
-import { FEATURES_HERO_DATA as data } from "@/constants";
+import { FEATURES_HERO_DATA as data } from "@/constants/LandingPanel";
 
 export function FeaturesHeroSection() {
   return (

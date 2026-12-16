@@ -1,8 +1,9 @@
 "use client";
 
-import { BRAND, TEAM_GALLERY_DATA as data, TEAM_MEMBERS as team } from "@/constants";
+import { BRAND } from "@/constants/common";
+import { TEAM_GALLERY_DATA as data, TEAM_MEMBERS as team } from "@/constants/LandingPanel";
 import { useEffect, useRef } from "react";
-import styles from "./TeamGallery.module.css";
+import styles from "@/styles/LandingPanel/Section/AboutUs/TeamGallery.module.css";
 
 // The portrait sheet has four columns and three rows.
 function portraitPosition(index: number) {

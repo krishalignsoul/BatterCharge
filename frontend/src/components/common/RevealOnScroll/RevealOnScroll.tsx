@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useInViewOnce } from "@/hooks/common/useInViewOnce";
+import { useRef } from "react";
 
 interface RevealOnScrollProps {
   children: React.ReactNode;
@@ -14,25 +15,7 @@ export function RevealOnScroll({
   delayMs = 0,
 }: RevealOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.14 },
-    );
-
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  const visible = useInViewOnce(ref, 0.14);
 
   return (
     <div

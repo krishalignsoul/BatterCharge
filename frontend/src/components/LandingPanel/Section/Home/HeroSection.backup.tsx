@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { LANDING_ROUTES } from "@/constants";
+import { LANDING_ROUTES } from "@/constants/LandingPanel";
 
 export function HeroSectionBackup() {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -59,7 +59,7 @@ export function HeroSectionBackup() {
           {/* Full-Bleed Scroll-Scrubbed Highway EV Video */}
           <video
             ref={videoRef}
-            src="/videos/hero-ev-highway.mp4"
+            src="/LandingPanel/videos/hero-ev-highway.mp4"
             muted
             playsInline
             preload="auto"

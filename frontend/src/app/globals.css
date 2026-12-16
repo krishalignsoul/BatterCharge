@@ -1,5 +1,5 @@
 @import "tailwindcss";
-@import "../components/common/Theme/theme.css";
+@import "../styles/common/Theme/theme.css";
 
 :root {
   /* BatterCharge palette */
@@ -12,15 +12,21 @@
 
   /* Backgrounds */
   --gradient-white: linear-gradient(180deg, #FFFFFD, var(--color-white-paper));
+}
 
-  /* Typography */
+/* Typography: Outfit for body text, Orbitron for headlines, Aldrich for titles. */
+@theme static {
   --font-sans-main: "Outfit Variable", system-ui, sans-serif;
+  --font-headline: var(--font-orbitron), var(--font-sans-main);
+  --font-title: var(--font-aldrich), var(--font-sans-main);
+}
+
+@theme inline {
+  --font-sans: var(--font-sans-main);
 }
 
 /* Semantic aliases for Tailwind utilities and map renderers */
 @theme static {
-  --font-headline: var(--font-orbitron), var(--font-sans-main);
-  --font-title: var(--font-aldrich), var(--font-sans-main);
   --color-foreground: var(--color-dark);
   --color-body: var(--color-slate-blue);
   --color-brand: var(--color-primary);
@@ -42,6 +48,10 @@
 }
 
 @layer base {
+  body {
+    font-family: var(--font-sans-main);
+  }
+
   h1, h2 {
     overflow-wrap: anywhere;
   }

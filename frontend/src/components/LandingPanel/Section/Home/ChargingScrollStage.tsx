@@ -839,7 +839,7 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
         className="pointer-events-none absolute left-0 top-0 z-[19] aspect-[826/787] w-[74px] overflow-visible will-change-transform sm:w-[88px]"
       >
         <Image
-          src="/images/charging-gun.png"
+          src="/LandingPanel/images/charging-gun.png"
           alt="CCS2 EV charging gun"
           width={826}
           height={787}

@@ -1,9 +1,9 @@
 "use client";
 
 import { type CSSProperties, useEffect, useRef, useState } from "react";
-import { CHARGING_FEATURES, FEATURE_LIST_DATA as data } from "@/constants";
+import { CHARGING_FEATURES, FEATURE_LIST_DATA as data } from "@/constants/LandingPanel";
 import { FeaturePhone } from "./FeaturePhone";
-import styles from "./FeatureListSection.module.css";
+import styles from "@/styles/LandingPanel/Section/Features/FeatureListSection.module.css";
 
 export function FeatureListSection() {
   const track = useRef<HTMLElement>(null);

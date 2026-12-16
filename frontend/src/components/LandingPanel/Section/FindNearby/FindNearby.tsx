@@ -1,44 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  CITY_PRESETS,
-  CURATED_STATIONS,
-  FIND_NEARBY_DATA,
-  type ChargingStationItem,
-} from "@/constants";
+import { useCallback, useEffect, useState } from "react";
+import { CITY_PRESETS, CURATED_STATIONS, FIND_NEARBY_DATA } from "@/constants/LandingPanel";
+import type { ChargingStationItem } from "@/types/common/station.types";
+import { GOOGLE_MAPS_KEY } from "@/config/api";
+import { useMapPadding } from "@/hooks/LandingPanel/useMapPadding";
+import { lookupStations } from "@/services/LandingPanel/chargingStations";
 import { MapSearchSection } from "./MapSearchSection";
 import { FindNearbyMapCanvas } from "./FindNearbyMapCanvas";
 import { FindNearbyStationsList } from "./FindNearbyStationsList";
 
-const GOOGLE_MAPS_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY || "";
-
 export function FindNearby() {
-  const mapArea = useRef<HTMLElement>(null);
-  const searchPanel = useRef<HTMLDivElement>(null);
-  const cardPanel = useRef<HTMLDivElement>(null);
-  const [padding, setPadding] = useState({ left: 0, top: 0, bottom: 0 });
-
-  useEffect(() => {
-    const area = mapArea.current!;
-    const search = searchPanel.current!;
-    const cards = cardPanel.current!;
-    const observer = new ResizeObserver(() => {
-      const frame = area.getBoundingClientRect();
-      const panel = search.getBoundingClientRect();
-      const availableHeight = cards.getBoundingClientRect().top - frame.top;
-      // Reserve the search column on wide screens and the search row on phones.
-      const column = frame.width - (panel.right - frame.left) >= 360;
-      setPadding({
-        left: column ? Math.round(panel.right - frame.left) : 0,
-        top: column ? 0 : Math.round(Math.min(panel.bottom - frame.top, availableHeight * 0.7)),
-        bottom: Math.round(frame.height - availableHeight),
-      });
-    });
-    for (const element of [area, search, cards]) observer.observe(element);
-    return () => observer.disconnect();
-  }, []);
-
+  const { mapArea, searchPanel, cardPanel, padding } = useMapPadding();
   const [center, setCenter] = useState<{ lat: number; lng: number }>({
     lat: CITY_PRESETS[0].lat,
     lng: CITY_PRESETS[0].lng,
@@ -65,22 +38,15 @@ export function FindNearby() {
   useEffect(() => {
     const controller = new AbortController();
     const { signal } = controller;
-    const params = new URLSearchParams({ q: search?.location ?? CITY_PRESETS[0].name });
 
     async function loadStations() {
       try {
-        const response = await fetch(`/api/chargers?${params}`, { signal });
+        const data = await lookupStations(search?.location ?? CITY_PRESETS[0].name, signal);
         if (signal.aborted) return;
-        if (response.status === 404) {
+        if (!data) {
           setError(FIND_NEARBY_DATA.locationError);
           return;
         }
-        if (!response.ok) throw new Error("Station lookup failed");
-        const data: {
-          center: { lat: number; lng: number };
-          stations: ChargingStationItem[];
-        } = await response.json();
-        if (signal.aborted) return;
 
         const nearby = data.stations.filter((station) => (station.distanceKm ?? 0) <= 15);
         setCenter(data.center);

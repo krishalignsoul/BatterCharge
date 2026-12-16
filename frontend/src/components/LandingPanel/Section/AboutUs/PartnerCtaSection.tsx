@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { LANDING_ROUTES } from "@/constants/routes";
+import { LANDING_ROUTES } from "@/constants/LandingPanel/routes";
 import { ArrowUpRight } from "lucide-react";
-import { PARTNER_CTA_DATA as data } from "@/constants";
+import { PARTNER_CTA_DATA as data } from "@/constants/LandingPanel";
 
 export function PartnerCtaSection() {
   return (

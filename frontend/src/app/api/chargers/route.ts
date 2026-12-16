@@ -1,10 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import {
-  CITY_PRESETS,
-  CURATED_STATIONS,
-  type ChargerConnector,
-  type ChargingStationItem,
-} from "@/constants";
+import { CITY_PRESETS, CURATED_STATIONS } from "@/constants/LandingPanel/data/FindNearby";
+import { formatCoordinates } from "@/lib/formatters";
+import { hasFiniteCoordinates } from "@/lib/validators";
+import type { ChargerConnector, ChargingStationItem } from "@/types/common/station.types";
 
 function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const toRad = (deg: number) => (deg * Math.PI) / 180;
@@ -52,7 +50,7 @@ export async function GET(req: NextRequest) {
   }
 
   // Resolve city preset first for instant response
-  if ((!Number.isFinite(centerLat) || !Number.isFinite(centerLng)) && query) {
+  if (!hasFiniteCoordinates(centerLat, centerLng) && query) {
     const matchedPreset = CITY_PRESETS.find((c) =>
       query.toLowerCase() === c.name.toLowerCase()
     );
@@ -75,7 +73,7 @@ export async function GET(req: NextRequest) {
         "query",
         query ? `EV charging station in ${query}` : "EV charging station"
       );
-      if (Number.isFinite(centerLat) && Number.isFinite(centerLng)) {
+      if (hasFiniteCoordinates(centerLat, centerLng)) {
         placesUrl.searchParams.set("location", `${centerLat},${centerLng}`);
         placesUrl.searchParams.set("radius", "15000");
       }
@@ -140,7 +138,7 @@ export async function GET(req: NextRequest) {
   }
 
   // 2) Geocode free-text query via OpenStreetMap Nominatim if coordinates still missing
-  if ((!Number.isFinite(centerLat) || !Number.isFinite(centerLng)) && query) {
+  if (!hasFiniteCoordinates(centerLat, centerLng) && query) {
     try {
       const geoUrl = new URL("https://nominatim.openstreetmap.org/search");
       geoUrl.searchParams.set("q", query);
@@ -163,7 +161,7 @@ export async function GET(req: NextRequest) {
   }
 
   // A failed search must not silently return stations from the default city.
-  if (query && (!Number.isFinite(centerLat) || !Number.isFinite(centerLng))) {
+  if (query && !hasFiniteCoordinates(centerLat, centerLng)) {
     return NextResponse.json({ error: "Location not found" }, { status: 404 });
   }
 
@@ -209,7 +207,7 @@ export async function GET(req: NextRequest) {
             address:
               addressParts.length > 0
                 ? addressParts.join(", ")
-                : `${lat.toFixed(4)}, ${lng.toFixed(4)}`,
+                : formatCoordinates(lat, lng),
             lat,
             lng,
             connectors: inferConnectors(tags),

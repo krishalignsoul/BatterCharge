@@ -1,5 +1,5 @@
 import { RevealOnScroll } from "@/components/common";
-import { RELIABILITY_FACTS_DATA } from "@/constants";
+import { RELIABILITY_FACTS_DATA } from "@/constants/LandingPanel";
 
 export function ReliabilityFactsSection() {
   return (

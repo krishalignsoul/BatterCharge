@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Aldrich, Orbitron } from "next/font/google";
 import "@fontsource-variable/outfit";
+import { siteMetadata } from "@/config/site";
 import "./globals.css";
 
 const orbitron = Orbitron({
@@ -14,11 +15,7 @@ const aldrich = Aldrich({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: "BatterCharge — One App for Every EV Charger",
-  description:
-    "All your EV charging, simplified and connected. Discover, charge, and pay across EV charging networks with BatterCharge.",
-};
+export const metadata: Metadata = siteMetadata;
 
 export default function RootLayout({
   children,

@@ -1,4 +1,4 @@
-import { ClientFeedback } from "@/components/ui/testimonial";
+import { ClientFeedback } from "./ClientFeedback";
 
 export function ReviewsSection() {
   return <ClientFeedback />;

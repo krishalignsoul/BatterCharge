@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { BRAND, FOOTER_DATA } from "@/constants";
+import { BRAND } from "@/constants/common";
+import { FOOTER_DATA } from "@/constants/LandingPanel";
 
 export function Footer() {
   return (
@@ -14,11 +15,11 @@ export function Footer() {
         className="pointer-events-none absolute inset-x-0 bottom-2 z-0 flex select-none justify-center px-4 opacity-[0.06] sm:px-8"
       >
         <Image
-          src="/images/battercharge-footer-wordmark.jpg"
+          src="/common/battercharge-wordmark.png"
           alt=""
-          width={1400}
-          height={220}
-          className="h-auto w-full max-w-7xl object-contain mix-blend-multiply"
+          width={1833}
+          height={252}
+          className="h-auto w-full max-w-7xl object-contain brightness-0 mix-blend-multiply"
         />
       </div>
 

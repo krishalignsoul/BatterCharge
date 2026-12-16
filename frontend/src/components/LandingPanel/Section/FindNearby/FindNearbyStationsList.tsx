@@ -2,7 +2,7 @@
 
 import { useCallback } from "react";
 import { CurvedCarousel, StationCard } from "@/components/common";
-import type { ChargingStationItem } from "@/constants";
+import type { ChargingStationItem } from "@/types/common/station.types";
 
 interface FindNearbyStationsListProps {
   stations: ChargingStationItem[];

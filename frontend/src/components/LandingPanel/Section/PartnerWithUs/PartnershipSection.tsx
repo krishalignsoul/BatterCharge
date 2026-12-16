@@ -1,5 +1,6 @@
 import { Mail } from "lucide-react";
-import { CONTACT_EMAIL, PARTNER_OPPORTUNITIES, PARTNERSHIP_DATA as data } from "@/constants";
+import { CONTACT_EMAIL } from "@/constants/common";
+import { PARTNER_OPPORTUNITIES, PARTNERSHIP_DATA as data } from "@/constants/LandingPanel";
 
 export function PartnershipSection() {
   return (

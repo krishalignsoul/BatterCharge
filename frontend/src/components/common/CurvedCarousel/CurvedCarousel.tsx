@@ -2,8 +2,8 @@
 
 import { Children, useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
-import styles from "./CurvedCarousel.module.css";
-import theme from "../Card/Card.module.css";
+import styles from "@/styles/common/CurvedCarousel/CurvedCarousel.module.css";
+import theme from "@/styles/common/Card/Card.module.css";
 
 interface CurvedCarouselProps {
   label: string;

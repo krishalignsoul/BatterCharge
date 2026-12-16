@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { RevealOnScroll } from "@/components/common";
-import { FAQ_DATA } from "@/constants";
+import { FAQ_DATA } from "@/constants/LandingPanel";
 
 export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);

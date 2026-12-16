@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { CONTACT_HERO_DATA as data } from "@/constants";
+import { CONTACT_HERO_DATA as data } from "@/constants/LandingPanel";
 
 export function ContactHeroSection() {
   return (

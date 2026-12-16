@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import type { ChargingStationItem } from "@/constants";
+import type { ChargingStationItem } from "@/types/common/station.types";
 
 interface GoogleMapInstance {
   addListener: (event: string, cb: () => void) => { remove: () => void };

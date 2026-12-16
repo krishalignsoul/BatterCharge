@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { CalendarDays, Check, Clock3, MapPin, PlugZap, Zap } from "lucide-react";
-import { PhoneFrame } from "../AppPreview";
-import styles from "./EcosystemSection.module.css";
+import { PhoneFrame } from "@/components/LandingPanel/common/AppPreview";
+import styles from "@/styles/LandingPanel/Section/Features/EcosystemSection.module.css";
 
 // One illustrative session, shared by the previews. No live station or payment data.
 const stations = [
@@ -142,7 +142,7 @@ export function EcosystemSection() {
                   <Zap className="rounded-md bg-foreground p-1 text-brand" size={23} /> BatterCharge
                 </div>
                 <div className={styles.car}>
-                  <Image src="/images/tesla-charging-3d.png" alt="" width={200} height={73} className="relative h-auto w-full drop-shadow-md" />
+                  <Image src="/LandingPanel/images/tesla-charging-3d.png" alt="" width={200} height={73} className="relative h-auto w-full drop-shadow-md" />
                 </div>
                 <div className="rounded-2xl border border-line bg-surface p-3">
                   <p className="text-[10px] font-semibold uppercase tracking-widest text-brand-ink">Next charge</p>

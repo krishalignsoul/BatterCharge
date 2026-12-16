@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Zap } from "lucide-react";
 import { RevealOnScroll } from "@/components/common";
-import { TESLA_SHOWCASE_DATA } from "@/constants";
+import { TESLA_SHOWCASE_DATA } from "@/constants/LandingPanel";
 
 const IS_DEV = process.env.NODE_ENV === "development";
 const ANCHOR_STORAGE_KEY = "battercharge_anchors_v1";

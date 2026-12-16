@@ -1,4 +1,4 @@
-import { ABOUT_HERO_DATA as data } from "@/constants";
+import { ABOUT_HERO_DATA as data } from "@/constants/LandingPanel";
 
 export function AboutHeroSection() {
   return (

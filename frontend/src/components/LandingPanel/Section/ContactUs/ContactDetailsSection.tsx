@@ -1,4 +1,4 @@
-import { CONTACT_DETAILS, CONTACT_DETAILS_DATA as data } from "@/constants";
+import { CONTACT_DETAILS, CONTACT_DETAILS_DATA as data } from "@/constants/LandingPanel";
 
 export function ContactDetailsSection() {
   return (

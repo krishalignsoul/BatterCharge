@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { RevealOnScroll } from "@/components/common";
-import { LogoCloud, type LogoItem } from "@/components/ui/logo-cloud-2";
-import { PARTNER_HEADER } from "@/constants";
+import { LogoCloud, type LogoItem } from "@/components/common/LogoCloud/LogoCloud";
+import { PARTNER_HEADER } from "@/constants/LandingPanel";
 
 function PartnerLogoMark({ name }: { name: string }) {
   switch (name) {

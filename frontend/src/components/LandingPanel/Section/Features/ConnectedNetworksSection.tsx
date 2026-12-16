@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, Zap } from "lucide-react";
-import { CONNECTED_NETWORKS_DATA as data, LANDING_ROUTES } from "@/constants";
+import { CONNECTED_NETWORKS_DATA as data, LANDING_ROUTES } from "@/constants/LandingPanel";
 
 export function ConnectedNetworksSection() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);

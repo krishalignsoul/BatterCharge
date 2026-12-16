@@ -3,7 +3,8 @@
 import { useState } from "react";
 import { Download, Menu, X } from "lucide-react";
 import Link from "next/link";
-import { BRAND, HERO_SECTION_DATA, LANDING_ROUTES, NAV_ITEMS } from "@/constants";
+import { BRAND } from "@/constants/common";
+import { HERO_SECTION_DATA, LANDING_ROUTES, NAV_ITEMS } from "@/constants/LandingPanel";
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
