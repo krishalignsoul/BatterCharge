@@ -1,6 +1,6 @@
 "use client";
 
-import { useInViewOnce } from "@/hooks/common/useInViewOnce";
+import { useInView } from "framer-motion";
 import { useRef } from "react";
 
 interface RevealOnScrollProps {
@@ -15,7 +15,7 @@ export function RevealOnScroll({
   delayMs = 0,
 }: RevealOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const visible = useInViewOnce(ref, 0.14);
+  const visible = useInView(ref, { once: true, amount: 0.14 });
 
   return (
     <div

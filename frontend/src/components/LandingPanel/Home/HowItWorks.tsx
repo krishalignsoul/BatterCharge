@@ -1,33 +1,32 @@
 import type { CSSProperties } from "react";
 import { AppPreview } from "@/components/common/AppPreview";
-import styles from "@/styles/LandingPanel/Section/Home/HowItWorks.module.css";
 import { HOW_IT_WORKS_META, STEPS_DATA } from "@/constants/LandingPanel";
 
 export function HowItWorks() {
   return (
     <section
       id="how-it-works"
-      className={`${styles.section} relative overflow-x-clip border-t border-line`}
+      className="bc-how-section relative overflow-x-clip border-t border-line"
     >
-      <div className={`${styles.deck} mx-auto flex max-w-7xl flex-col px-4 sm:px-8`}>
+      <div className="bc-how-deck mx-auto flex max-w-7xl flex-col px-4 sm:px-8">
         {STEPS_DATA.steps.map((item, idx) => {
           const meta = HOW_IT_WORKS_META[idx] ?? HOW_IT_WORKS_META[0];
           return (
             <div
               key={item.step}
-              className={styles.step}
+              className="bc-how-step"
               style={{ "--step": idx, "--remaining": STEPS_DATA.steps.length - idx - 1 } as CSSProperties}
             >
               {idx === 0 && (
-                <div className={styles.heading}>
+                <div className="bc-how-heading">
                   <h2 className="text-4xl font-bold tracking-[-0.025em] text-foreground sm:text-5xl">
                     How It <span className="text-brand-heading">Works</span>
                   </h2>
                 </div>
               )}
-              <div className={`${styles.card} grid min-h-[540px] grid-cols-1 items-stretch overflow-hidden rounded-panel border border-line ${meta.cardBg} shadow-[0_-12px_40px_color-mix(in_srgb,_var(--color-foreground)_8%,_transparent)] lg:grid-cols-12`}>
+              <div className={`bc-how-card grid min-h-[540px] grid-cols-1 items-stretch overflow-hidden rounded-panel border border-line ${meta.cardBg} shadow-[0_-12px_40px_color-mix(in_srgb,_var(--color-foreground)_8%,_transparent)] lg:grid-cols-12`}>
                 {/* Left Content Column */}
-                <div className={`${styles.copy} flex flex-col justify-between p-5 sm:p-8 lg:col-span-6 lg:p-12`}>
+                <div className="bc-how-copy flex flex-col justify-between p-5 sm:p-8 lg:col-span-6 lg:p-12">
                   <div>
                     {/* Step label and progress */}
                     <div className="flex items-center gap-3">
@@ -56,7 +55,7 @@ export function HowItWorks() {
                     </p>
                   </div>
 
-                  <div className={`${styles.highlight} mt-5 border-t border-foreground/10 pt-3 lg:mt-10 lg:pt-5`}>
+                  <div className="bc-how-highlight mt-5 border-t border-foreground/10 pt-3 lg:mt-10 lg:pt-5">
                     <p className="text-xs font-semibold text-body">
                       {meta.highlight}
                     </p>
@@ -64,7 +63,7 @@ export function HowItWorks() {
                 </div>
 
                 {/* Right Media Showcase Column */}
-                <div className={`${styles.media} relative flex items-center justify-center overflow-hidden border-t border-foreground/10 bg-line/45 p-4 lg:min-h-[540px] lg:p-6 lg:col-span-6 lg:border-l lg:border-t-0`}>
+                <div className="bc-how-media relative flex items-center justify-center overflow-hidden border-t border-foreground/10 bg-line/45 p-4 lg:min-h-[540px] lg:p-6 lg:col-span-6 lg:border-l lg:border-t-0">
                   {/* Subtle Grid Box Background */}
                   <div
                     aria-hidden="true"
@@ -75,7 +74,7 @@ export function HowItWorks() {
                     aria-hidden="true"
                     className="pointer-events-none absolute left-1/2 top-1/2 h-64 w-64 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand/15 blur-3xl"
                   />
-                  <div className={`${styles.preview} relative z-10 flex items-center justify-center`}>
+                  <div className="bc-how-preview relative z-10 flex items-center justify-center">
                     <AppPreview stepIndex={idx} />
                   </div>
                 </div>

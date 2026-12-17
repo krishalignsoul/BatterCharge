@@ -6,7 +6,7 @@ import type {
   NavItem,
   ReviewItem,
   StatItem,
-} from "@/types/LandingPanel/landing.types";
+} from "@/types/landing.types";
 import { LANDING_ROUTES } from "@/constants/LandingPanel/routes";
 
 export const NAV_ITEMS: NavItem[] = [

@@ -702,3 +702,455 @@ article.bc-station-content {
 .bc-trip-history {
   padding: 0;
 }
+
+/* Shared floating-label form fields */
+/*
+ * From Uiverse.io by dovatgabriel - https://uiverse.io/dovatgabriel/mean-stingray-9
+ * MIT License, Copyright (c) dovatgabriel (Gabriel)
+ */
+
+.bc-form-field {
+  position: relative;
+  display: block;
+  margin-top: 20px;
+  container-type: inline-size;
+}
+
+.bc-form-control {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding-block: 15px;
+  padding-right: 10px;
+  border: none;
+  border-bottom: 1px solid var(--color-muted);
+  background: transparent;
+  font-size: 16px;
+}
+
+.bc-form-control:focus {
+  outline: none;
+}
+
+.bc-form-control:not(:focus)::placeholder,
+select.bc-form-control:invalid:not(:focus) {
+  color: transparent;
+}
+
+select.bc-form-control {
+  appearance: none;
+  padding-right: 2rem;
+  text-overflow: ellipsis;
+}
+
+.bc-form-control option {
+  color: var(--color-foreground);
+}
+
+.bc-form-chevron {
+  position: absolute;
+  right: 5px;
+  top: 18px;
+  pointer-events: none;
+}
+
+.bc-form-label {
+  position: absolute;
+  top: 14px;
+  left: 3rem;
+  right: 0;
+  color: var(--color-muted);
+  font-size: 18px;
+  font-weight: normal;
+  line-height: 1.3;
+  pointer-events: none;
+  transition: top 0.2s ease, font-size 0.2s ease, color 0.2s ease;
+}
+
+@container (width < 270px) {
+  .bc-form-control[name="organization"]:placeholder-shown:not(:focus) ~ .bc-form-label {
+    top: 6px;
+    font-size: 16px;
+    text-wrap: balance;
+  }
+}
+
+select.bc-form-control ~ .bc-form-label {
+  left: 1rem;
+}
+
+/* Keep typed values clear of the label, even when validation fails. */
+.bc-form-control:focus ~ .bc-form-label,
+:is(input, textarea).bc-form-control:not(:placeholder-shown) ~ .bc-form-label,
+select.bc-form-control:valid ~ .bc-form-label {
+  top: -20px;
+  font-size: 14px;
+  color: var(--color-brand-ink);
+}
+
+.bc-form-bar {
+  position: relative;
+  display: block;
+}
+
+.bc-form-bar::before,
+.bc-form-bar::after {
+  content: "";
+  position: absolute;
+  bottom: 1px;
+  width: 0;
+  height: 2px;
+  background: var(--color-brand);
+  transition: width 0.2s ease;
+}
+
+.bc-form-bar::before { left: 50%; }
+.bc-form-bar::after { right: 50%; }
+
+.bc-form-control:focus ~ .bc-form-bar::before,
+.bc-form-control:focus ~ .bc-form-bar::after {
+  width: 50%;
+}
+
+.bc-form-highlight {
+  position: absolute;
+  top: 25%;
+  left: 0;
+  width: 100px;
+  height: 60%;
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.bc-form-control:focus ~ .bc-form-highlight {
+  animation: bc-form-highlight 0.3s ease;
+}
+
+@keyframes bc-form-highlight {
+  from { background: var(--color-brand); }
+  to { width: 0; background: transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-form-label, .bc-form-bar::before, .bc-form-bar::after { transition: none; }
+  .bc-form-control:focus ~ .bc-form-highlight { animation: none; }
+}
+
+/* How It Works */
+.bc-how-section {
+  --nav-height: 65px;
+  --heading-space: clamp(6rem, 100svh - 42rem, 13.5rem);
+  --stack-gap: 1rem;
+  scroll-margin-top: var(--nav-height);
+  padding-bottom: 5rem;
+}
+
+.bc-how-deck {
+  gap: clamp(2.5rem, 100svh - var(--nav-height) - var(--heading-space) - 550px, 12rem);
+}
+
+.bc-how-heading {
+  display: grid;
+  place-items: center;
+  height: var(--heading-space);
+  padding-top: min(5svh, 3rem);
+  text-align: center;
+}
+
+.bc-how-step {
+  position: sticky;
+  top: calc(var(--nav-height) + var(--heading-space) + var(--step) * var(--stack-gap));
+  margin-bottom: calc(var(--remaining) * var(--stack-gap));
+}
+
+.bc-how-step:first-child {
+  top: var(--nav-height);
+}
+
+/* Hold the completed stack briefly before the whole section scrolls away. */
+.bc-how-deck::after {
+  content: "";
+  height: 10svh;
+}
+
+@media (width >= 64rem) {
+  .bc-how-card {
+    min-height: 550px;
+  }
+}
+
+@media (width >= 64rem) and (height < 47rem) {
+  .bc-how-section {
+    --heading-space: 5rem;
+    --stack-gap: 0.5rem;
+  }
+
+  .bc-how-heading {
+    padding-top: 0;
+  }
+
+  .bc-how-card {
+    zoom: 0.84;
+  }
+}
+
+@media (width < 64rem) {
+  .bc-how-section {
+    --heading-space: clamp(4rem, 100svh - 43rem, 6rem);
+    --stack-gap: 0.5rem;
+  }
+
+  .bc-how-card {
+    min-height: clamp(29rem, 100svh - var(--nav-height) - var(--heading-space) - 2rem, 37rem);
+  }
+
+  .bc-how-preview {
+    zoom: 0.75;
+  }
+}
+
+@media (width < 64rem) and (height < 55rem) {
+  .bc-how-preview {
+    zoom: 0.58;
+  }
+}
+
+@media (width < 64rem) and (height < 47rem) {
+  .bc-how-heading {
+    padding-top: 0;
+  }
+
+  .bc-how-preview {
+    zoom: 0.46;
+  }
+}
+
+@media (width < 64rem) and (height < 44rem) {
+  .bc-how-preview {
+    zoom: 0.35;
+  }
+}
+
+/* Keep the same sticky stack in landscape, with the preview beside the copy. */
+@media (height < 40rem) {
+  .bc-how-section {
+    --heading-space: clamp(2.5rem, 11svh, 4rem);
+    --stack-gap: 0.375rem;
+  }
+
+  .bc-how-heading h2 {
+    font-size: clamp(1.5rem, 7svh, 2rem);
+  }
+
+  .bc-how-card {
+    zoom: 1;
+    min-height: calc(100svh - var(--nav-height) - var(--heading-space) - 1.5rem);
+  }
+
+  .bc-how-copy, .bc-how-media {
+    grid-column: auto;
+    min-height: 0;
+    padding: clamp(0.625rem, 3svh, 1.25rem);
+  }
+
+  .bc-how-card h3 {
+    margin-top: 0.375rem;
+    font-size: clamp(1.125rem, 5.5svh, 1.625rem);
+    line-height: 1.15;
+  }
+
+  .bc-how-card h3 + p {
+    max-width: none;
+    margin-top: 0.375rem;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .bc-how-highlight {
+    margin-top: 0.5rem;
+    padding-top: 0.375rem;
+  }
+}
+
+@media (height < 40rem) and (width >= 30rem) {
+  .bc-how-card {
+    grid-template-columns: 2fr 1fr;
+  }
+
+  .bc-how-media {
+    border-top: 0;
+    border-left-width: 1px;
+  }
+
+  .bc-how-preview {
+    zoom: 0.38;
+  }
+}
+
+@media (30rem <= height < 40rem) and (width >= 40rem) {
+  .bc-how-preview {
+    zoom: 0.58;
+  }
+}
+
+/* Feature list */
+.bc-features-frame {
+  padding-block: 4rem;
+}
+
+.bc-features-grid {
+  display: grid;
+  justify-items: center;
+  margin-top: 2rem;
+}
+
+.bc-features-steps {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+}
+
+.bc-features-phone {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 40rem) {
+  .bc-features-track {
+    --step-height: 13rem;
+    --panel-height: calc(100svh - 65px);
+    height: calc(var(--panel-height) + var(--intervals) * var(--step-height) * 1.5);
+  }
+
+  .bc-features-frame {
+    position: sticky;
+    top: 65px;
+    height: var(--panel-height);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: 0;
+  }
+
+  .bc-features-grid {
+    margin-top: clamp(1rem, 100svh - 42rem, 3rem);
+  }
+
+  .bc-features-phone {
+    display: grid;
+    place-items: center;
+  }
+
+  .bc-features-steps {
+    position: relative;
+    top: 50%;
+    grid-template-columns: 1fr;
+    grid-auto-rows: var(--step-height);
+    gap: 0;
+    align-items: center;
+    transform: translateY(calc(-0.5 * var(--step-height)));
+  }
+
+  .bc-features-feature[aria-current] > span {
+    background: var(--color-brand);
+    color: var(--color-foreground);
+    border-color: var(--color-brand);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-brand) 15%, transparent);
+  }
+
+  .bc-features-feature[aria-current] h3 {
+    color: var(--color-brand-ink);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 40rem) and (width >= 64rem) {
+  .bc-features-grid {
+    position: relative;
+    width: 100%;
+  }
+
+  .bc-features-window {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    overflow: clip;
+    mask-image: linear-gradient(transparent, black 16%, black 84%, transparent);
+  }
+
+  .bc-features-feature {
+    width: calc(50% - clamp(10rem, 13vw, 12rem));
+    opacity: 0.32;
+    transition: opacity 300ms ease;
+  }
+
+  .bc-features-feature:nth-child(odd) {
+    flex-direction: row-reverse;
+    text-align: right;
+  }
+
+  .bc-features-feature:nth-child(even) {
+    justify-self: end;
+  }
+
+  .bc-features-feature:hover {
+    opacity: 0.75;
+  }
+
+  .bc-features-feature[aria-current] {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bc-features-entered h2 {
+    animation: bc-features-reveal 550ms ease-out both;
+  }
+
+  @keyframes bc-features-reveal {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 40rem) and (width < 64rem) {
+  .bc-features-track {
+    --step-height: 9rem;
+  }
+
+  .bc-features-grid {
+    margin-top: 1rem;
+    grid-template-rows: auto 7rem;
+    justify-items: center;
+    gap: 1rem;
+  }
+
+  .bc-features-phone {
+    zoom: 0.75;
+  }
+
+  .bc-features-window {
+    width: min(100%, 24rem);
+    height: 100%;
+    overflow: clip;
+  }
+
+  .bc-features-feature {
+    opacity: 0.35;
+    transition: opacity 200ms ease;
+  }
+
+  .bc-features-feature[aria-current] {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 44rem) and (width < 64rem) {
+  .bc-features-phone {
+    zoom: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-height: 49rem) and (width < 64rem) {
+  .bc-features-phone {
+    zoom: 1;
+  }
+}

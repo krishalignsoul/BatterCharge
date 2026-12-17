@@ -1,8 +1,8 @@
 "use client";
 
 import { Navigation, ShieldCheck, Star, Zap } from "lucide-react";
-import type { ChargingStationItem } from "@/types/common/station.types";
-import { directionsUrl } from "@/services/common/directionsUrl";
+import type { ChargingStationItem } from "@/types/station.types";
+import { directionsUrl } from "@/utils/directionsUrl";
 
 export interface StationCardProps {
   station: ChargingStationItem;

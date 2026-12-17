@@ -1,20 +1,10 @@
 import { GOOGLE_MAPS_SERVER_KEY } from "@/config/server";
 import { NextRequest, NextResponse } from "next/server";
-import { CITY_PRESETS, CURATED_STATIONS } from "@/constants/LandingPanel/data/FindNearby";
-import { formatCoordinates } from "@/lib/formatters";
-import { hasFiniteCoordinates } from "@/lib/validators";
-import type { ChargerConnector, ChargingStationItem } from "@/types/common/station.types";
-
-function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
-  const toRad = (deg: number) => (deg * Math.PI) / 180;
-  const R = 6371;
-  const dLat = toRad(lat2 - lat1);
-  const dLng = toRad(lng2 - lng1);
-  const a =
-    Math.sin(dLat / 2) ** 2 +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
-  return Number((2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))).toFixed(1));
-}
+import { CITY_PRESETS, CURATED_STATIONS } from "@/constants/LandingPanel/FindNearby";
+import { formatCoordinates } from "@/lib/format";
+import { hasFiniteCoordinates, haversineKm } from "@/lib/calculators";
+import { API_ENDPOINTS } from "./endpoints";
+import type { ChargerConnector, ChargingStationItem } from "@/types/station.types";
 
 function inferConnectors(tags: Record<string, string> | undefined): ChargerConnector[] {
   const out: ChargerConnector[] = [];
@@ -64,9 +54,7 @@ export async function GET(req: NextRequest) {
   // 1) Try official Google Places API when key is configured
   if (GOOGLE_MAPS_SERVER_KEY) {
     try {
-      const placesUrl = new URL(
-        "https://maps.googleapis.com/maps/api/place/textsearch/json"
-      );
+      const placesUrl = new URL(API_ENDPOINTS.googlePlaces);
       placesUrl.searchParams.set(
         "query",
         query ? `EV charging station in ${query}` : "EV charging station"
@@ -138,7 +126,7 @@ export async function GET(req: NextRequest) {
   // 2) Geocode free-text query via OpenStreetMap Nominatim if coordinates still missing
   if (!hasFiniteCoordinates(centerLat, centerLng) && query) {
     try {
-      const geoUrl = new URL("https://nominatim.openstreetmap.org/search");
+      const geoUrl = new URL(API_ENDPOINTS.nominatim);
       geoUrl.searchParams.set("q", query);
       geoUrl.searchParams.set("format", "json");
       geoUrl.searchParams.set("limit", "1");
@@ -169,7 +157,7 @@ export async function GET(req: NextRequest) {
   // 3) Query live OpenStreetMap Overpass EV charging stations around coordinates
   try {
     const overpassQuery = `[out:json][timeout:6];(node["amenity"="charging_station"](around:15000,${finalLat},${finalLng});way["amenity"="charging_station"](around:15000,${finalLat},${finalLng}););out center 15;`;
-    const osmRes = await fetch("https://overpass-api.de/api/interpreter", {
+    const osmRes = await fetch(API_ENDPOINTS.overpass, {
       method: "POST",
       body: `data=${encodeURIComponent(overpassQuery)}`,
       headers: { "Content-Type": "application/x-www-form-urlencoded" },

@@ -1,13 +1,13 @@
 "use client";
 
-import { useInViewOnce } from "@/hooks/common/useInViewOnce";
+import { useInView, type UseInViewOptions } from "framer-motion";
 import { useRef, type ElementType, type RefObject, type ReactNode } from "react";
 
 type TimelineContentProps = {
   as?: ElementType;
   animationNum?: number;
   timelineRef?: RefObject<HTMLElement | null>;
-  rootMargin?: string;
+  rootMargin?: UseInViewOptions["margin"];
   className?: string;
   children: ReactNode;
 };
@@ -21,7 +21,11 @@ export function TimelineContent({
   children,
 }: TimelineContentProps) {
   const itemRef = useRef<HTMLElement>(null);
-  const visible = useInViewOnce(timelineRef ?? itemRef, 0.12, rootMargin);
+  const visible = useInView(timelineRef ?? itemRef, {
+    once: true,
+    amount: 0.12,
+    margin: rootMargin,
+  });
 
   return (
     <Component

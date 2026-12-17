@@ -3,7 +3,6 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { CHARGING_FEATURES, FEATURE_LIST_DATA as data } from "@/constants/LandingPanel";
 import { FeaturePhone } from "./FeaturePhone";
-import styles from "@/styles/LandingPanel/Section/Features/FeatureListSection.module.css";
 
 export function FeatureListSection() {
   const track = useRef<HTMLElement>(null);
@@ -47,7 +46,7 @@ export function FeatureListSection() {
     resize.observe(list);
     const reveal = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
-        panel.classList.add(styles.entered);
+        panel.classList.add("bc-features-entered");
         reveal.disconnect();
       }
     }, { threshold: 0.15 });
@@ -65,24 +64,24 @@ export function FeatureListSection() {
   return (
     <section
       ref={track}
-      className={`${styles.track} mx-auto max-w-7xl px-5 sm:px-8`}
+      className="bc-features-track mx-auto max-w-7xl px-5 sm:px-8"
       style={{ "--intervals": CHARGING_FEATURES.length - 1 } as CSSProperties}
     >
-      <div ref={frame} className={styles.frame}>
+      <div ref={frame} className="bc-features-frame">
         <h2 className="text-center text-2xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
           {data.titleLead} <span className="text-brand-heading">{data.titleAccent}</span>
         </h2>
-        <div className={styles.grid}>
-          <div aria-hidden="true" className={styles.phone}>
+        <div className="bc-features-grid">
+          <div aria-hidden="true" className="bc-features-phone">
             <FeaturePhone screen={CHARGING_FEATURES[active].screen} />
           </div>
-          <div className={styles.window}>
-            <div ref={steps} className={styles.steps}>
+          <div className="bc-features-window">
+            <div ref={steps} className="bc-features-steps">
               {CHARGING_FEATURES.map(({ icon: Icon, title, text }, index) => (
                 <div
                   key={title}
                   aria-current={active === index ? "step" : undefined}
-                  className={`${styles.feature} flex gap-4`}
+                  className="bc-features-feature flex gap-4"
                 >
                   <span className="grid size-12 shrink-0 place-items-center rounded-full border border-line bg-surface text-brand-ink motion-safe:transition-colors">
                     <Icon size={23} aria-hidden />

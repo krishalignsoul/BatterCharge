@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { API_ENDPOINTS } from "./src/lib/api/endpoints";
 
 const landingPage = "/:page(home|features|find-nearby|contact-us|about-us|partner-with-us)";
 
@@ -16,6 +17,7 @@ const nextConfig: NextConfig = {
   // Keep existing bookmarks and cached pages working after the asset move.
   async rewrites() {
     return [
+      { source: API_ENDPOINTS.chargers, destination: "/LandingPanel/find-nearby/chargers" },
       { source: landingPage, destination: "/LandingPanel/:page" },
       { source: "/images/battercharge-footer-wordmark.jpg", destination: "/common/battercharge-wordmark.png" },
       { source: "/images/:path*", destination: "/LandingPanel/images/:path*" },

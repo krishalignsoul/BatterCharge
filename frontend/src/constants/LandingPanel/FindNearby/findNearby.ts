@@ -1,4 +1,4 @@
-import type { ChargingStationItem, CityPreset } from "@/types/common/station.types";
+import type { ChargingStationItem, CityPreset } from "@/types/station.types";
 
 export const FIND_NEARBY_DATA = {
   badge: "LIVE STATION LOCATOR",

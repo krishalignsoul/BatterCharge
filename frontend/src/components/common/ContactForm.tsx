@@ -8,7 +8,6 @@ import type { FormEvent, ReactNode } from "react";
 import { ArrowRight, ChevronDown, MessageSquare } from "lucide-react";
 import { BRAND } from "@/constants/common";
 import { CONTACT_FORM_DATA as data } from "@/constants/LandingPanel";
-import styles from "@/styles/LandingPanel/Section/ContactUs/ContactForm.module.css";
 
 const iconStyle = "pointer-events-none absolute top-4.5 left-4 text-body";
 
@@ -21,11 +20,11 @@ interface FieldProps {
 function Field({ label, fullWidth, children }: FieldProps) {
   return (
     <label className={`min-w-0 ${fullWidth ? "sm:col-span-2" : ""}`}>
-      <span className={styles.field}>
+      <span className="bc-form-field">
         {children}
-        <span aria-hidden className={styles.highlight} />
-        <span aria-hidden className={styles.bar} />
-        <span className={styles.label}>{label}</span>
+        <span aria-hidden className="bc-form-highlight" />
+        <span aria-hidden className="bc-form-bar" />
+        <span className="bc-form-label">{label}</span>
       </span>
     </label>
   );
@@ -65,7 +64,7 @@ export function ContactForm({ email, partnership = false }: ContactFormProps) {
           <Field key={name} label={`${label} *`} fullWidth={name === "name"}>
             <Icon className={iconStyle} size={18} aria-hidden="true" />
             <input
-              className={`${styles.control} pl-12`}
+              className="bc-form-control pl-12"
               name={name}
               autoComplete={name}
               type={type}
@@ -78,15 +77,15 @@ export function ContactForm({ email, partnership = false }: ContactFormProps) {
           </Field>
         ))}
         <Field label={`${form.topicLabel} *`} fullWidth>
-          <select name="topic" defaultValue="" required className={`${styles.control} pl-4`}>
+          <select name="topic" defaultValue="" required className="bc-form-control pl-4">
             <option disabled value="">{form.topicPlaceholder}</option>
             {form.topics.map((topic) => <option key={topic}>{topic}</option>)}
           </select>
-          <ChevronDown className={styles.chevron} size={18} aria-hidden />
+          <ChevronDown className="bc-form-chevron" size={18} aria-hidden />
         </Field>
         <Field label={data.messageLabel} fullWidth>
           <MessageSquare className={iconStyle} size={18} aria-hidden="true" />
-          <textarea className={`${styles.control} block min-h-32 pl-12`} rows={4} name="message" maxLength={1000} placeholder={form.placeholder} />
+          <textarea className="bc-form-control block min-h-32 pl-12" rows={4} name="message" maxLength={1000} placeholder={form.placeholder} />
         </Field>
         <div className="sm:col-span-2">
           <button type="submit" className="inline-flex cursor-pointer items-center gap-3 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background transition-colors hover:bg-body">

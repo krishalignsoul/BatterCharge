@@ -2,10 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { CITY_PRESETS, CURATED_STATIONS, FIND_NEARBY_DATA } from "@/constants/LandingPanel";
-import type { ChargingStationItem } from "@/types/common/station.types";
+import type { ChargingStationItem } from "@/types/station.types";
 import { GOOGLE_MAPS_KEY } from "@/config/api";
 import { useMapPadding } from "@/hooks/LandingPanel/useMapPadding";
-import { lookupStations } from "@/services/LandingPanel/chargingStations";
+import { lookupStations } from "@/lib/api/chargingStations";
 import { MapSearchSection } from "@/components/LandingPanel/FindNearby/MapSearchSection";
 import { FindNearbyMapCanvas } from "@/components/LandingPanel/FindNearby/FindNearbyMapCanvas";
 import { FindNearbyStationsList } from "@/components/LandingPanel/FindNearby/FindNearbyStationsList";

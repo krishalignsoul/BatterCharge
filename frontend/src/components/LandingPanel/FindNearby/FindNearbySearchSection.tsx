@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Compass, Loader2, Search, Zap } from "lucide-react";
 import { ArrowLeft } from "lucide-react";
 import { CITY_PRESETS, FIND_NEARBY_DATA, LANDING_ROUTES } from "@/constants/LandingPanel";
-import type { ChargerConnector, CityPreset } from "@/types/common/station.types";
+import type { ChargerConnector, CityPreset } from "@/types/station.types";
 
 interface FindNearbySearchSectionProps {
   query: string;
