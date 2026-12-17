@@ -24,7 +24,7 @@ export function HowItWorks() {
                   </h2>
                 </div>
               )}
-              <div className={`bc-how-card grid min-h-[540px] grid-cols-1 items-stretch overflow-hidden rounded-panel border border-line ${meta.cardBg} shadow-[0_-12px_40px_color-mix(in_srgb,_var(--color-foreground)_8%,_transparent)] lg:grid-cols-12`}>
+              <div className={`bc-how-card grid grid-cols-1 items-stretch overflow-hidden rounded-panel border border-line ${meta.cardBg} shadow-[0_-12px_40px_color-mix(in_srgb,_var(--color-foreground)_8%,_transparent)] lg:min-h-[540px] lg:grid-cols-12`}>
                 {/* Left Content Column */}
                 <div className="bc-how-copy flex flex-col justify-between p-5 sm:p-8 lg:col-span-6 lg:p-12">
                   <div>

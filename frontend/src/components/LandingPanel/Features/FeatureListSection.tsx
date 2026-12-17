@@ -23,16 +23,15 @@ export function FeatureListSection() {
       const sticky = panel.getBoundingClientRect();
       const travel = bounds.height - sticky.height;
       if (travel <= 1) {
-        list.style.removeProperty("transform");
+        list.style.removeProperty("--feature-offset");
         setActive(0);
         return;
       }
 
-      // Move from the first row centre to the last over the entire pinned distance.
       const progress = Math.max(0, Math.min(1, (sticky.top - bounds.top) / travel));
       const position = progress * last;
-      const rowHeight = list.getBoundingClientRect().height / CHARGING_FEATURES.length;
-      list.style.transform = `translate3d(0, ${-(position + 0.5) * rowHeight}px, 0)`;
+      // Only the desktop list slides. Smaller screens switch with the phone.
+      list.style.setProperty("--feature-offset", String(-position - 0.5));
       setActive(Math.round(position));
     }
 
@@ -94,6 +93,19 @@ export function FeatureListSection() {
               ))}
             </div>
           </div>
+        </div>
+        <div role="status" className="bc-features-progress">
+          <span className="text-sm font-semibold tabular-nums">
+            Step {active + 1} of {CHARGING_FEATURES.length}
+          </span>
+          <span aria-hidden="true" className="flex items-center gap-1.5">
+            {CHARGING_FEATURES.map(({ title }, index) => (
+              <span
+                key={title}
+                className={`h-1.5 rounded-full transition-all ${index === active ? "w-5 bg-brand" : "w-1.5 bg-foreground/20"}`}
+              />
+            ))}
+          </span>
         </div>
       </div>
     </section>

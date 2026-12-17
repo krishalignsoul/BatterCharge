@@ -7,11 +7,11 @@ import { REVIEWS_DATA } from "@/constants/LandingPanel";
 
 function StarRow({ light = false }: { light?: boolean }) {
   return (
-    <div className="mb-3 flex items-center gap-1" aria-label="5 out of 5 stars">
+    <div className="mb-2 flex items-center gap-0.5 sm:mb-3 sm:gap-1" aria-label="5 out of 5 stars">
       {Array.from({ length: 5 }).map((_, i) => (
         <Star
           key={i}
-          className={`h-3.5 w-3.5 ${
+          className={`h-3 w-3 sm:h-3.5 sm:w-3.5 ${
             light
               ? "fill-background text-background"
               : "fill-brand text-brand"
@@ -59,31 +59,33 @@ export function ClientFeedback() {
           </TimelineContent>
         </article>
 
-        {/* 3-Column Asymmetric Bento Grid */}
-        <div className="mt-12 grid w-full gap-3 lg:grid-cols-3">
+        {/* 3-Column Asymmetric Bento Grid (2-column compact cards on mobile) */}
+        <div className="mt-10 grid w-full gap-2.5 sm:mt-12 sm:gap-3 lg:grid-cols-3">
           {/* Left Column: Tall Sage Card + Short Green Card */}
-          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-1 lg:grid-rows-[1fr_auto]">
+          <div className="grid auto-rows-fr grid-cols-2 gap-2.5 sm:gap-3 lg:auto-rows-auto lg:grid-cols-1 lg:grid-rows-[1fr_auto]">
             <TimelineContent
               animationNum={0}
               timelineRef={testimonialRef}
-              className="relative flex flex-col justify-between overflow-hidden bc-panel p-6 text-foreground lg:pt-16"
+              className="relative flex flex-col justify-between overflow-hidden bc-panel rounded-[18px] p-3.5 text-foreground sm:rounded-panel sm:p-6 lg:pt-16"
             >
               <div className="pointer-events-none absolute inset-0 bg-grid-lines [mask-image:radial-gradient(ellipse_80%_55%_at_50%_0%,currentColor_70%,transparent_110%)]" />
-              <article className="relative z-10 mt-auto">
-                <StarRow />
-                <p className="text-sm leading-relaxed text-body sm:text-base">
-                  &ldquo;{reviews[0].quote}&rdquo;
-                </p>
-                <div className="flex items-center justify-between pt-6">
-                  <div>
-                    <h3 className="text-base font-bold text-foreground lg:text-lg">
+              <article className="relative z-10 flex h-full flex-col justify-between lg:mt-auto lg:block lg:h-auto">
+                <div>
+                  <StarRow />
+                  <p className="text-xs leading-relaxed text-body sm:text-base">
+                    &ldquo;{reviews[0].quote}&rdquo;
+                  </p>
+                </div>
+                <div className="flex items-end justify-between gap-2 pt-3.5 sm:items-center sm:pt-6">
+                  <div className="min-w-0">
+                    <h3 className="text-xs font-bold text-foreground sm:text-base lg:text-lg">
                       {reviews[0].name}
                     </h3>
-                    <p className="text-xs text-body/80">
+                    <p className="text-[10px] leading-snug text-body/80 sm:text-xs">
                       {reviews[0].vehicleAndCity}
                     </p>
                   </div>
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-foreground text-sm font-bold text-brand">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-foreground text-[10px] font-bold text-brand sm:h-12 sm:w-12 sm:rounded-xl sm:text-sm">
                     {reviews[0].initials}
                   </span>
                 </div>
@@ -93,23 +95,25 @@ export function ClientFeedback() {
             <TimelineContent
               animationNum={1}
               timelineRef={testimonialRef}
-              className="relative flex flex-col justify-between overflow-hidden rounded-panel border border-brand-ink bg-brand-ink p-6 text-background"
+              className="relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-brand-ink bg-brand-ink p-3.5 text-background sm:rounded-panel sm:p-6"
             >
-              <article className="mt-auto">
-                <StarRow light />
-                <p className="text-sm leading-relaxed">
-                  &ldquo;{reviews[1].quote}&rdquo;
-                </p>
-                <div className="flex items-center justify-between pt-5">
-                  <div>
-                    <h3 className="text-base font-bold lg:text-lg">
+              <article className="flex h-full flex-col justify-between lg:mt-auto lg:block lg:h-auto">
+                <div>
+                  <StarRow light />
+                  <p className="text-xs leading-relaxed sm:text-sm">
+                    &ldquo;{reviews[1].quote}&rdquo;
+                  </p>
+                </div>
+                <div className="flex items-end justify-between gap-2 pt-3.5 sm:items-center sm:pt-5">
+                  <div className="min-w-0">
+                    <h3 className="text-xs font-bold sm:text-base lg:text-lg">
                       {reviews[1].name}
                     </h3>
-                    <p className="text-xs text-background/85">
+                    <p className="text-[10px] leading-snug text-background/85 sm:text-xs">
                       {reviews[1].vehicleAndCity}
                     </p>
                   </div>
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-foreground text-sm font-bold text-background">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-foreground text-[10px] font-bold text-background sm:h-12 sm:w-12 sm:rounded-xl sm:text-sm">
                     {reviews[1].initials}
                   </span>
                 </div>
@@ -118,29 +122,31 @@ export function ClientFeedback() {
           </div>
 
           {/* Center Column: 2 Dark Navy Cards */}
-          <div className="grid auto-rows-fr gap-3 md:grid-cols-2 lg:grid-cols-1">
+          <div className="grid auto-rows-fr grid-cols-2 gap-2.5 sm:gap-3 lg:grid-cols-1">
             {[reviews[2], reviews[3]].map((item, idx) => (
               <TimelineContent
                 key={item.name}
                 animationNum={idx + 2}
                 timelineRef={testimonialRef}
-                className="relative flex flex-col justify-between overflow-hidden rounded-panel border border-foreground bg-foreground p-6 text-background"
+                className="relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-foreground bg-foreground p-3.5 text-background sm:rounded-panel sm:p-6"
               >
-                <article className="mt-auto">
-                  <StarRow />
-                  <p className="text-sm leading-relaxed text-line">
-                    &ldquo;{item.quote}&rdquo;
-                  </p>
-                  <div className="flex items-end justify-between pt-5">
-                    <div>
-                      <h3 className="text-base font-bold text-background lg:text-lg">
+                <article className="flex h-full flex-col justify-between lg:mt-auto lg:block lg:h-auto">
+                  <div>
+                    <StarRow />
+                    <p className="text-xs leading-relaxed text-line sm:text-sm">
+                      &ldquo;{item.quote}&rdquo;
+                    </p>
+                  </div>
+                  <div className="flex items-end justify-between gap-2 pt-3.5 sm:pt-5">
+                    <div className="min-w-0">
+                      <h3 className="text-xs font-bold text-background sm:text-base lg:text-lg">
                         {item.name}
                       </h3>
-                      <p className="text-xs text-line/75">
+                      <p className="text-[10px] leading-snug text-line/75 sm:text-xs">
                         {item.vehicleAndCity}
                       </p>
                     </div>
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-body text-xs font-bold text-brand">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-body text-[10px] font-bold text-brand sm:h-11 sm:w-11 sm:rounded-xl sm:text-xs">
                       {item.initials}
                     </span>
                   </div>
@@ -150,27 +156,29 @@ export function ClientFeedback() {
           </div>
 
           {/* Right Column: Short Green Card + Tall Sage Card */}
-          <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-1 lg:grid-rows-[auto_1fr]">
+          <div className="grid auto-rows-fr grid-cols-2 gap-2.5 sm:gap-3 lg:auto-rows-auto lg:grid-cols-1 lg:grid-rows-[auto_1fr]">
             <TimelineContent
               animationNum={4}
               timelineRef={testimonialRef}
-              className="relative flex flex-col justify-between overflow-hidden rounded-panel border border-brand-ink bg-brand-ink p-6 text-background"
+              className="relative flex flex-col justify-between overflow-hidden rounded-[18px] border border-brand-ink bg-brand-ink p-3.5 text-background sm:rounded-panel sm:p-6"
             >
-              <article className="mt-auto">
-                <StarRow light />
-                <p className="text-sm leading-relaxed">
-                  &ldquo;{reviews[4].quote}&rdquo;
-                </p>
-                <div className="flex items-center justify-between pt-5">
-                  <div>
-                    <h3 className="text-base font-bold lg:text-lg">
+              <article className="flex h-full flex-col justify-between lg:mt-auto lg:block lg:h-auto">
+                <div>
+                  <StarRow light />
+                  <p className="text-xs leading-relaxed sm:text-sm">
+                    &ldquo;{reviews[4].quote}&rdquo;
+                  </p>
+                </div>
+                <div className="flex items-end justify-between gap-2 pt-3.5 sm:items-center sm:pt-5">
+                  <div className="min-w-0">
+                    <h3 className="text-xs font-bold sm:text-base lg:text-lg">
                       {reviews[4].name}
                     </h3>
-                    <p className="text-xs text-background/85">
+                    <p className="text-[10px] leading-snug text-background/85 sm:text-xs">
                       {reviews[4].vehicleAndCity}
                     </p>
                   </div>
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-foreground text-sm font-bold text-background">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-foreground text-[10px] font-bold text-background sm:h-12 sm:w-12 sm:rounded-xl sm:text-sm">
                     {reviews[4].initials}
                   </span>
                 </div>
@@ -180,24 +188,26 @@ export function ClientFeedback() {
             <TimelineContent
               animationNum={5}
               timelineRef={testimonialRef}
-              className="relative flex flex-col justify-between overflow-hidden bc-panel p-6 text-foreground lg:pt-16"
+              className="relative flex flex-col justify-between overflow-hidden bc-panel rounded-[18px] p-3.5 text-foreground sm:rounded-panel sm:p-6 lg:pt-16"
             >
               <div className="pointer-events-none absolute inset-0 bg-grid-lines [mask-image:radial-gradient(ellipse_80%_55%_at_50%_0%,currentColor_70%,transparent_110%)]" />
-              <article className="relative z-10 mt-auto">
-                <StarRow />
-                <p className="text-sm leading-relaxed text-body sm:text-base">
-                  &ldquo;{reviews[5].quote}&rdquo;
-                </p>
-                <div className="flex items-center justify-between pt-6">
-                  <div>
-                    <h3 className="text-base font-bold text-foreground lg:text-lg">
+              <article className="relative z-10 flex h-full flex-col justify-between lg:mt-auto lg:block lg:h-auto">
+                <div>
+                  <StarRow />
+                  <p className="text-xs leading-relaxed text-body sm:text-base">
+                    &ldquo;{reviews[5].quote}&rdquo;
+                  </p>
+                </div>
+                <div className="flex items-end justify-between gap-2 pt-3.5 sm:items-center sm:pt-6">
+                  <div className="min-w-0">
+                    <h3 className="text-xs font-bold text-foreground sm:text-base lg:text-lg">
                       {reviews[5].name}
                     </h3>
-                    <p className="text-xs text-body/80">
+                    <p className="text-[10px] leading-snug text-body/80 sm:text-xs">
                       {reviews[5].vehicleAndCity}
                     </p>
                   </div>
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-foreground text-sm font-bold text-brand">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-foreground text-[10px] font-bold text-brand sm:h-12 sm:w-12 sm:rounded-xl sm:text-sm">
                     {reviews[5].initials}
                   </span>
                 </div>

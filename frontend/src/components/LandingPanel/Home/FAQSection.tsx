@@ -29,8 +29,8 @@ export function FAQSection() {
           </h2>
         </div>
 
-        {/* Counter + Progress Bar */}
-        <div className="mb-6 flex items-center gap-4">
+        {/* Desktop Counter + Horizontal Progress Bar */}
+        <div className="mb-6 hidden items-center gap-4 sm:flex">
           <span className="shrink-0 font-sans text-xs font-semibold tracking-wider text-brand-ink">
             {activeNumber}{" "}
             <span className="text-body/65">/ {totalLabel}</span>
@@ -43,60 +43,70 @@ export function FAQSection() {
           </div>
         </div>
 
-        {/* Numbered FAQ List */}
-        <div className="divide-y divide-line border-b border-line">
-          {FAQ_DATA.items.map((item, idx) => {
-            const isOpen = openIndex === idx;
-            const num = String(idx + 1).padStart(2, "0");
+        {/* FAQ Content: Left vertical progress bar on mobile + numbered questions */}
+        <div className="flex items-stretch gap-3 sm:block">
+          {/* Mobile Vertical Counter + Progress Bar */}
+          <div
+            aria-hidden="true"
+            className="flex w-9 shrink-0 flex-col items-center gap-2.5 pt-7 pb-6 sm:hidden"
+          >
+            <span className="font-sans text-[10px] font-semibold leading-none tracking-tight text-brand-ink">
+              {activeNumber}
+              <span className="text-body/65">/{totalLabel}</span>
+            </span>
+            <div className="w-0.5 flex-1 overflow-hidden rounded-full bg-line">
+              <div
+                style={{ height: `${progressPercent}%` }}
+                className="w-full rounded-full bg-brand transition-all duration-500 ease-out"
+              />
+            </div>
+          </div>
 
-            return (
-              <div key={item.question} className="group">
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="flex w-full items-center justify-between gap-4 py-6 text-left"
-                >
-                  <div className="flex items-baseline gap-5 sm:gap-7">
-                    <span
-                      className={`font-sans text-xl font-bold transition-colors sm:text-2xl ${
-                        isOpen
-                          ? "text-brand-ink"
-                          : "text-body/35 group-hover:text-brand-ink"
-                      }`}
-                    >
-                      {num}
-                    </span>
-                    <span
-                      className={`text-sm font-bold transition-colors sm:text-lg ${
-                        isOpen
-                          ? "text-brand-ink"
-                          : "text-foreground group-hover:text-brand-ink"
-                      }`}
-                    >
-                      {item.question}
-                    </span>
-                  </div>
+          {/* Numbered FAQ List */}
+          <div className="min-w-0 flex-1 divide-y divide-line border-b border-line">
+            {FAQ_DATA.items.map((item, idx) => {
+              const isOpen = openIndex === idx;
+              const num = String(idx + 1).padStart(2, "0");
 
-                  <span
-                    className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold transition-all duration-300 ${
-                      isOpen
-                        ? "bg-brand text-foreground"
-                        : "border border-foreground/15 bg-background text-body group-hover:border-brand group-hover:text-brand-ink"
-                    }`}
+              return (
+                <div key={item.question} className="group">
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenIndex(isOpen ? null : idx)}
+                    className="flex w-full items-center py-5 text-left sm:py-6"
                   >
-                    {isOpen ? "−" : "+"}
-                  </span>
-                </button>
+                    <div className="flex items-baseline gap-3.5 sm:gap-7">
+                      <span
+                        className={`font-sans text-lg font-bold transition-colors sm:text-2xl ${
+                          isOpen
+                            ? "text-brand-ink"
+                            : "text-body/35 group-hover:text-brand-ink"
+                        }`}
+                      >
+                        {num}
+                      </span>
+                      <span
+                        className={`text-sm font-bold transition-colors sm:text-lg ${
+                          isOpen
+                            ? "text-brand-ink"
+                            : "text-foreground group-hover:text-brand-ink"
+                        }`}
+                      >
+                        {item.question}
+                      </span>
+                    </div>
+                  </button>
 
-                {isOpen ? (
-                  <div className="pb-6 pl-11 text-xs leading-relaxed text-body/80 sm:pl-14 sm:text-sm">
-                    {item.answer}
-                  </div>
-                ) : null}
-              </div>
-            );
-          })}
+                  {isOpen ? (
+                    <div className="pb-5 pl-9 text-xs leading-relaxed text-body/80 sm:pb-6 sm:pl-14 sm:text-sm">
+                      {item.answer}
+                    </div>
+                  ) : null}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </RevealOnScroll>
     </section>

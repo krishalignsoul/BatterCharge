@@ -17,7 +17,7 @@ export function LogoCloud({ logos, className, ...props }: LogoCloudProps) {
   return (
     <div
       className={cn(
-        "relative grid grid-cols-2 border-x border-foreground/12 sm:grid-cols-3 md:grid-cols-6",
+        "relative grid grid-cols-2 border-x border-foreground/12 md:grid-cols-6",
         className,
       )}
       {...props}
@@ -25,6 +25,13 @@ export function LogoCloud({ logos, className, ...props }: LogoCloudProps) {
       <div className="pointer-events-none absolute -top-px left-1/2 w-screen -translate-x-1/2 border-t border-foreground/12" />
 
       {items.map((logo, idx) => {
+        const mobileRow = Math.floor(idx / 2);
+        const mobileCol = idx % 2;
+        const isMobileAlt = (mobileRow + mobileCol) % 2 === 0;
+        const isHiddenMobile = idx >= 10;
+        const isLastMobileRow = mobileRow >= 4;
+        const showMobilePlus = mobileCol === 0 && !isLastMobileRow;
+
         const mdRow = Math.floor(idx / 6);
         const mdCol = idx % 6;
         const isMdAlt = (mdRow + mdCol) % 2 === 0;
@@ -38,14 +45,22 @@ export function LogoCloud({ logos, className, ...props }: LogoCloudProps) {
             data-charging-anchor={idx === 0 ? "partner-first-row" : undefined}
             className={cn(
               "relative border-foreground/12",
-              idx % 2 === 0 ? "border-r bg-line/45" : "bg-background",
-              idx < 16 ? "border-b" : "",
+              isHiddenMobile ? "hidden md:flex" : "",
+              isMobileAlt ? "bg-line/45" : "bg-background",
+              mobileCol === 0 ? "border-r" : "",
+              !isLastMobileRow ? "border-b" : "",
               isMdAlt ? "md:bg-line/45" : "md:bg-background",
               !isLastMdCol ? "md:border-r" : "md:border-r-0",
               !isLastMdRow ? "md:border-b" : "md:border-b-0",
             )}
             logo={logo}
           >
+            {showMobilePlus ? (
+              <PlusIcon
+                className="absolute -bottom-[11.5px] -right-[11.5px] z-10 block size-5 text-brand-ink md:hidden"
+                strokeWidth={1.35}
+              />
+            ) : null}
             {showMdPlus ? (
               <PlusIcon
                 className="absolute -bottom-[11.5px] -right-[11.5px] z-10 hidden size-5 text-brand-ink md:block"
