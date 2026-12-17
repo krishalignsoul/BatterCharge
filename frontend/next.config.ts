@@ -1,11 +1,13 @@
 import type { NextConfig } from "next";
 
+const landingPage = "/:page(home|features|find-nearby|contact-us|about-us|partner-with-us)";
+
 const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/LandingPanel", destination: "/home", permanent: true },
       {
-        source: "/LandingPanel/:page(home|features|find-nearby|contact-us|about-us|partner-with-us)",
+        source: `/LandingPanel${landingPage}`,
         destination: "/:page",
         permanent: true,
       },
@@ -14,6 +16,7 @@ const nextConfig: NextConfig = {
   // Keep existing bookmarks and cached pages working after the asset move.
   async rewrites() {
     return [
+      { source: landingPage, destination: "/LandingPanel/:page" },
       { source: "/images/battercharge-footer-wordmark.jpg", destination: "/common/battercharge-wordmark.png" },
       { source: "/images/:path*", destination: "/LandingPanel/images/:path*" },
       { source: "/videos/:path*", destination: "/LandingPanel/videos/:path*" },

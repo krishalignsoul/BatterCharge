@@ -1,5 +1,59 @@
 @import "tailwindcss";
-@import "../styles/common/Theme/theme.css";
+
+/* Supporting styles for the palette in globals.css. */
+@theme static {
+  --radius-frame: 2px;
+  --radius-detail: 1rem;
+  --radius-panel: 26px;
+  --shadow-frame: inset 0 0 0 1px var(--color-frame-border);
+  --shadow-panel: 0 4px 18px color-mix(in srgb, var(--color-foreground) 6%, transparent);
+  --shadow-floating: 0 4px 16px color-mix(in srgb, var(--color-foreground) 18%, transparent);
+}
+
+@layer base {
+  html, body {
+    background: var(--color-background);
+  }
+
+  body {
+    color: var(--color-foreground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-ink);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    color: var(--color-foreground);
+    background: var(--color-line);
+  }
+}
+
+@layer components {
+  /* Extend dividers beyond centred grids without widening the page. */
+  .section-divider {
+    height: 1px;
+    border: 0;
+    background-color: var(--color-line);
+    box-shadow: 0 0 0 100vw var(--color-line);
+    clip-path: inset(0 -100vw);
+  }
+
+  /* Inner stroke on the Figma Components frame, independent of card corners. */
+  .bc-frame {
+    background: var(--color-background);
+    border-radius: var(--radius-frame);
+    box-shadow: var(--shadow-frame);
+  }
+
+  .bc-panel {
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-panel);
+    background: var(--color-surface) var(--gradient-white);
+    box-shadow: var(--shadow-panel);
+  }
+}
 
 :root {
   /* BatterCharge palette */
@@ -230,4 +284,421 @@ body .leaflet-container {
 
 .animate-marquee {
   animation: marqueeScroll 28s linear infinite;
+}
+
+.bc-card {
+  --card-radius: var(--curve-radius, var(--radius-panel));
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  justify-content: space-between;
+  padding: var(--card-padding, 1rem);
+  border-radius: var(--card-radius);
+  color: var(--card-ink, var(--color-foreground));
+  background: var(--card-surface, var(--color-surface));
+  box-shadow: var(--card-shadow, var(--shadow-floating));
+}
+
+.bc-caption {
+  font-size: clamp(10px, 3.2cqw, 12px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-muted);
+}
+
+.bc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.5rem;
+  border-radius: 9999px;
+  background-color: var(--color-foreground);
+  color: var(--color-background);
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  box-shadow: var(--shadow-md, var(--shadow-panel));
+  cursor: pointer;
+}
+
+.bc-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (min-width: 40rem) {
+  .bc-button {
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
+@media (hover: hover) {
+  .bc-button:not(:disabled):hover {
+    background-color: var(--color-body);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bc-button {
+    transition: transform 300ms, background-color 300ms;
+  }
+
+  .bc-button > svg:last-child {
+    transition: transform 300ms;
+  }
+
+  @media (hover: hover) {
+    .bc-button:not(:disabled):hover {
+      transform: translateY(-2px);
+    }
+
+    .bc-button:not(:disabled):hover > svg:last-child {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.bc-carousel-track {
+  --width: min(var(--carousel-max-width, 23rem), 100vw - 3.5rem);
+  position: relative;
+  height: var(--carousel-height, 15rem);
+}
+
+.bc-carousel-track > .bc-carousel-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--width);
+  height: calc(100% - var(--depth) * var(--carousel-curve, 0.625rem));
+  transform: translate(calc(-50% + var(--offset) * (100% + var(--carousel-gap, 1rem))), -50%);
+  --card-padding: clamp(0.75rem, var(--width) * 0.045, 1rem);
+  pointer-events: auto;
+  touch-action: pan-y;
+  transition-property: transform, height, opacity, visibility;
+  transition-duration: var(--carousel-duration, 650ms), var(--carousel-duration, 650ms),
+    var(--carousel-duration, 450ms), var(--carousel-duration, 650ms);
+}
+
+.bc-carousel-card[inert] {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (width >= 60rem) {
+  .bc-carousel-track:not([data-radius="0"]) {
+    --width: min(var(--carousel-max-width, 24rem), (100vw - 8rem) / 3);
+  }
+}
+
+@media (width >= 80rem) {
+  .bc-carousel-track[data-radius="2"] {
+    --carousel-gap: 0.625rem;
+    --width: min(var(--carousel-max-width, 24rem), (100vw - 8rem) / 5);
+  }
+}
+
+@media (width < 60rem) {
+  .bc-carousel-card:not([data-depth="0"]) {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (width < 80rem) {
+  .bc-carousel-card[data-depth="2"] {
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bc-carousel-track > .bc-carousel-card { transition: none; }
+}
+
+/* Aero EV Charging Card 1, Figma 224:13932 */
+article.bc-station-content {
+  --curve-radius: 27.64px;
+  --card-shadow: var(--shadow-panel);
+  height: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr auto;
+  font-family: var(--font-sans-main);
+}
+
+.bc-station-header, .bc-station-metadata, .bc-station-specs, .bc-station-footer {
+  display: flex;
+  align-items: center;
+}
+
+.bc-station-header {
+  gap: clamp(6px, 3cqw, 10px);
+  font-size: clamp(12px, 4.3cqw, 14px);
+}
+
+.bc-station-symbol {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: clamp(30px, 12cqw, 38px);
+  aspect-ratio: 1;
+  border: 1px solid;
+  border-radius: 50%;
+}
+
+.bc-station-metadata, .bc-station-caption, .bc-station-footer {
+  color: var(--color-muted);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.bc-station-metadata {
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+.bc-station-metadata > span + span {
+  flex: none;
+}
+
+.bc-station-metadata > span + span::before {
+  content: "·";
+  margin-inline: clamp(3px, 1.8cqw, 6px);
+  color: var(--color-brand);
+}
+
+.bc-station-specs {
+  justify-content: space-between;
+  gap: 4px;
+  padding-block: 2px;
+  font-size: clamp(12px, 5cqw, 16px);
+  line-height: 1.2;
+  text-align: center;
+}
+
+.bc-station-specs > div:first-child {
+  flex: none;
+}
+
+.bc-station-caption {
+  text-wrap: balance;
+}
+
+.bc-station-footer {
+  gap: 12px;
+  border-top: 1px solid var(--color-line);
+  padding-top: 8px;
+  min-width: 0;
+}
+
+@container (width < 260px) {
+  .bc-station-header { gap: 6px; }
+  .bc-station-metadata { font-size: 9px; }
+  .bc-station-metadata > span + span::before { margin-inline: 2px; }
+  .bc-station-caption { line-height: 1.1; }
+}
+
+/* Aero / 02 Trip, Figma 177:2938. Local to the planner and opt-in consumers. */
+.bc-trip-theme {
+  --trip-ink: var(--color-foreground);
+  --trip-paper: var(--color-surface);
+  --trip-muted: var(--color-muted);
+  --trip-line: var(--color-line);
+  --trip-green: var(--color-brand-ink);
+  --trip-soft: var(--color-mint);
+  --trip-curve: 20px;
+  --trip-gap: 16px;
+  --trip-padding: 12px;
+  --trip-shadow: 0 8px 20px color-mix(in srgb, var(--color-foreground) 6%, transparent);
+  background: var(--color-background);
+  color: var(--trip-ink);
+  font-family: var(--font-sans-main);
+  font-size: 16px;
+  line-height: 1.25;
+}
+
+.bc-trip-theme button {
+  cursor: pointer;
+  text-align: inherit;
+}
+
+.bc-trip-theme button:focus-visible {
+  outline: 2px solid var(--trip-green);
+  outline-offset: 2px;
+}
+
+.bc-trip-stack {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--trip-gap);
+  max-width: 390px;
+  margin-inline: auto;
+  padding: 0 var(--trip-gap) var(--trip-gap);
+}
+
+.bc-trip-card, .bc-trip-tabs {
+  background: var(--trip-paper);
+  border-radius: var(--trip-curve);
+  box-shadow: var(--trip-shadow);
+}
+
+.bc-trip-card {
+  padding: var(--trip-padding);
+}
+
+.bc-trip-row, .bc-trip-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.bc-trip-heading {
+  justify-content: space-between;
+}
+
+.bc-trip-title {
+  font-size: 28px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
+.bc-trip-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 48px;
+  padding: 4px;
+  gap: 8px;
+  border-radius: 999px;
+}
+
+.bc-trip-tabs button {
+  border-radius: inherit;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.bc-trip-tabs button[aria-pressed="true"] {
+  background: var(--trip-ink);
+  color: var(--trip-paper);
+  border: 1px solid var(--trip-line);
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--color-foreground) 28%, transparent);
+}
+
+.bc-trip-circle {
+  display: grid;
+  place-items: center;
+  width: var(--diameter, 40px);
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  border: 1px solid var(--trip-line);
+  border-radius: 50%;
+}
+
+.bc-trip-current {
+  border-color: transparent;
+  background: var(--trip-soft);
+  color: var(--trip-green);
+}
+
+.bc-trip-route {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 14px;
+}
+
+.bc-trip-swap {
+  --diameter: 36px;
+  grid-column: 2;
+  grid-row: 1 / 4;
+}
+
+.bc-trip-divider {
+  height: 1px;
+  background: var(--trip-line);
+}
+
+.bc-trip-details {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  flex: 1;
+}
+
+.bc-trip-details > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bc-trip-label, .bc-trip-placeholder {
+  color: var(--trip-muted);
+}
+
+.bc-trip-label {
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.bc-trip-value {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.bc-trip-range {
+  color: var(--trip-ink);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin-right: 8px;
+}
+
+.bc-trip-large {
+  --diameter: 44px;
+}
+
+.bc-trip-action {
+  color: var(--trip-green);
+  font-size: 13px;
+  font-weight: 500;
+  min-height: 40px;
+}
+
+.bc-trip-recent {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.bc-trip-history .bc-trip-row {
+  width: 100%;
+  min-height: 64px;
+  padding-inline: var(--trip-padding);
+}
+
+.bc-trip-history .bc-trip-row + .bc-trip-row {
+  border-top: 1px solid var(--trip-line);
+}
+
+@media (max-width: 360px) {
+  .bc-trip-value { font-size: 14px; }
+  .bc-trip-range { font-size: 22px; }
+  .bc-trip-row { gap: 8px; }
+}
+
+.bc-trip-history {
+  padding: 0;
 }

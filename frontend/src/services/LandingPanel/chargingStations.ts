@@ -1,4 +1,4 @@
-import { API_ENDPOINTS } from "@/config/api";
+import { API_ENDPOINTS } from "@/config/endpoint";
 import type { ChargingStationItem } from "@/types/common/station.types";
 
 interface StationSearchResult {
