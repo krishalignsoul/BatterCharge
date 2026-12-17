@@ -1,10 +1,10 @@
+import "server-only";
 import { BRAND } from "@/constants/common";
 import { HOME_DOWNLOAD_DATA as data } from "@/constants/LandingPanel";
-import { STORE_URLS } from "@/config/server";
 
 const DOWNLOAD_STORES = [
-  { name: "App Store", url: STORE_URLS.apple, search: "https://apps.apple.com/in/search?term=BatterCharge" },
-  { name: "Google Play", url: STORE_URLS.google, search: "https://play.google.com/store/search?q=BatterCharge&c=apps" },
+  { name: "App Store", url: process.env.APP_STORE_URL?.trim(), search: "https://apps.apple.com/in/search?term=BatterCharge" },
+  { name: "Google Play", url: process.env.GOOGLE_PLAY_URL?.trim(), search: "https://play.google.com/store/search?q=BatterCharge&c=apps" },
 ];
 
 export function DownloadSection() {

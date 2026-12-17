@@ -1,4 +1,4 @@
-import { GOOGLE_MAPS_SERVER_KEY } from "@/config/server";
+import "server-only";
 import { NextRequest, NextResponse } from "next/server";
 import { CITY_PRESETS, CURATED_STATIONS } from "@/constants/LandingPanel/FindNearby";
 import { formatCoordinates } from "@/lib/format";
@@ -52,7 +52,8 @@ export async function GET(req: NextRequest) {
   }
 
   // 1) Try official Google Places API when key is configured
-  if (GOOGLE_MAPS_SERVER_KEY) {
+  const googleMapsServerKey = process.env.GOOGLE_MAPS_API_KEY?.trim() || "";
+  if (googleMapsServerKey) {
     try {
       const placesUrl = new URL(API_ENDPOINTS.googlePlaces);
       placesUrl.searchParams.set(
@@ -63,7 +64,7 @@ export async function GET(req: NextRequest) {
         placesUrl.searchParams.set("location", `${centerLat},${centerLng}`);
         placesUrl.searchParams.set("radius", "15000");
       }
-      placesUrl.searchParams.set("key", GOOGLE_MAPS_SERVER_KEY);
+      placesUrl.searchParams.set("key", googleMapsServerKey);
 
       const res = await fetch(placesUrl.toString(), {
         signal: AbortSignal.timeout(6000),
