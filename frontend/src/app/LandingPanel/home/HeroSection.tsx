@@ -6,22 +6,22 @@ import { hero } from "@/content/LandingPanel/Home/hero";
 
 export function HeroSection() {
   return (
-    <section aria-label={hero.sectionLabel} className="relative overflow-hidden bg-transparent py-16 sm:py-24 lg:py-28">
-      <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-8 lg:grid-cols-12">
+    <section aria-label={hero.sectionLabel} className="relative overflow-hidden bg-transparent">
+      <div className="mx-auto grid h-[calc(100dvh-4rem-1px)] min-h-min max-w-7xl grid-rows-[auto_minmax(8rem,1fr)] items-center gap-4 px-4 py-[3dvh] min-[35rem]:grid-cols-[7fr_5fr] min-[35rem]:grid-rows-[auto] md:px-8 lg:gap-12">
         {/* Left: Content Header */}
-        <div className="relative z-20 lg:col-span-7">
-          <h1 className="text-4xl font-bold leading-[1.08] tracking-[-0.03em] text-foreground sm:text-5xl lg:text-6xl">
+        <div className="relative z-20">
+          <h1 className="text-[clamp(1.5rem,7.9vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-foreground min-[35rem]:text-[min(4.7vw,3.75rem)]">
             {hero.titleLead}{" "}
             <span className="text-brand-heading">
               {hero.titleAccent}
             </span>
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-body/85 sm:text-lg">
+          <p className="mt-[min(2.4dvh,1.25rem)] max-w-xl text-base leading-relaxed text-body/85 lg:text-lg [@media(max-height:400px)]:text-sm">
             {hero.subtitle}
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3.5">
+          <div className="mt-[min(3.85dvh,2rem)] flex flex-wrap items-center gap-2 md:gap-3.5 max-md:[&>a]:px-3!">
             <Button href={hero.primaryCtaHref}>
               {hero.primaryCtaLabel} <ArrowRight size={16} aria-hidden />
             </Button>
@@ -36,8 +36,8 @@ export function HeroSection() {
         </div>
 
         {/* Right: EV Charger Only */}
-        <div className="relative flex items-center justify-center lg:col-span-5">
-          <div className="relative w-full max-w-[340px] sm:max-w-[390px]">
+        <div className="relative flex items-center justify-center self-stretch [container-type:size]">
+          <div className="relative w-full max-w-[min(66.75cqh,390px)] sm:max-w-[min(66.75cqh,46.7dvh,390px)]">
             {/* Trace the cabinet roof and base to hide the lifting hooks and floor shadow. */}
             <Image
               src={hero.chargerImageSrc}
