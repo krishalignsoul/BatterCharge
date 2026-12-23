@@ -1,12 +1,12 @@
-import { ChargingScrollStage } from "@/components/LandingPanel/Home/ChargingScrollStage";
-import { HeroSection } from "@/components/LandingPanel/Home/HeroSection";
-import { PartnerLogos } from "@/components/LandingPanel/Home/PartnerLogos";
-import { TeslaShowcaseSection } from "@/components/LandingPanel/Home/TeslaShowcaseSection";
-import { HowItWorks } from "@/components/LandingPanel/Home/HowItWorks";
-import { ReliabilityFactsSection } from "@/components/LandingPanel/Home/ReliabilityFactsSection";
-import { FAQSection } from "@/components/LandingPanel/Home/FAQSection";
-import { ReviewsSection } from "@/components/LandingPanel/Home/ReviewsSection";
-import { DownloadSection } from "@/components/LandingPanel/Home/DownloadSection";
+import { ChargingScrollStage } from "./ChargingScrollStage";
+import { HeroSection } from "./HeroSection";
+import { PartnerLogos } from "./PartnerLogos";
+import { TeslaShowcaseSection } from "./TeslaShowcaseSection";
+import { HowItWorks } from "./HowItWorks";
+import { ReliabilityFactsSection } from "./ReliabilityFactsSection";
+import { FAQSection } from "./FAQSection";
+import { ReviewsSection } from "./ReviewsSection";
+import { DownloadSection } from "./DownloadSection";
 
 export default function LandingHomePage() {
   return (

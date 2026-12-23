@@ -1,16 +1,14 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/content/LandingPanel/About/metadata";
 import { Fragment } from "react";
-import { ABOUT_STORIES } from "@/constants/LandingPanel";
-import { AboutHeroSection } from "@/components/LandingPanel/AboutUs/AboutHeroSection";
-import { VisionSection } from "@/components/LandingPanel/AboutUs/VisionSection";
-import { JourneySection } from "@/components/LandingPanel/AboutUs/JourneySection";
-import { TeamGallery } from "@/components/LandingPanel/AboutUs/TeamGallery";
-import { PartnerCtaSection } from "@/components/LandingPanel/AboutUs/PartnerCtaSection";
+import { ABOUT_STORIES } from "@/content/LandingPanel/About/vision";
+import { AboutHeroSection } from "./AboutHeroSection";
+import { VisionSection } from "./VisionSection";
+import { JourneySection } from "./JourneySection";
+import { TeamGallery } from "./TeamGallery";
+import { PartnerCtaSection } from "./PartnerCtaSection";
 
-export const metadata: Metadata = {
-  title: "About Us — BatterCharge",
-  description: "Learn how BatterCharge helps EV drivers find, reserve and pay for charging across India.",
-};
+export const metadata: Metadata = pageMetadata;
 
 export default function AboutUsPage() {
   return (

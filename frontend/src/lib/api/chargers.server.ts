@@ -1,10 +1,10 @@
 import "server-only";
 import { NextRequest, NextResponse } from "next/server";
-import { CITY_PRESETS, CURATED_STATIONS } from "@/constants/LandingPanel/FindNearby";
+import { CITY_PRESETS, CURATED_STATIONS } from "@/content/LandingPanel/FindNearby/findNearby";
 import { formatCoordinates } from "@/lib/format";
 import { hasFiniteCoordinates, haversineKm } from "@/lib/calculators";
 import { API_ENDPOINTS } from "./endpoints";
-import type { ChargerConnector, ChargingStationItem } from "@/types/station.types";
+import type { ChargerConnector, ChargingStationItem } from "@/lib/station.types";
 
 function inferConnectors(tags: Record<string, string> | undefined): ChargerConnector[] {
   const out: ChargerConnector[] = [];

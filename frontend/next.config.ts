@@ -1,4 +1,6 @@
 import type { NextConfig } from "next";
+import { ASSETS } from "./src/constants/assets";
+import { LANDING_ROUTES } from "./src/constants/routes";
 import { API_ENDPOINTS } from "./src/lib/api/endpoints";
 
 const landingPage = "/:page(home|features|find-nearby|contact-us|about-us|partner-with-us)";
@@ -6,12 +8,7 @@ const landingPage = "/:page(home|features|find-nearby|contact-us|about-us|partne
 const nextConfig: NextConfig = {
   async redirects() {
     return [
-      { source: "/LandingPanel", destination: "/home", permanent: true },
-      {
-        source: `/LandingPanel${landingPage}`,
-        destination: "/:page",
-        permanent: true,
-      },
+      { source: "/LandingPanel", destination: LANDING_ROUTES.home, permanent: true },
     ];
   },
   // Keep existing bookmarks and cached pages working after the asset move.
@@ -19,12 +16,13 @@ const nextConfig: NextConfig = {
     return [
       { source: API_ENDPOINTS.chargers, destination: "/LandingPanel/find-nearby/chargers" },
       { source: landingPage, destination: "/LandingPanel/:page" },
-      { source: "/images/battercharge-footer-wordmark.jpg", destination: "/common/battercharge-wordmark.png" },
+      { source: "/images/battercharge-footer-wordmark.jpg", destination: ASSETS.images.batterchargeWordmark },
+      { source: "/common/battercharge-wordmark.png", destination: ASSETS.images.batterchargeWordmark },
       { source: "/images/:path*", destination: "/LandingPanel/images/:path*" },
       { source: "/videos/:path*", destination: "/LandingPanel/videos/:path*" },
     ];
   },
-  allowedDevOrigins: ["192.168.1.8", "192.168.1.11", "192.168.1.*"],
+  allowedDevOrigins: ["127.0.0.1", "192.168.1.8", "192.168.1.11", "192.168.1.*"],
   reactCompiler: true,
   turbopack: {
     rules: {

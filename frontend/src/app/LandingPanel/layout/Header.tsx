@@ -1,0 +1,70 @@
+"use client";
+
+import { headerContent } from "@/content/LandingPanel";
+import { useState } from "react";
+import { Download, Menu, X } from "lucide-react";
+import Link from "next/link";
+import Brand from "./Brand";
+import { hero } from "@/content/LandingPanel/Home/hero";
+import { LANDING_ROUTES } from "@/constants/routes";
+import { navigationConfig } from "@/config/landingpanel/navigation.config";
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="sticky top-0 z-20 border-b border-foreground/10 bg-background">
+      <div className="relative mx-auto flex min-h-16 max-w-7xl items-center justify-between px-4 sm:px-8 lg:grid lg:grid-cols-[1fr_auto_1fr] min-[119rem]:max-w-none min-[119rem]:grid-cols-[1fr_var(--container-7xl)_1fr] min-[119rem]:px-0">
+        <Brand onClick={() => setOpen(false)} />
+
+        <nav
+          id="primary-navigation"
+          aria-label={headerContent.primary}
+          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col border-b border-foreground/10 bg-background px-4 pb-3 text-base font-medium text-body sm:px-8 max-h-[calc(100dvh-4rem)] overflow-y-auto lg:static lg:contents`}
+        >
+          <div className="flex flex-col lg:flex-row lg:justify-center lg:gap-6 xl:gap-8">
+            {navigationConfig.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className="flex min-h-11 items-center whitespace-nowrap transition-colors hover:text-brand-ink"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold lg:mt-0 lg:flex-nowrap lg:justify-self-end min-[119rem]:justify-self-start min-[119rem]:ml-3 lg:gap-1.5 lg:whitespace-nowrap min-[87.5rem]:gap-2">
+            <Link
+              href={LANDING_ROUTES.partner}
+              onClick={() => setOpen(false)}
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-foreground/20 px-4 text-foreground transition-colors hover:border-brand hover:text-brand-ink lg:min-h-10 lg:px-2 min-[87.5rem]:px-3"
+            >
+              {headerContent.partner}
+            </Link>
+            <Link
+              href={hero.primaryCtaHref}
+              onClick={() => setOpen(false)}
+              className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-foreground px-4 text-background transition-colors hover:bg-body lg:min-h-10 lg:px-2 min-[87.5rem]:px-3"
+            >
+              <Download size={15} aria-hidden className="lg:hidden min-[87.5rem]:block" />
+              <span className="lg:hidden min-[87.5rem]:inline">{hero.primaryCtaLabel}</span>
+              <span className="hidden lg:inline min-[87.5rem]:hidden">{headerContent.download}</span>
+            </Link>
+          </div>
+        </nav>
+
+        <button
+          type="button"
+          aria-label={open ? headerContent.close : headerContent.open}
+          aria-controls="primary-navigation"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className="flex size-11 items-center justify-center rounded-full text-foreground hover:bg-line lg:hidden"
+        >
+          {open ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </div>
+    </header>
+  );
+}

@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import { TimelineContent } from "@/components/common/TimelineContent";
-import { CONTACT_EMAIL } from "@/constants/common";
-import { ContactForm } from "@/components/common/ContactForm";
-import { PartnershipSection } from "@/components/LandingPanel/PartnerWithUs/PartnershipSection";
+import { pageMetadata } from "@/content/LandingPanel/PartnerWithUs/metadata";
+import { TimelineContent } from "@/components/TimelineContent/TimelineContent";
+import { siteConfig } from "@/config/landingpanel/site.config";
+import { ContactForm } from "@/components/ContactForm/ContactForm";
+import { PartnershipSection } from "./PartnershipSection";
 
-export const metadata: Metadata = {
-  title: "Partner with us — BatterCharge",
-  description: "Contact BatterCharge about hosting chargers, connecting a charging network or charging your fleet.",
-};
+export const metadata: Metadata = pageMetadata;
 
 export default function PartnerWithUsPage() {
   return (
@@ -15,7 +13,7 @@ export default function PartnerWithUsPage() {
       <PartnershipSection />
       <hr className="section-divider -my-4 lg:hidden" />
       <TimelineContent animationNum={2} rootMargin="0px 0px -48px" className="grid min-w-0 motion-reduce:transition-none">
-        <ContactForm email={CONTACT_EMAIL} partnership />
+        <ContactForm email={siteConfig.contact.email} partnership />
       </TimelineContent>
     </div>
   );

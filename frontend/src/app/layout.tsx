@@ -1,21 +1,13 @@
 import type { Metadata } from "next";
-import { Aldrich, Orbitron } from "next/font/google";
+import { orbitron, aldrich } from "@/config/landingpanel/fonts";
 import "@fontsource-variable/outfit";
-import { siteMetadata } from "@/config/site";
+import { siteConfig } from "@/config/landingpanel/site.config";
 import "./globals.css";
 
-const orbitron = Orbitron({
-  variable: "--font-orbitron",
-  subsets: ["latin"],
-});
-
-const aldrich = Aldrich({
-  variable: "--font-aldrich",
-  weight: "400",
-  subsets: ["latin"],
-});
-
-export const metadata: Metadata = siteMetadata;
+export const metadata: Metadata = {
+  title: siteConfig.title,
+  description: siteConfig.description,
+};
 
 export default function RootLayout({
   children,

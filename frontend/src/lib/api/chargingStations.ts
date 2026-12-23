@@ -1,6 +1,6 @@
 import { getJson } from "./client";
 import { API_ENDPOINTS } from "./endpoints";
-import type { ChargingStationItem } from "@/types/station.types";
+import type { ChargingStationItem } from "@/lib/station.types";
 
 interface StationSearchResult {
   center: { lat: number; lng: number };

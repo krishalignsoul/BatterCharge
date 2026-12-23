@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { pageMetadata } from "@/content/LandingPanel/FindNearby/metadata";
 
-export const metadata: Metadata = {
-  title: "Find Nearby EV Chargers — BatterCharge",
-  description:
-    "Locate fast EV charging stations across India on our interactive live map.",
-};
+export const metadata: Metadata = pageMetadata;
 
 export default function FindNearbyLayout({ children }: { children: ReactNode }) {
   return children;
