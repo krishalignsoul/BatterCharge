@@ -36,7 +36,11 @@ export const FOOTER_DATA = {
 } as const;
 
 export const footerContent = {
-  socials: ["in", "X", "IG"],
+  socials: [
+    { label: "in", name: "LinkedIn", href: process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() },
+    { label: "X", name: "X", href: process.env.NEXT_PUBLIC_X_URL?.trim() },
+    { label: "IG", name: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL?.trim() },
+  ],
   privacy: "Privacy Policy",
   terms: "Terms & Conditions",
 } as const;

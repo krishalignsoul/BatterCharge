@@ -76,13 +76,17 @@ export default function Footer() {
           </div>
 
           <div className="ml-auto flex shrink-0 items-center gap-2">
-            {footerContent.socials.map((social) => (
-              <span
-                key={social}
+            {footerContent.socials.map((social) => social.href && (
+              <a
+                key={social.name}
+                href={social.href}
+                aria-label={social.name}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex h-7 w-7 items-center justify-center rounded-full bg-brand text-[11px] font-bold text-foreground"
               >
-                {social}
-              </span>
+                {social.label}
+              </a>
             ))}
           </div>
         </div>
