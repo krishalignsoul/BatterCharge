@@ -5,7 +5,10 @@ import { siteConfig } from "@/config/landingpanel/site.config";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: siteConfig.title,
+  title: {
+    default: `${siteConfig.title} — ${siteConfig.name}`,
+    template: `%s — ${siteConfig.name}`,
+  },
   description: siteConfig.description,
 };
 

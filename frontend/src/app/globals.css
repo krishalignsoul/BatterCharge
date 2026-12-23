@@ -1005,10 +1005,6 @@ select.bc-form-control:valid ~ .bc-form-label {
   }
 }
 
-.bc-phone-frame {
-  transform: perspective(1100px) rotateY(-12deg) rotateX(2deg);
-}
-
 /* Feature list: desktop scrolls continuously, mobile slides one card at a time. */
 .bc-features-frame {
   padding-block: 4rem;

@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/Button/Button";
-import { heroVideo } from "@/content/LandingPanel/Home/heroBackup";
 import { hero } from "@/content/LandingPanel/Home/hero";
 
 export function HeroSection() {
@@ -34,15 +33,6 @@ export function HeroSection() {
               {hero.secondaryCtaLabel}
             </Link>
           </div>
-
-          <p className="mt-6 text-xs font-medium text-body/70">
-            {hero.networksNote}
-          </p>
-          <p className="mt-2 text-xs font-medium text-brand-ink">
-            <a href={heroVideo.videoSrc} className="underline underline-offset-4">
-              {heroVideo.arrivalCallout}
-            </a>
-          </p>
         </div>
 
         {/* Right: EV Charger Only */}

@@ -10,6 +10,7 @@ export const ASSETS = {
     aboutGroup: "/LandingPanel/images/about-group.webp",
     aboutPartners: "/LandingPanel/images/about-partners.jpg",
     aboutRoad: "/LandingPanel/images/about-road.jpg",
+    batterchargeLogo: "/LandingPanel/images/logo icon 1.png",
     batterchargeWordmark: "/LandingPanel/images/battercharge-wordmark.png",
     footerWordmark: "/LandingPanel/images/battercharge-wordmark-3.png",
     chargingGun: "/LandingPanel/images/charging-gun.png",
@@ -17,7 +18,8 @@ export const ASSETS = {
     heroChargerStation: "/LandingPanel/images/hero-charger-station.png",
     heroEvCharging: "/LandingPanel/images/hero-ev-charging.jpg",
     howItWorksPhone1: "/LandingPanel/images/how-it-works-phone-1.png",
-    teamPortraits: "/LandingPanel/images/team-portraits.webp",
+    teamMemberOne: "/LandingPanel/images/PHOTO-2026-12-23-16-44-27.jpg",
+    teamMemberTwo: "/LandingPanel/images/PHOTO-2026-12-23-16-54-05.jpg",
     teslaCharging3d: "/LandingPanel/images/tesla-charging-3d.png",
   },
 } as const;

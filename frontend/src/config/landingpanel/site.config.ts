@@ -2,7 +2,7 @@ export const siteConfig = {
   name: "BatterCharge",
   tagline: "One app for every EV charger",
   copyright: "© 2026 BATTERCHARGE. ALL RIGHTS RESERVED.",
-  title: "BatterCharge — One App for Every EV Charger",
+  title: "Home",
   description:
     "All your EV charging, simplified and connected. Discover, charge, and pay across EV charging networks with BatterCharge.",
   contact: {

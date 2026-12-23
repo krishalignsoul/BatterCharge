@@ -12,7 +12,6 @@ export const hero = {
   primaryCtaLabel: "Download the app",
   secondaryCtaHref: LANDING_ROUTES.contact,
   secondaryCtaLabel: "Talk to an expert",
-  networksNote: "Works with Tata.ev, Statiq, Jio-bp, Ather, Shell & ChargeZone",
   chargerImageSrc: ASSETS.images.heroChargerStation,
   chargerImageAlt: "BatterCharge dual-gun EV DC fast-charging cabinet",
 } as const;

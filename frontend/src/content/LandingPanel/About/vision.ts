@@ -34,7 +34,7 @@ export const ABOUT_STORIES = [
     intro:
       "Two chargers can sit side by side and only one might fit your car. That’s a frustrating thing to discover when you’ve already pulled into the bay.",
     description:
-      "Add your EV to BatterCharge and you can filter stations by connector type. Pick a compatible charger, check the price per unit and reserve a time that works for you.",
+      "Add your EV to BatterCharge to find compatible chargers, check charging rates and book a slot that suits your schedule.",
     goal: "Your first public charge should feel as easy as your fiftieth.",
   },
   {

@@ -901,7 +901,7 @@ export function TeamLanyardRail({
   const person = current === null ? null : items[current] ?? null;
   const showingBack = current !== null && current === flipped;
   const centerIndex = size.carousel ? (active ?? lastActive) : null;
-  const line1 = person ? `${person.name} — ${person.role}` : caption;
+  const line1 = person ? [person.name, person.role].filter(Boolean).join(" — ") : caption;
   const line2 = person ? (showingBack ? labels.back : labels.flip) : "";
 
   return (
@@ -1021,7 +1021,7 @@ export function TeamLanyardRail({
                     data-flipped={isFlipped ? "true" : "false"}
                     data-active={isActive || undefined}
                     tabIndex={i === (active ?? focusIndex) ? 0 : -1}
-                    aria-label={`${item.name}, ${item.role}`}
+                    aria-label={[item.name, item.role].filter(Boolean).join(", ")}
                     aria-describedby={`${uid}-caption`}
                     aria-pressed={isFlipped}
                     className="pointer-events-auto absolute left-0 cursor-pointer rounded-[0.85em] p-0 text-left outline-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-ink"

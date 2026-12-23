@@ -30,7 +30,7 @@ export function LocationSearchBar({
         onSearch(location);
       }}
     >
-      <div className="flex items-center gap-2 rounded-full border border-line bg-surface p-1.5 pl-4 shadow-lg focus-within:ring-2 focus-within:ring-search-action sm:gap-3 sm:pl-5">
+      <div className="flex items-center gap-2 rounded-full border border-line bg-surface p-1.5 pl-4 shadow-lg focus-within:border-search-action sm:gap-3 sm:pl-5">
         <MapPin className="size-5 shrink-0 text-muted" aria-hidden />
         <input
           type="search"

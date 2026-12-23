@@ -14,8 +14,8 @@ export function AboutHeroSection() {
         className="mt-10 h-auto w-full rounded-panel bg-mint object-cover shadow-panel md:mt-16 md:aspect-[21/9]"
         src={data.image}
         alt={data.imageAlt}
-        width={1774}
-        height={887}
+        width={1914}
+        height={822}
         sizes="(min-width: 1280px) 1216px, 100vw"
         preload
       />
