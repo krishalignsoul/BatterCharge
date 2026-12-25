@@ -31,7 +31,7 @@ const S_ROUTE_CONFIG = {
   mobile: {
     // Distance from each screen edge, inside the gutter beside the headings.
     lanePx: 16,
-    dropRatio: 0.35,
+    dropRatio: 0.6,
     sagPx: 32,
   },
   mobileBreakpointPx: 768,
@@ -69,6 +69,8 @@ const TURNED_HANG = [
   [4.3, 92.3], [9.5, 92.7], [14.1, 91.2], [17.4, 88.5], [19.0, 85.3], [19.5, 81.8], [19.1, 78.3],
   [18.4, 74.9], [17.4, 71.5], [16.3, 68.1], [15.1, 64.7], [13.6, 61.4],
 ];
+// Share of the route over which the resting loop is pulled out straight.
+const SLACK_RELEASE = 0.16;
 const HANG_ORIGIN: Point = { x: 6.5, y: 27 };
 
 // Cable diameter as a share of the station image width, matching the photographed cable.
@@ -161,8 +163,9 @@ function buildSRouteFromWaypoints(
   const dy34 = Math.max(80, wp4.y - wp3.y);
 
   // Segment 1 (wp1 -> wp2): natural gravity sag dropping smoothly out before sweeping left
+  // On phones, drop straight first: the slack needs room to unroll before the screen edge.
   const c1: Point = {
-    x: wp1.x - stageWidth * (isMobile ? 0.08 : 0.12),
+    x: wp1.x - (isMobile ? 0 : stageWidth * 0.12),
     y: wp1.y + dy12 * dropRatio + sagPx,
   };
   const c6: Point = {
@@ -179,7 +182,7 @@ function buildSRouteFromWaypoints(
   const exit = Math.sqrt((2 / 3) * radius * Math.abs(wp3.x - c6.x));
   const c2 = {
     x: laneTop.x,
-    y: laneTop.y - (isMobile ? dy12 * 0.4 : Math.min(entry, dy12 * 0.55)),
+    y: laneTop.y - (isMobile ? dy12 * 0.25 : Math.min(entry, dy12 * 0.55)),
   };
   const c5 = {
     x: wp3.x,
@@ -326,19 +329,19 @@ function smoothPath(points: Point[]): string {
   return d;
 }
 
-// Ease the loop in from the left screen edge on phones, leaving both ends in place.
-// Every point moves by a smooth function of its own position, so nothing pops mid-scroll.
-function keepOnScreen(points: Point[], strength: number): Point[] {
+// Narrow the whole loop towards the line between its ends until it clears the left
+// screen edge. Scaling every point alike keeps the bend round on phones.
+function keepOnScreen(points: Point[]): Point[] {
   const edge = 13;
-  const softness = 5;
   const last = points.length - 1;
-  const push = ({ x }: Point) => softness * Math.log1p(Math.exp((edge - x) / softness));
-  const first = push(points[0]);
-  const end = push(points[last]);
-  return points.map((point, i) => ({
-    x: point.x + (push(point) - first - ((end - first) * i) / last) * strength,
-    y: point.y,
-  }));
+  const lineX = (i: number) => points[0].x + ((points[last].x - points[0].x) * i) / last;
+  let scale = 1;
+  points.forEach(({ x }, i) => {
+    const line = lineX(i);
+    if (x < edge && line > edge) scale = Math.min(scale, (line - edge) / (line - x));
+  });
+  if (scale === 1) return points;
+  return points.map(({ x, y }, i) => ({ x: lineX(i) + (x - lineX(i)) * scale, y }));
 }
 
 // Describe a path as equal steps, each with its length and continuous direction.
@@ -381,7 +384,7 @@ function buildHangingCable(
     point.x += (shiftX * i) / last;
     point.y += (shiftY * i) / last;
   });
-  if (stretch <= 0) return smoothPath(keepOnScreen(hang, 1));
+  if (stretch <= 0) return smoothPath(keepOnScreen(hang));
   const hangD = smoothPath(hang);
 
   // Blend how far the cable bends at each step instead of where it is, so the loop
@@ -402,8 +405,7 @@ function buildHangingCable(
   const missY = tail.y - points[count].y;
   return smoothPath(
     keepOnScreen(
-      points.map(({ x, y }, i) => ({ x: x + (missX * i) / count, y: y + (missY * i) / count })),
-      Math.min(1, (1 - stretch) * 8)
+      points.map(({ x, y }, i) => ({ x: x + (missX * i) / count, y: y + (missY * i) / count }))
     )
   );
 }
@@ -999,15 +1001,6 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
               ? MotionPathPlugin.sliceRawPath(route, 0, arcT)[0]
               : controls
           );
-          fullCableD = buildHangingCable(
-            fullCableD,
-            origin,
-            tailPt,
-            stationW,
-            stationH,
-            smoothstep(Math.min(1, Math.max(0, (clampedP - 0.03) / 0.05))),
-            smoothstep(Math.min(1, loopT / 0.72))
-          );
           if (arcT > joinT) {
             const section = MotionPathPlugin.sliceRawPath(route, joinT, arcT);
             if (pivot > 0) {
@@ -1037,6 +1030,15 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
             const segment = MotionPathPlugin.rawPathToString(section);
             fullCableD += " " + segment.slice(segment.indexOf("C"));
           }
+          fullCableD = buildHangingCable(
+            fullCableD,
+            origin,
+            tailPt,
+            stationW,
+            stationH,
+            smoothstep(Math.min(1, Math.max(0, (clampedP - 0.03) / 0.05))),
+            smoothstep(Math.min(1, arcT / SLACK_RELEASE))
+          );
           // Update green charging pulse overlay + draw the cable on a single canvas
           cablePulseRef.current?.setAttribute("d", fullCableD);
           revealPathRef.current?.setAttribute("d", fullCableD);
