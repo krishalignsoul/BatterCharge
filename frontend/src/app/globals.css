@@ -219,12 +219,12 @@ body .leaflet-container {
 
 @media (prefers-reduced-motion: no-preference) {
   [data-charging] .charge-reveal {
-    animation: chargeReveal 0.25s linear both;
+    animation: chargeReveal 0.9s ease-out both;
   }
 
   [data-charging] .charge-flow {
     /* Advance one full dash and gap per cycle for a seamless loop. */
-    animation: chargeFlow 0.24s linear infinite;
+    animation: chargeFlow 0.55s linear infinite;
   }
 }
 

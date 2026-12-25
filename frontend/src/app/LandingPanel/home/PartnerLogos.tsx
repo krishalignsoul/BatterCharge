@@ -133,12 +133,12 @@ export function PartnerLogos() {
       <RevealOnScroll className="relative z-20 mx-auto max-w-7xl px-4 sm:px-8">
         <div
           data-charging-anchor="ev-ready-heading"
-          className="mx-auto mb-10 max-w-2xl text-center"
+          className="mx-auto mb-10 max-w-2xl text-center max-sm:px-5"
         >
-          <h2 className="text-3xl font-bold tracking-[-0.02em] text-foreground sm:text-5xl sm:leading-[1.15]">
+          <h2 className="text-[clamp(1.25rem,7.2vw,1.875rem)] font-bold leading-[1.2] tracking-[-0.02em] text-foreground sm:text-5xl sm:leading-[1.15]">
             {partnerLogos.line1}
             <span className="block">
-              <span className="text-4xl font-bold text-brand-heading sm:text-6xl">
+              <span className="text-[1.2em] font-bold text-brand-heading sm:text-6xl">
                 {partnerLogos.accent}
               </span>{" "}
               {partnerLogos.line2End}

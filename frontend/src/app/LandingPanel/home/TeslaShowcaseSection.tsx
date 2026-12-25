@@ -81,7 +81,7 @@ export function TeslaShowcaseSection() {
   return (
     <section aria-label={teslaShowcase.badge} data-charging-anchor="tesla-section" className="relative border-t border-line bg-transparent py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-8">
-        <RevealOnScroll className="mx-auto max-w-2xl text-center">
+        <RevealOnScroll className="mx-auto max-w-2xl text-center max-sm:px-5">
           <h2 className="text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-5xl">
             {teslaShowcase.titleLead}{" "}
             <span className="font-bold text-brand-heading">
@@ -137,7 +137,7 @@ export function TeslaShowcaseSection() {
                     transform:
                       "translateY(calc((1 - var(--charge-glow, 0)) * 6px))",
                   }}
-                  className="pointer-events-none absolute -top-14 left-1/2 inline-flex -translate-x-1/2 items-center gap-1.5 whitespace-nowrap rounded-full border border-brand/40 bg-foreground/90 px-3 py-1 text-[11px] font-semibold text-background shadow-md backdrop-blur-md"
+                  className="pointer-events-none absolute -top-14 left-1/2 inline-flex -translate-x-1/2 max-sm:-right-7 max-sm:left-auto max-sm:translate-x-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-brand/40 bg-foreground/90 px-3 py-1 text-[11px] font-semibold text-background shadow-md backdrop-blur-md"
                 >
                   <Zap
                     className="h-3 w-3 animate-pulse fill-brand text-brand"

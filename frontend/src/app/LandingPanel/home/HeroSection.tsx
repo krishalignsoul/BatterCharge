@@ -89,7 +89,7 @@ export function HeroSection() {
             <span
               data-charging-anchor="docked-cable"
               aria-hidden="true"
-              className="pointer-events-none absolute left-[12.8%] top-[61.4%] z-20 h-2 w-2 -translate-x-1/2 -translate-y-1/2"
+              className="pointer-events-none absolute left-[13.6%] top-[61.4%] z-20 h-2 w-2 -translate-x-1/2 -translate-y-1/2"
             />
             {/* Anchor 2 (tweakable): Left Gun Socket Docked Position */}
             <div
