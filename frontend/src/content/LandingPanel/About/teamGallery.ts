@@ -2,13 +2,13 @@ import { ASSETS } from "@/constants/assets";
 
 export const TEAM_MEMBERS = [
   {
-    name: "Team Member 1",
+    name: "Gaurav Jain",
     role: "Founder & Director",
     image: ASSETS.images.teamMemberOne,
     imagePosition: "center 7%",
   },
   {
-    name: "Team Member 2",
+    name: "Manav Shah",
     role: "Founder & Director",
     image: ASSETS.images.teamMemberTwo,
     imageSize: "140% auto",

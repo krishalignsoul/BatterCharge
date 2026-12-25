@@ -1,7 +1,8 @@
 "use client";
 
 import { headerContent } from "@/content/LandingPanel";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Download, Menu, X } from "lucide-react";
 import Link from "next/link";
 import Brand from "./Brand";
@@ -10,7 +11,13 @@ import { LANDING_ROUTES } from "@/constants/routes";
 import { navigationConfig } from "@/config/landingpanel/navigation.config";
 
 export default function Header() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
+
+  useLayoutEffect(() => {
+    if (window.location.hash) return;
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname]);
 
   return (
     <header className="sticky top-0 z-20 border-b border-foreground/10 bg-background">

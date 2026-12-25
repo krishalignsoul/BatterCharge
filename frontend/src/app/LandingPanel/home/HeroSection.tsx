@@ -65,9 +65,8 @@ export function HeroSection() {
             <span
               aria-hidden="true"
               data-charging-layer="docked-shadow"
-              className="pointer-events-none absolute left-[14.2%] top-[54.2%] z-[17] h-[7.8%] w-[8.6%] rounded-full bg-foreground/95 blur-[1.5px]"
+              className="pointer-events-none absolute left-[15.4%] top-[55.0%] z-[17] h-[5.5%] w-[6.5%] rounded-full bg-black/15 blur-[2px]"
             />
-            {/* Visual State 1: Docked Left Gun (matches right-side gun at 0% scroll) */}
             <Image
               src={hero.dockedGunSrc}
               alt=""
@@ -76,7 +75,7 @@ export function HeroSection() {
               width={1024}
               height={1024}
               priority
-              className="pointer-events-none absolute left-[7.2%] top-[52.8%] z-[18] aspect-square w-[19%] object-contain brightness-[0.9] contrast-[1.06] drop-shadow-[0_6px_10px_color-mix(in_srgb,_var(--color-foreground)_55%,_transparent)]"
+              className="pointer-events-none absolute left-[6.6%] top-[51.9%] z-[18] aspect-square w-[21%] object-contain brightness-[1.08] contrast-[0.94] saturate-[0.15] drop-shadow-[0_3px_6px_rgba(0,0,0,0.18)]"
             />
             {/* Cable bend just outside the upper-left cabinet edge */}
             <div
@@ -90,7 +89,7 @@ export function HeroSection() {
             <span
               data-charging-anchor="docked-cable"
               aria-hidden="true"
-              className="pointer-events-none absolute left-[13.1%] top-[61.4%] z-20 h-2 w-2 -translate-x-1/2 -translate-y-1/2"
+              className="pointer-events-none absolute left-[12.8%] top-[61.4%] z-20 h-2 w-2 -translate-x-1/2 -translate-y-1/2"
             />
             {/* Anchor 2 (tweakable): Left Gun Socket Docked Position */}
             <div

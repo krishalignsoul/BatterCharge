@@ -117,7 +117,11 @@ export function PartnerLogos() {
     const name = partnerLogos.partners[(offset + i) % partnerLogos.partners.length];
     return {
       id: `${name}-${offset}-${i}`,
-      render: () => <PartnerLogoMark name={name} />,
+      render: () => (
+        <div className="flex h-6 items-center">
+          <PartnerLogoMark name={name} />
+        </div>
+      ),
     };
   });
 

@@ -19,27 +19,28 @@ const S_ROUTE_CONFIG = {
   desktop: {
     leftSwingVw: 0.06,
     rightSwingVw: 0.94,
-    sagPx: 26,
+    sagPx: 64,
   },
   mobile: {
     leftSwingVw: 0.14,
     rightSwingVw: 0.86,
-    sagPx: 14,
+    sagPx: 32,
   },
   mobileBreakpointPx: 768,
   guideStroke: "var(--color-brand)",
   guideDash: "6 6",
   guideOpacity: 0.24,
-  dockPushInPx: 7,
-  scrub: 1,
+  scrub: 1.25,
 } as const;
 
-const DEFAULT_TIP_PCT: Point = { x: 91, y: 37 };
-const DEFAULT_CABLE_PCT: Point = { x: 11, y: 94 };
+const DEFAULT_TIP_PCT: Point = { x: 82.4, y: 30.3 };
+const DEFAULT_CABLE_PCT: Point = { x: 36.1, y: 68.1 };
+const FRONT_CABLE_PCT: Point = { x: 49.9, y: 86.5 };
+const FRONT_HEIGHT_RATIO = 0.76;
 const DEFAULT_PORT_PCT: Point = { x: 91.55, y: 33.1 };
 const DEFAULT_FINAL_ROT = -12;
 const DEFAULT_FINAL_SCALE_FACTOR = 1; // multiplier on responsive base scale
-const DEFAULT_INSERT_DEPTH = S_ROUTE_CONFIG.dockPushInPx; // 6-8px push-in at final docking
+
 
 type StoredCalibration = {
   tip?: Point;
@@ -47,7 +48,6 @@ type StoredCalibration = {
   port?: Point;
   finalRot?: number;
   finalScaleFactor?: number;
-  insertDepth?: number;
 };
 
 function readStoredCalibration(): StoredCalibration {
@@ -74,7 +74,7 @@ function readStoredAnchor(key: "tip" | "cable" | "port", fallback: Point): Point
 }
 
 function readStoredNumber(
-  key: "finalRot" | "finalScaleFactor" | "insertDepth",
+  key: "finalRot" | "finalScaleFactor",
   fallback: number
 ): number {
   const parsed = readStoredCalibration();
@@ -108,14 +108,14 @@ function buildSRouteFromWaypoints(
   const dy23 = Math.max(80, wp3.y - wp2.y);
   const dy34 = Math.max(80, wp4.y - wp3.y);
 
-  // Segment 1 (wp1 -> wp2): swing from station out & wide to the left
+  // Segment 1 (wp1 -> wp2): natural gravity sag dropping smoothly out before sweeping left
   const c1: Point = {
-    x: wp1.x - stageWidth * (isMobile ? 0.06 : 0.08),
-    y: wp1.y + dy12 * 0.45 + cfg.sagPx,
+    x: wp1.x - stageWidth * (isMobile ? 0.08 : 0.12),
+    y: wp1.y + dy12 * 0.62 + cfg.sagPx,
   };
   const c6: Point = {
-    x: wp4.x + stageWidth * (isMobile ? 0.05 : 0.08),
-    y: wp4.y - dy34 * 0.2,
+    x: wp4.x + stageWidth * (isMobile ? 0.07 : 0.11),
+    y: wp4.y - dy34 * 0.08,
   };
 
   // Round each end independently so a wider logo grid cannot pinch the turns.
@@ -220,6 +220,8 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const cableSvgRef = useRef<SVGSVGElement>(null);
   const gunRef = useRef<HTMLDivElement>(null);
+  const gunSideImgRef = useRef<HTMLImageElement>(null);
+  const gunFrontImgRef = useRef<HTMLImageElement>(null);
   const gunTipRef = useRef<HTMLSpanElement>(null);
   const gunCableRef = useRef<HTMLSpanElement>(null);
   const motionSvgPathRef = useRef<SVGPathElement>(null);
@@ -251,9 +253,6 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
   const [finalScaleFactor] = useState<number>(() =>
     readStoredNumber("finalScaleFactor", DEFAULT_FINAL_SCALE_FACTOR)
   );
-  const [insertDepth] = useState<number>(() =>
-    readStoredNumber("insertDepth", DEFAULT_INSERT_DEPTH)
-  );
 
   useEffect(() => {
     if (!IS_DEV) return;
@@ -283,6 +282,8 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
     () => {
       const stage = stageRef.current;
       const gun = gunRef.current;
+      const gunSideImg = gunSideImgRef.current;
+      const gunFrontImg = gunFrontImgRef.current;
       const motionPathEl = motionSvgPathRef.current;
       if (!stage || !gun || !motionPathEl) return;
 
@@ -320,10 +321,7 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
 
         // Match right-side gun size & seating angle inside the left station socket
         const dockedRot = -12;
-        const dockedScale = Math.max(
-          0.52,
-          Math.min(0.82, (stationW / 390) * 0.72)
-        );
+        const dockedScale = (stationW * 0.21) / gunW;
         const dockedNozzleOff = getLocalOffsetFromPct(
           tipPct,
           gunW,
@@ -365,11 +363,6 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
           finalScale,
           -1
         );
-        // Insertion axis in stage coords when gun is flipped (dir = -1) at finalRot
-        const finalRad = (finalRot * Math.PI) / 180;
-        const insertDirX = -Math.cos(finalRad);
-        const insertDirY = -Math.sin(finalRad);
-        const insertPx = insertDepth * finalScale;
 
         // Approach center: gun-tip-anchor touches charging-port-anchor (0px gap)
         const approachCenterX = port.x - finalNozzleOff.x;
@@ -400,6 +393,18 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
           x: approachCenterX + approachTail.x,
           y: approachCenterY + approachTail.y,
         };
+
+        // Match both ends of the mirrored station gun at the car handoff.
+        const carTip = tipPct;
+        const carBoot = cablePct;
+        const dx = approachTailWorld.x - port.x;
+        const dy = approachTailWorld.y - port.y;
+        const bootX = carTip.x - carBoot.x;
+        const bootY = carBoot.y - carTip.y;
+        const handoffRot = (Math.atan2(dy, dx) - Math.atan2(bootY, bootX)) * 180 / Math.PI;
+        const carScale = Math.hypot(dx, dy) * 100 / (gunH * Math.hypot(bootX, bootY));
+
+        const socketSize = gunW * finalScale;
 
         const evReadyHeading =
           getAnchorCenter(stage, "ev-ready-heading") ?? {
@@ -433,20 +438,12 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
           (Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180) / Math.PI;
         const startCurveRot = Math.max(
           -30,
-          Math.min(30, Math.sin((startTangent * Math.PI) / 180) * 28)
+          Math.min(30, Math.sin((startTangent * Math.PI) / 180) * -28)
         );
 
-        const curveStartTail = getLocalOffsetFromPct(
-          cablePct,
-          gunW,
-          gunH,
-          startCurveRot,
-          dockedScale,
-          1
-        );
         const curveStartTailWorld = {
-          x: detachedCenterX + curveStartTail.x,
-          y: detachedCenterY + curveStartTail.y,
+          x: provisionalStartTail.x,
+          y: provisionalStartTail.y,
         };
 
         const travelD = buildSRouteFromWaypoints(
@@ -482,7 +479,6 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
 
         const smoothstep = (t: number) => t * t * (3 - 2 * t);
         const easeOutQuad = (t: number) => 1 - (1 - t) * (1 - t);
-        let smoothedRot = dockedRot;
 
         const applyAtProgress = (p: number) => {
           const clampedP = Math.min(Math.max(p, 0), 1);
@@ -490,15 +486,13 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
           // Phases:
           // 0%:         Only docked-gun.png visible in left socket + U-cable
           // 0% - 3%:    Solid docked-gun pulls straight out along socket axis (zero ghosting)
-          // 3% - 4.2%:  Clean solid handoff from docked-gun to animated charging-gun at same boot anchor
+          // 3%:         Switch guns at the shared cable boot without blending images
           // 4% - 8%:    Smoothly rotate into S-curve & begin unfolding
           // 8% - 90%:   S-shaped left-to-right travel across sections
-          // 90% - 96%:  Final axial insertion into car charging socket
-          // 96% - 100%: Charging glow, indicator, and green cable pulse
+          // 90% - 96%:  Hold at the socket, then turn toward the car
+          // 96% - 100%: Hold the connected gun and cable in place
           const pullT = easeOutQuad(Math.min(Math.max(clampedP / 0.03, 0), 1));
-          const swapT = smoothstep(
-            Math.min(Math.max((clampedP - 0.03) / 0.012, 0), 1)
-          );
+          const detached = pullT >= 1;
           const rotT = easeOutQuad(
             Math.min(Math.max((clampedP - 0.04) / 0.04, 0), 1)
           );
@@ -506,13 +500,19 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
             clampedP > 0.08
               ? Math.min(Math.max((clampedP - 0.08) / 0.82, 0), 1)
               : 0;
-          const insertT =
-            clampedP > 0.9
-              ? Math.min(Math.max((clampedP - 0.9) / 0.06, 0), 1)
-              : 0;
+          // Hold the tip at the port for 1% of the scroll before turning.
+          const pivot = smoothstep(Math.max(0, Math.min(1, (clampedP - 0.91) / 0.05)));
+
+          const atCar = clampedP >= 0.9;
+          const isPullTurn = clampedP >= 0.045 && clampedP < 0.062;
+          const isLeftSwingTurn = !atCar && clampedP > 0.08 && arcT >= 0.24 && arcT < 0.30;
+          const isRightSwingTurn = !atCar && clampedP > 0.08 && arcT >= 0.66 && arcT < 0.72;
+          const isFrontTurn = isPullTurn || isLeftSwingTurn || isRightSwingTurn;
+          if (gunSideImg) gunSideImg.style.opacity = isFrontTurn ? "0" : "1";
+          if (gunFrontImg) gunFrontImg.style.opacity = isFrontTurn ? "1" : "0";
 
           if (dockedGunEl) {
-            dockedGunEl.style.opacity = swapT >= 0.98 ? "0" : "1";
+            dockedGunEl.style.opacity = detached ? "0" : "1";
             dockedGunEl.style.transform = `translate3d(${(pullT * pullShiftX).toFixed(1)}px, ${(pullT * pullShiftY).toFixed(1)}px, 0)`;
           }
           if (dockedShadowEl) {
@@ -527,72 +527,84 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
           let tailPt: Point;
 
           if (clampedP <= 0.08) {
-            curScale = dockedScale;
-            curDir = 1;
-            curRot = dockedRot + (startCurveRot - dockedRot) * rotT;
-            smoothedRot = curRot;
+            curScale = isPullTurn ? dockedScale * FRONT_HEIGHT_RATIO : dockedScale;
+            curDir = isPullTurn ? 1 : clampedP < 0.045 ? 1 : -1;
+            curRot =
+              clampedP < 0.045
+                ? dockedRot
+                : isPullTurn
+                  ? dockedRot * (1 - rotT) + startCurveRot * rotT * 0.35
+                  : startCurveRot * rotT;
 
+            // Keep the cable boot pinned smoothly on the pull-out anchor -> curve start
+            // so turning from right-facing to left-facing produces zero cable jump.
+            const pullBootX = dockedCablePt ? dockedCablePt.x + pullShiftX * pullT : seatedCenterX + tailAnchor.x;
+            const pullBootY = dockedCablePt ? dockedCablePt.y + pullShiftY * pullT : seatedCenterY + tailAnchor.y;
             const moveT = easeOutQuad(
               Math.min(Math.max((clampedP - 0.03) / 0.05, 0), 1)
             );
-            gunCenterX =
-              (dockedCablePt ? dockedCablePt.x + pullShiftX - tailAnchor.x : seatedCenterX) +
-              (detachedCenterX - (dockedCablePt ? dockedCablePt.x + pullShiftX - tailAnchor.x : seatedCenterX)) *
-                moveT;
-            gunCenterY =
-              (dockedCablePt ? dockedCablePt.y + pullShiftY - tailAnchor.y : seatedCenterY) +
-              (detachedCenterY - (dockedCablePt ? dockedCablePt.y + pullShiftY - tailAnchor.y : seatedCenterY)) *
-                moveT;
+            tailPt =
+              clampedP <= 0.03
+                ? { x: pullBootX, y: pullBootY }
+                : {
+                    x: pullBootX + (curveStartTailWorld.x - pullBootX) * moveT,
+                    y: pullBootY + (curveStartTailWorld.y - pullBootY) * moveT,
+                  };
 
+            const activeCablePct = isPullTurn ? FRONT_CABLE_PCT : cablePct;
             const curTailOff = getLocalOffsetFromPct(
-              cablePct,
+              activeCablePct,
               gunW,
               gunH,
               curRot,
               curScale,
               curDir
             );
-            const animTail = {
-              x: gunCenterX + curTailOff.x,
-              y: gunCenterY + curTailOff.y,
-            };
-            tailPt =
-              dockedCablePt && clampedP <= 0.03
-                ? {
-                    x: dockedCablePt.x + pullShiftX * pullT,
-                    y: dockedCablePt.y + pullShiftY * pullT,
-                  }
-                : animTail;
+            gunCenterX = tailPt.x - curTailOff.x;
+            gunCenterY = tailPt.y - curTailOff.y;
+          } else if (atCar) {
+            curRot = handoffRot + (7 - handoffRot) * pivot;
+            curScale = carScale * (1 - 0.19 * pivot);
+            curDir = -1 + 0.23 * pivot;
+            const tip = getLocalOffsetFromPct(carTip, gunH, gunH, curRot, curScale, curDir);
+            const boot = getLocalOffsetFromPct(carBoot, gunH, gunH, curRot, curScale, curDir);
+            gunCenterX = port.x - tip.x;
+            gunCenterY = port.y - tip.y;
+            tailPt = { x: gunCenterX + boot.x, y: gunCenterY + boot.y };
           } else {
             motionTween.progress(arcT);
-            const easedInsert = easeOutQuad(insertT);
-            tailPt = {
-              x: motionProxy.x + insertDirX * insertPx * easedInsert,
-              y: motionProxy.y + insertDirY * insertPx * easedInsert,
-            };
+            tailPt = { x: motionProxy.x, y: motionProxy.y };
 
+            // Interpolate continuously to carScale so handoff at p=0.90 has zero size pop.
+            curScale = dockedScale + (carScale - dockedScale) * arcT;
+            if (isFrontTurn) {
+              curScale *= FRONT_HEIGHT_RATIO;
+              curDir = 1;
+            } else {
+              // Face left when moving left (station -> wp2, wp3 -> car),
+              // and face right when sweeping right (wp2 -> wp3).
+              curDir = arcT >= 0.30 && arcT < 0.66 ? 1 : -1;
+            }
+
+            const bankDir = isFrontTurn ? 0 : curDir;
             const normalizedBank = Math.max(
-              -30,
-              Math.min(30, Math.sin((motionProxy.rotation * Math.PI) / 180) * 28)
+              -26,
+              Math.min(26, Math.sin((motionProxy.rotation * Math.PI) / 180) * 24 * bankDir)
             );
 
-            const startBlend = Math.max(0, 1 - arcT / 0.14);
-            const endBlend = Math.max(0, (arcT - 0.82) / 0.18);
+            // Pure deterministic function of arcT (identical forward & reverse, zero lag/jump!)
+            const startBlend = 1 - smoothstep(Math.min(1, arcT / 0.16));
+            const endBlend = smoothstep(Math.max(0, (arcT - 0.78) / 0.22));
             const midBlend = Math.max(0, 1 - startBlend - endBlend);
 
-            const targetRot =
+            curRot =
               startCurveRot * startBlend +
               normalizedBank * midBlend +
-              finalRot * endBlend;
-            const rotSmoothing = arcT > 0.88 ? 1 : 0.35;
-            smoothedRot += (targetRot - smoothedRot) * rotSmoothing;
-            curRot = smoothedRot;
+              handoffRot * endBlend;
 
-            curScale = dockedScale + (finalScale - dockedScale) * arcT;
-            curDir = arcT < 0.56 ? 1 : -1;
-
+            const activeCablePct = isFrontTurn ? FRONT_CABLE_PCT : cablePct;
             const tailOffset = getLocalOffsetFromPct(
-              cablePct,
+              activeCablePct,
               gunW,
               gunH,
               curRot,
@@ -617,10 +629,33 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
           );
           if (arcT > joinT) {
             const section = MotionPathPlugin.sliceRawPath(route, joinT, arcT);
+            if (pivot > 0) {
+              // Soft natural gravity sag below the car handle boot before sweeping up-right.
+              const points = section[0];
+              const end = points.length - 2;
+              const bend = socketSize * pivot;
+              const room = Math.max(0, stage.clientWidth - tailPt.x - 6);
+              const reach = Math.min(bend * 1.15, room * 0.85);
+              const x = tailPt.x + reach;
+              const y = tailPt.y + bend * 0.22;
+              // Project the outlet axis through the same turn as the handle.
+              const angle = curRot * Math.PI / 180 + Math.atan2(1, -0.65 * curDir);
+              points[end - 2] += (x + reach * 0.32 - points[end - 2]) * pivot;
+              points[end - 1] += (y - bend * 0.9 - points[end - 1]) * pivot;
+              const tangent = Math.atan2(y - points[end - 1], x - points[end - 2]);
+              points[end] = x;
+              points[end + 1] = y;
+              points.push(
+                x + Math.cos(tangent) * bend * 1.2,
+                y + Math.sin(tangent) * bend * 1.2,
+                tailPt.x + Math.cos(angle) * bend * 0.95,
+                tailPt.y + Math.sin(angle) * bend * 0.95,
+                tailPt.x, tailPt.y
+              );
+            }
             const segment = MotionPathPlugin.rawPathToString(section);
             fullCableD += " " + segment.slice(segment.indexOf("C"));
           }
-          if (insertT > 0) fullCableD += ` L ${tailPt.x} ${tailPt.y}`;
           cableShadowRef.current?.setAttribute("d", fullCableD);
           cableBaseRef.current?.setAttribute("d", fullCableD);
           cableMidRef.current?.setAttribute("d", fullCableD);
@@ -628,30 +663,21 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
           cablePulseRef.current?.setAttribute("d", fullCableD);
           revealPathRef.current?.setAttribute("d", fullCableD);
 
-          // Only mask connector tip AFTER gun reaches the car socket and begins inserting
-          const gunImg = gun.querySelector("img");
-          if (gunImg) {
-            gunImg.style.clipPath =
-              insertT > 0.01
-                ? `inset(0% ${(insertT * 22).toFixed(2)}% 0% 0%)`
-                : "none";
-          }
-
           gsap.set(gun, {
             x: gunCenterX - gunW / 2,
             y: gunCenterY - gunH / 2,
             rotation: curRot,
             scaleX: curDir * curScale,
             scaleY: curScale,
-            opacity: swapT,
+            opacity: detached ? 1 : 0,
             transformOrigin: "center center",
             force3D: true,
           });
 
           if (IS_DEV && debugLineRef.current) {
             const tipOff = getLocalOffsetFromPct(
-              tipPct,
-              gunW,
+              atCar ? carTip : tipPct,
+              atCar ? gunH : gunW,
               gunH,
               curRot,
               curScale,
@@ -669,8 +695,9 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
             }
           }
 
-          // Activate glow, Charging... indicator, and cable pulse ONLY after insertion completes
-          stage.toggleAttribute("data-charging", clampedP >= 0.96);
+          if (cableSvgRef.current) {
+            cableSvgRef.current.style.filter = pivot > 0 ? `grayscale(${pivot})` : "";
+          }
         };
 
         applyProgressRef.current = applyAtProgress;
@@ -748,7 +775,6 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
         portPct,
         finalRot,
         finalScaleFactor,
-        insertDepth,
       ],
     }
   );
@@ -767,8 +793,8 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
         <path
           ref={cableShadowRef}
           fill="none"
-          stroke="color-mix(in srgb, var(--color-foreground) 28%, transparent)"
-          strokeWidth="11.5"
+          stroke="rgba(0, 0, 0, 0.24)"
+          strokeWidth="14.5"
           strokeLinecap="round"
           strokeLinejoin="round"
           style={{ filter: "blur(3.5px)" }}
@@ -776,27 +802,30 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
         <path
           ref={cableBaseRef}
           fill="none"
-          stroke="var(--color-foreground)"
-          strokeWidth="8.8"
+          stroke="#0c0c0c"
+          strokeWidth="10.8"
           strokeLinecap="round"
           strokeLinejoin="round"
         />
         <path
           ref={cableMidRef}
           fill="none"
-          stroke="var(--color-body)"
-          strokeWidth="4.4"
+          stroke="#262626"
+          strokeWidth="6.2"
           strokeLinecap="round"
           strokeLinejoin="round"
+          opacity="0.9"
+          style={{ filter: "blur(0.8px)" }}
         />
         <path
           ref={cableHighlightRef}
           fill="none"
-          stroke="color-mix(in srgb, var(--color-body) 85%, var(--color-line))"
-          strokeWidth="1.4"
+          stroke="#7d7d7d"
+          strokeWidth="2"
           strokeLinecap="round"
           strokeLinejoin="round"
-          opacity="0.45"
+          opacity="0.62"
+          style={{ filter: "blur(0.5px)" }}
         />
         <mask id={revealMaskId}>
           <path
@@ -837,18 +866,31 @@ export function ChargingScrollStage({ children }: { children: ReactNode }) {
       <div
         ref={gunRef}
         style={{ opacity: 0 }}
-        className="pointer-events-none absolute left-0 top-0 z-[19] aspect-[826/787] w-[74px] overflow-visible will-change-transform sm:w-[88px]"
+        className="pointer-events-none absolute left-0 top-0 z-[19] aspect-square w-[74px] overflow-visible will-change-transform sm:w-[88px]"
       >
         <Image
+          ref={gunSideImgRef}
           src={chargingScrollStage.gunSrc}
           alt={chargingScrollStage.gunAlt}
-          width={826}
-          height={787}
+          width={1024}
+          height={1024}
           priority
           onLoad={() =>
             window.dispatchEvent(new Event("charging-layout-ready"))
           }
-          className="h-full w-full object-contain drop-shadow-[0_12px_18px_color-mix(in_srgb,_var(--color-foreground)_32%,_transparent)]"
+          className="h-full w-full object-contain brightness-[1.08] contrast-[0.94] saturate-[0.15] drop-shadow-[0_6px_10px_rgba(0,0,0,0.4)]"
+        />
+
+        <Image
+          ref={gunFrontImgRef}
+          src={chargingScrollStage.gunFrontSrc}
+          alt=""
+          aria-hidden="true"
+          width={1024}
+          height={1024}
+          priority
+          style={{ opacity: 0 }}
+          className="absolute inset-0 h-full w-full object-contain brightness-[1.08] contrast-[0.94] saturate-[0.15] drop-shadow-[0_6px_10px_rgba(0,0,0,0.4)]"
         />
 
         {/* Gun Tip Anchor */}

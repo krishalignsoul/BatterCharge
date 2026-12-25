@@ -2,13 +2,13 @@ import { appPreviewContent } from "@/content/LandingPanel/Home/appPreview";
 import type { ReactNode } from "react";
 import Image from "next/image";
 
-const phoneFrame = "bc-phone-frame relative h-[470px] w-[245px] rounded-[42px] border-[5px] border-foreground bg-background text-foreground shadow-[-10px_24px_50px_color-mix(in_srgb,_var(--color-foreground)_22%,_transparent)] ring-2 ring-line";
+const phoneFrame = "bc-phone-frame relative h-[470px] rounded-[42px] border-[5px] border-foreground bg-background text-foreground shadow-[-10px_24px_50px_color-mix(in_srgb,_var(--color-foreground)_22%,_transparent)] ring-2 ring-line";
 
 export function AppPreview({ stepIndex }: { stepIndex: number }) {
   if (stepIndex === 0) {
     return (
-      <div className={`${phoneFrame} overflow-hidden`}>
-        {/* Project the angled PNG screen onto the same 235 × 460 display as the other previews. */}
+      <div className={`${phoneFrame} w-[218px] overflow-hidden`}>
+        {/* Map the angled screen corners (104,13), (452,118), (467,967), (100,919) to the 208 × 460 display. */}
         <Image
           src={appPreviewContent.imageSrc}
           alt={appPreviewContent.imageAlt}
@@ -17,7 +17,7 @@ export function AppPreview({ stepIndex }: { stepIndex: number }) {
           priority
           className="absolute left-0 top-0 max-w-none origin-top-left"
           style={{
-            transform: "matrix3d(0.624525632, -0.166882644, 0, -0.000191703, 0.002784953, 0.529737566, 0, 0.000059058, 0, 0, 1, 0, -65.61418069, 10.106351656, 0, 1)",
+            transform: "matrix3d(0.546391387, -0.1585399853, 0, -0.0002033105, 0.002412324, 0.5254468086, 0, 0.0000616011, 0, 0, 1, 0, -56.8560644572, 9.6573499642, 0, 1)",
           }}
         />
       </div>
@@ -36,7 +36,7 @@ export function PhoneFrame({ tab, children }: { tab: string; children: ReactNode
   const tabs = tab === book ? [book, map, stats, user] : [home, map, liveTab, user];
 
   return (
-    <div className={`${phoneFrame} flex flex-col justify-between p-3.5`}>
+    <div className={`${phoneFrame} flex w-[245px] flex-col justify-between p-3.5`}>
       <div>
         <div className="flex items-center justify-between px-2 pt-0.5 text-[10px] font-semibold text-foreground">
           <span>{appPreviewContent.clock}</span>
