@@ -2,8 +2,8 @@
 
 import { findNearbySearchSectionContent as content } from "@/content/LandingPanel/FindNearby/findNearbySearchSection";
 import { useCallback } from "react";
-import { CurvedCarousel } from "@/components/CurvedCarousel/CurvedCarousel";
-import { StationCard } from "./StationCard";
+import CurvedCarousel from "@/components/CurvedCarousel/CurvedCarousel";
+import StationCard from "./StationCard";
 import type { ChargingStationItem } from "@/lib/station.types";
 
 interface FindNearbyStationsListProps {
@@ -12,7 +12,7 @@ interface FindNearbyStationsListProps {
   onSelectStation: (station: ChargingStationItem | null) => void;
 }
 
-export function FindNearbyStationsList({
+export default function FindNearbyStationsList({
   stations,
   selectedStation,
   onSelectStation,

@@ -1,5 +1,5 @@
 export const stationCardContent = {
-  focus: (name: string) => `Focus ${name} on map`,
+  focus: (name: string) => `Show ${name} on the map`,
   directions: (name: string) => `Get directions to ${name}`,
   distanceLabel: "Distance from city centre",
   distanceUnit: "km",

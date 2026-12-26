@@ -1,4 +1,4 @@
-export type BlogCategory = "Charging basics" | "On the road" | "For station hosts";
+export type BlogCategory = "Charging basics" | "On the road" | "For station owners";
 
 export type BlogBlock =
   | { kind: "text"; text: string }

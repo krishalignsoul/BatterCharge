@@ -5,14 +5,14 @@ import { LANDING_ROUTES } from "@/constants/routes";
 export const CONNECTOR_TYPES_POST: BlogPost = {
   slug: "ev-connector-types-in-india",
   category: "Charging basics",
-  title: "CCS2, Type 2 or CHAdeMO? Know your connector",
-  summary: "A plain guide to the plugs you’ll see at Indian charging stations and how to tell which one fits your EV.",
+  title: "CCS2, Type 2 or CHAdeMO? Know your plug",
+  summary: "A simple guide to the plugs at Indian charging stations, and how to know which one fits your EV.",
   date: "2026-12-18",
   image: ASSETS.images.aboutDrivers,
   imageAlt: "A driver plugging a charging cable into a white electric car",
   intro: [
-    "Two chargers can sit side by side and only one might fit your car. The difference is the connector, the plug at the end of the cable.",
-    "You don’t need to memorise every standard. Once you know the one or two your EV uses, you can ignore the rest.",
+    "Two chargers can stand next to each other, but only one may fit your car. The difference is the plug at the end of the cable. It is also called a connector.",
+    "You don’t need to learn every type. Your EV uses only one or two of them, and you can forget the rest.",
   ],
   sections: [
     {
@@ -21,35 +21,35 @@ export const CONNECTOR_TYPES_POST: BlogPost = {
       blocks: [
         {
           kind: "text",
-          text: "Batteries store direct current, or DC. The grid supplies alternating current, or AC. Something has to convert one to the other, and where that happens decides how fast you can charge.",
+          text: "There are two types of electricity. Your car’s battery stores DC, but the power supply gives AC. So AC must be changed into DC. Where this happens decides how fast you can charge.",
         },
         {
           kind: "text",
-          text: "With AC charging, a converter inside the car does the job. It’s small, so charging is slower and suits places where you park for hours. With DC charging, the conversion happens inside the charger itself. That equipment is much larger and can send power straight to the battery, which is why highway fast chargers use DC.",
+          text: "With AC charging, a small part inside the car does this work. It is slow, so it is best for places where you park for hours. With DC charging, the charger does this work. It is much bigger and sends power straight to the battery. That is why fast chargers on highways use DC.",
         },
       ],
     },
     {
       id: "connectors-at-a-glance",
-      title: "The connectors at a glance",
+      title: "The three main plugs",
       blocks: [
         {
           kind: "table",
-          caption: "Common EV car connectors in India",
-          columns: ["Connector", "Current", "Where you’ll find it"],
+          caption: "Common plugs for electric cars in India",
+          columns: ["Plug", "Type", "Where you’ll find it"],
           rows: [
             ["Type 2", "AC", "Homes, offices, hotels and malls"],
             ["CCS2", "DC", "Fast chargers in cities and on highways"],
-            ["CHAdeMO", "DC", "Some older or multi-standard fast chargers"],
+            ["CHAdeMO", "DC", "Some older fast chargers, or ones with many plugs"],
           ],
         },
         {
           kind: "text",
-          text: "Type 2 is a rounded plug with a flat top edge. CCS2 takes that same shape and adds two large DC pins underneath. That’s why a car with a CCS2 port can take a Type 2 plug in the upper half and a CCS2 plug across the whole port. It’s one port for both kinds of charging.",
+          text: "Type 2 is a round plug with a flat top. CCS2 has the same shape, with two big pins added below it. So a car with a CCS2 socket can use both plugs. Type 2 fits in the top half, and CCS2 fits in the whole socket.",
         },
         {
           kind: "text",
-          text: "CHAdeMO is a separate round DC connector developed in Japan. You may still see it at stations with several cables, but most new electric cars in India use CCS2 for fast charging.",
+          text: "CHAdeMO is a different round plug from Japan, used for DC charging. You may still see it at some stations, but most new electric cars in India use CCS2 for fast charging.",
         },
       ],
     },
@@ -59,45 +59,45 @@ export const CONNECTOR_TYPES_POST: BlogPost = {
       blocks: [
         {
           kind: "text",
-          text: "Some early electric cars and many fleet vehicles in India were built for the Bharat DC‑001 standard, which charges at lower power. If you’re buying a used EV, check its port before you assume that a CCS2 charger will fit.",
+          text: "Some older electric cars and many company vehicles in India use a different type called Bharat DC‑001. It charges more slowly. If you are buying a used EV, check its socket first. A CCS2 plug may not fit.",
         },
         {
           kind: "text",
-          text: "Electric scooters and three-wheelers are a different story. Their connectors vary by manufacturer, and many come with a portable charger that plugs into an ordinary socket. A car fast charger won’t usually work for them, so look for stations that list your vehicle type.",
+          text: "Electric scooters and autos are different too. Each company may use its own plug. Many come with a small charger that works in a normal wall socket. A fast charger for cars usually won’t work for them, so look for stations that show your type of vehicle.",
         },
       ],
     },
     {
       id: "find-yours",
-      title: "How to find yours",
+      title: "How to find your plug",
       blocks: [
         {
           kind: "list",
           items: [
-            "Open the charging flap and compare the port with the shapes described above.",
-            "Check the charging section of your owner’s manual.",
-            "Look for the highest AC and DC charging power your car accepts. You’ll need both numbers when you compare stations.",
+            "Open the charging flap and compare the socket with the shapes above.",
+            "Read the charging part of your owner’s manual.",
+            "Find the highest AC and DC charging power your car can take. You will need both numbers when you compare stations.",
           ],
         },
         {
           kind: "text",
-          text: "The last point matters more than it seems. A car that accepts up to 50 kW won’t charge any faster at a 120 kW station. The car and the charger agree on a speed that’s safe for both, and the lower limit wins.",
+          text: "The last point is important. If your car can take up to 50 kW, it won’t charge faster at a 120 kW station. The car and the charger always use a speed that is safe for both.",
         },
         {
           kind: "note",
-          text: "Avoid improvised adapters. Use one only if your car’s manufacturer approves it for your model and for the type of charging you’re doing.",
+          text: "Don’t use local or home-made adapters. Use an adapter only if your car company says it is safe for your car and for that type of charging.",
         },
         {
           kind: "text",
-          text: "Once you’ve added your EV to BatterCharge, you’ll see chargers that match its plug, so you won’t have to check the connector at every stop.",
+          text: "Add your EV to BatterCharge to see chargers that fit it. Then you don’t have to check the plug at every stop.",
         },
       ],
     },
   ],
   cta: {
     title: "See what’s near you",
-    text: "Compare connectors, speeds and prices at stations in your area.",
-    button: "Find nearby chargers",
+    text: "Compare plugs, speeds and prices at stations in your area.",
+    button: "Find chargers near you",
     href: LANDING_ROUTES.findNearby,
   },
 };

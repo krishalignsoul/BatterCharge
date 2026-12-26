@@ -1,9 +1,9 @@
 export const partnerLogos = {
   label: "Charging network partners",
-  line1: "The whole country is",
-  accent: "already",
-  line2End: "EV-ready.",
-  subtitle: "Every one of these charging networks, brought together in one app.",
+  line1: "Many networks.",
+  accent: "One",
+  line2End: "simple app.",
+  subtitle: "You can use all of these charging networks in one app.",
   partners: [
     "TATA.ev",
     "STATIQ",

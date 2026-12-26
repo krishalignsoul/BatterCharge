@@ -4,12 +4,13 @@ import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { TimelineContent } from "@/components/TimelineContent/TimelineContent";
+import { getContainerClassName } from "@/components/Container/Container";
+import TimelineContent from "@/components/TimelineContent/TimelineContent";
 import { JOURNEY_DATA as data } from "@/content/LandingPanel/About/journey";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-export function JourneySection() {
+export default function JourneySection() {
   const list = useRef<HTMLOListElement>(null);
 
   useGSAP(() => {
@@ -47,14 +48,14 @@ export function JourneySection() {
   return (
     <section aria-labelledby="journey-title" className="py-20 lg:py-28">
       <TimelineContent className="mb-16 px-4 text-center motion-reduce:transition-none lg:mb-20">
-        <h2 id="journey-title" className="text-4xl font-bold tracking-tight sm:text-5xl">
+        <h2 id="journey-title" className="text-h1 max-sm:text-title font-bold tracking-tight">
           {data.titleLead} <span className="text-brand-heading">{data.titleAccent}</span>
         </h2>
-        <p className="mx-auto mt-4 max-w-2xl text-balance leading-relaxed text-body sm:text-lg">
+        <p className="mx-auto mt-4 max-w-2xl text-balance leading-relaxed text-body text-description">
           {data.subtitle}
         </p>
       </TimelineContent>
-      <ol ref={list} className="mx-auto max-w-5xl px-4 sm:px-8">
+      <ol ref={list} className={getContainerClassName({ size: "md" })}>
         {data.milestones.map(({ icon: Icon, title, description }, index) => (
           <li key={title} className="group relative mb-12 last:mb-0 lg:mb-10">
             <span
@@ -82,10 +83,10 @@ export function JourneySection() {
                 <span className="absolute left-1/2 top-0 grid size-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-frame-border bg-body text-brand shadow-panel">
                   <Icon size={21} aria-hidden />
                 </span>
-                <h3 className="text-balance text-xl font-bold leading-tight tracking-tight sm:text-2xl lg:text-3xl">
+                <h3 className="text-balance text-h4 lg:text-h3 font-bold leading-tight tracking-tight">
                   {title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-line/85 lg:text-base">{description}</p>
+                <p className="mt-3 text-copy lg:text-paragraph leading-relaxed text-line/85">{description}</p>
               </div>
             </div>
           </li>

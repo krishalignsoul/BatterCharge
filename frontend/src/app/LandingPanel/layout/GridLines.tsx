@@ -1,4 +1,4 @@
-export function GridLines() {
+export default function GridLines() {
   return (
     <div
       aria-hidden="true"

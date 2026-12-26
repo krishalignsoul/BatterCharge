@@ -2,34 +2,34 @@ export const howItWorks = {
   heading: "How It",
   highlight: "Works",
   subtitle:
-    "From finding an available charger to paying from one unified wallet.",
+    "Find a charger, book your time and pay, all in one app.",
   steps: [
     {
       step: "01",
-      badge: "LOCATE",
+      badge: "FIND",
       cardBg: "bg-mint",
-      highlight: "5,000+ live chargers across 100+ cities in one map",
-      title: "Find any nearby charger.",
+      highlight: "5,000+ chargers in 100+ cities, all on one map",
+      title: "Find a charger near you.",
       description:
-        "Open BatterCharge to see real-time port availability, connector types, and per-kWh pricing across every major charging network in one map.",
+        "Open BatterCharge to see chargers from every major network on one map. Check which ones are available, which plug they have and the price per unit (kWh).",
     },
     {
       step: "02",
-      badge: "RESERVE",
+      badge: "BOOK",
       cardBg: "bg-lime-wash",
-      highlight: "Lock your exact CCS2 gun & slot before you arrive",
-      title: "Reserve your gun & slot.",
+      highlight: "Book the right plug and time before you arrive",
+      title: "Book your charger and time.",
       description:
-        "Pick the exact charging gun and duration you need — 30 min, 1 hr, or custom — and lock in your slot before you even reach the station.",
+        "Choose your charger and how long you need it: 30 minutes, 1 hour or a time you set. Your slot is booked before you reach the station.",
     },
     {
       step: "03",
       badge: "CHARGE",
       cardBg: "bg-mist",
-      highlight: "Real-time kW telemetry & 1-tap UPI/wallet settlement",
-      title: "Plug in and track live.",
+      highlight: "See live charging speed and pay in one tap with UPI or wallet",
+      title: "Plug in and watch it charge.",
       description:
-        "Scan the station QR or tap Start Charge, watch real-time kW speed and battery percentage, and settle automatically from one EV wallet.",
+        "Scan the QR code at the station or tap Start Charge. See the charging speed and battery level on your phone. The cost is paid from your wallet automatically.",
     },
   ],
 } as const;

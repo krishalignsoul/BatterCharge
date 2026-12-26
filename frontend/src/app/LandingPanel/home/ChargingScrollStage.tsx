@@ -476,7 +476,7 @@ function getLocalOffsetFromPct(
   };
 }
 
-export function ChargingScrollStage({ children }: { children: ReactNode }) {
+export default function ChargingScrollStage({ children }: { children: ReactNode }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const cableCanvasRef = useRef<HTMLCanvasElement>(null);
   const cableSvgRef = useRef<SVGSVGElement>(null);

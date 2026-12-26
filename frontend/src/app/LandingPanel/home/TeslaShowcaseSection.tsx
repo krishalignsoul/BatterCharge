@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Zap } from "lucide-react";
-import { RevealOnScroll } from "@/components/RevealOnScroll/RevealOnScroll";
+import Container from "@/components/Container/Container";
+import RevealOnScroll from "@/components/RevealOnScroll/RevealOnScroll";
 import { teslaShowcase } from "@/content/LandingPanel/Home/teslaShowcase";
 
 const IS_DEV = process.env.NODE_ENV === "development";
@@ -11,7 +12,7 @@ const ANCHOR_STORAGE_KEY = "battercharge_anchors_v1";
 
 export const DEFAULT_PORT_ANCHOR = { x: 91.55, y: 33.1 };
 
-export function TeslaShowcaseSection() {
+export default function TeslaShowcaseSection() {
   const carBoxRef = useRef<HTMLDivElement>(null);
   const [portPct, setPortPct] = useState(() => {
     if (IS_DEV && typeof window !== "undefined") {
@@ -80,15 +81,15 @@ export function TeslaShowcaseSection() {
 
   return (
     <section aria-label={teslaShowcase.badge} data-charging-anchor="tesla-section" className="relative border-t border-line bg-transparent py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-8">
+      <Container size="lg">
         <RevealOnScroll className="mx-auto max-w-2xl text-center max-sm:px-5">
-          <h2 className="text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-5xl">
+          <h2 className="text-h1 font-bold tracking-[-0.025em] text-foreground">
             {teslaShowcase.titleLead}{" "}
             <span className="font-bold text-brand-heading">
               {teslaShowcase.titleAccent}
             </span>
           </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-body/80 sm:text-base">
+          <p className="mx-auto mt-3 max-w-xl text-paragraph leading-relaxed text-body/80">
             {teslaShowcase.subtitle}
           </p>
         </RevealOnScroll>
@@ -137,7 +138,7 @@ export function TeslaShowcaseSection() {
                     transform:
                       "translateY(calc((1 - var(--charge-glow, 0)) * 6px))",
                   }}
-                  className="pointer-events-none absolute -top-14 left-1/2 inline-flex -translate-x-1/2 max-sm:-right-7 max-sm:left-auto max-sm:translate-x-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-brand/40 bg-foreground/90 px-3 py-1 text-[11px] font-semibold text-background shadow-md backdrop-blur-md"
+                  className="pointer-events-none absolute -top-14 left-1/2 inline-flex -translate-x-1/2 max-sm:-right-7 max-sm:left-auto max-sm:translate-x-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-brand/40 bg-foreground/90 px-3 py-1 text-small font-semibold text-background shadow-md backdrop-blur-md"
                 >
                   <Zap
                     className="h-3 w-3 animate-pulse fill-brand text-brand"
@@ -160,7 +161,7 @@ export function TeslaShowcaseSection() {
             </div>
           </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

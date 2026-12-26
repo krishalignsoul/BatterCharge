@@ -1,4 +1,4 @@
 export const pageMetadata = {
   title: "Partner With Us",
-  description: "Contact BatterCharge about hosting chargers, connecting a charging network or charging your fleet.",
+  description: "Talk to BatterCharge about putting chargers at your place, connecting your charging network or charging your company’s vehicles.",
 } as const;

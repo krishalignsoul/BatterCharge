@@ -1,4 +1,4 @@
 export const pageMetadata = {
   title: "Blog",
-  description: "Practical guides to finding, paying for and hosting EV charging in India from BatterCharge.",
+  description: "Simple guides from BatterCharge to finding a charger, paying for charging and opening a station in India.",
 } as const;

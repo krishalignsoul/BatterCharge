@@ -1,6 +1,6 @@
 export const featureBentoGrid = {
-  heading: "Charging tools",
-  highlight: "at a glance",
+  heading: "What the app",
+  highlight: "can do",
   slots: ["10:00", "10:30", "11:00"],
   start: "Start",
   finish: "Finish",
@@ -9,33 +9,33 @@ export const featureBentoGrid = {
   cards: [
     {
       id: "stationRadar",
-      title: "Nearby chargers",
-      text: "Find stations with open connectors and compare prices before you leave.",
+      title: "Chargers near you",
+      text: "Find stations with available chargers and compare prices before you leave.",
     },
     {
       id: "bookingSlots",
-      title: "Slot booking",
-      text: "Reserve a time that fits your day.",
+      title: "Book a slot",
+      text: "Choose a time that works for you.",
     },
     {
       id: "tripRoute",
-      title: "Trip planning",
-      text: "See where to stop along your route and how long each charge will take.",
+      title: "Plan a trip",
+      text: "See where to stop on your route and how long each charge will take.",
     },
     {
       id: "rangeMeter",
-      title: "Remaining range",
-      text: "Check how far your EV can go before the next stop.",
+      title: "Distance left",
+      text: "See how far your EV can go before you need to charge.",
     },
     {
       id: "compatibility",
-      title: "Compatible connectors",
-      text: "Choose your EV to see chargers that match its plug.",
+      title: "The right plug",
+      text: "Choose your EV to see only the chargers that fit it.",
     },
     {
       id: "activityChart",
-      title: "Charging activity",
-      text: "Track monthly energy use and charging costs.",
+      title: "Your charging history",
+      text: "See how much you charge and spend each month.",
     },
   ],
 } as const;

@@ -1,15 +1,16 @@
 import { howItWorks } from "@/content/LandingPanel/Home/howItWorks";
 import type { CSSProperties } from "react";
-import { AppPreview } from "@/components/AppPreview/AppPreview";
+import Container from "@/components/Container/Container";
+import AppPreview from "@/components/AppPreview/AppPreview";
 
-export function HowItWorks() {
+export default function HowItWorks() {
   return (
     <section
       id="how-it-works"
       aria-label={howItWorks.subtitle}
       className="bc-how-section relative overflow-x-clip border-t border-line"
     >
-      <div className="bc-how-deck mx-auto flex max-w-7xl flex-col px-4 sm:px-8">
+      <Container className="bc-how-deck flex flex-col">
         {howItWorks.steps.map((item, idx) => {
           return (
             <div
@@ -19,7 +20,7 @@ export function HowItWorks() {
             >
               {idx === 0 && (
                 <div className="bc-how-heading">
-                  <h2 className="text-4xl font-bold tracking-[-0.025em] text-foreground sm:text-5xl">
+                  <h2 className="text-h1 max-sm:text-title font-bold tracking-[-0.025em] text-foreground">
                     {howItWorks.heading} <span className="text-brand-heading">{howItWorks.highlight}</span>
                   </h2>
                 </div>
@@ -30,7 +31,7 @@ export function HowItWorks() {
                   <div>
                     {/* Step label and progress */}
                     <div className="flex items-center gap-3">
-                      <span className="font-sans text-[11px] font-bold tracking-wider text-foreground">
+                      <span className="font-sans text-small font-bold tracking-wider text-foreground">
                         {item.step} · {item.badge}
                       </span>
                       <div className="flex items-center gap-1.5">
@@ -47,16 +48,16 @@ export function HowItWorks() {
                       </div>
                     </div>
 
-                    <h3 className="mt-4 text-2xl lg:mt-6 font-bold tracking-tight text-foreground sm:text-4xl lg:text-[42px] lg:leading-[1.12]">
+                    <h3 className="mt-4 text-h3 lg:mt-6 font-bold tracking-tight text-foreground sm:text-h2 lg:text-[42px] lg:leading-[1.12]">
                       {item.title}
                     </h3>
-                    <p className="mt-3 max-w-md lg:mt-4 text-sm leading-relaxed text-body/85 sm:text-base">
+                    <p className="mt-3 max-w-md lg:mt-4 text-paragraph leading-relaxed text-body/85">
                       {item.description}
                     </p>
                   </div>
 
                   <div className="bc-how-highlight mt-5 border-t border-foreground/10 pt-3 lg:mt-10 lg:pt-5">
-                    <p className="text-xs font-semibold text-body">
+                    <p className="text-caption font-semibold text-body">
                       {item.highlight}
                     </p>
                   </div>
@@ -82,7 +83,7 @@ export function HowItWorks() {
             </div>
           );
         })}
-      </div>
+      </Container>
     </section>
   );
 }

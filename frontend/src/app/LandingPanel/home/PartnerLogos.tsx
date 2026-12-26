@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { RevealOnScroll } from "@/components/RevealOnScroll/RevealOnScroll";
-import { LogoCloud, type LogoItem } from "@/components/LogoCloud/LogoCloud";
+import Container, { getContainerClassName } from "@/components/Container/Container";
+import RevealOnScroll from "@/components/RevealOnScroll/RevealOnScroll";
+import LogoCloud, { type LogoItem } from "@/components/LogoCloud/LogoCloud";
 import { partnerLogos } from "@/content/LandingPanel/Home/partnerLogos";
 
 function PartnerLogoMark({ name }: { name: string }) {
@@ -96,14 +97,14 @@ function PartnerLogoMark({ name }: { name: string }) {
       );
     default:
       return (
-        <span className="text-xs font-extrabold uppercase tracking-wider">
+        <span className="text-caption font-extrabold uppercase tracking-wider">
           {name}
         </span>
       );
   }
 }
 
-export function PartnerLogos() {
+export default function PartnerLogos() {
   const [offset, setOffset] = useState(0);
 
   useEffect(() => {
@@ -130,32 +131,32 @@ export function PartnerLogos() {
       aria-label={partnerLogos.label}
       className="overflow-hidden border-t border-line bg-background py-16 sm:py-20"
     >
-      <RevealOnScroll className="relative z-20 mx-auto max-w-7xl px-4 sm:px-8">
+      <RevealOnScroll className={getContainerClassName({ className: "relative z-20" })}>
         <div
           data-charging-anchor="ev-ready-heading"
           className="mx-auto mb-10 max-w-2xl text-center max-sm:px-5"
         >
-          <h2 className="text-[clamp(1.25rem,7.2vw,1.875rem)] font-bold leading-[1.2] tracking-[-0.02em] text-foreground sm:text-5xl sm:leading-[1.15]">
+          <h2 className="text-[clamp(1.25rem,7.2vw,1.875rem)] font-bold leading-[1.2] tracking-[-0.02em] text-foreground sm:text-h1 sm:leading-[1.15]">
             {partnerLogos.line1}
             <span className="block">
-              <span className="text-[1.2em] font-bold text-brand-heading sm:text-6xl">
+              <span className="text-[1.2em] font-bold text-brand-heading sm:text-hero lg:text-title">
                 {partnerLogos.accent}
               </span>{" "}
               {partnerLogos.line2End}
             </span>
           </h2>
-          <p className="mt-3 text-xs text-body/80 sm:text-sm">
+          <p className="mt-3 text-caption sm:text-copy text-body/80">
             {partnerLogos.subtitle}
           </p>
         </div>
       </RevealOnScroll>
 
       {/* Only the 3x6 logo grid sits above the z-[15]/z-[16] charging wire & gun */}
-      <div className="relative z-20 mx-auto max-w-7xl px-4 sm:px-8">
+      <Container className="relative z-20">
         <div className="bg-background">
           <LogoCloud logos={visibleLogos} />
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

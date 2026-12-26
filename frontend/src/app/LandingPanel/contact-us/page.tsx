@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/content/LandingPanel/Contact/metadata";
-import { TimelineContent } from "@/components/TimelineContent/TimelineContent";
+import Container from "@/components/Container/Container";
+import TimelineContent from "@/components/TimelineContent/TimelineContent";
 import { siteConfig } from "@/config/landingpanel/site.config";
-import { ContactForm } from "@/components/ContactForm/ContactForm";
-import { ContactDetailsSection } from "./ContactDetailsSection";
-import { ContactHeroSection } from "./ContactHeroSection";
-import { LocationSection } from "./LocationSection";
+import ContactForm from "@/components/ContactForm/ContactForm";
+import ContactDetailsSection from "./ContactDetailsSection";
+import ContactHeroSection from "./ContactHeroSection";
+import LocationSection from "./LocationSection";
 
 export const metadata: Metadata = pageMetadata;
 
@@ -16,7 +17,7 @@ export default async function ContactPage({
 }) {
   const partnership = (await searchParams).topic === "partnership";
   return (
-    <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-8 sm:py-16 lg:grid-cols-[2fr_3fr] lg:gap-16 xl:gap-24">
+    <Container className="grid gap-10 py-12 sm:py-16 lg:grid-cols-[2fr_3fr] lg:gap-16 xl:gap-24">
       <ContactHeroSection />
       <ContactDetailsSection />
       <hr className="section-divider -my-5 lg:hidden" />
@@ -25,6 +26,6 @@ export default async function ContactPage({
       </TimelineContent>
       <hr className="section-divider col-span-full -my-5 lg:-my-8 xl:-my-12" />
       <LocationSection />
-    </div>
+    </Container>
   );
 }

@@ -1,5 +1,5 @@
 export const CONTACT_HERO_DATA = {
-  titleLead: "Let’s talk",
-  titleAccent: "charging.",
-  subtitle: "Get help with a booking, report a charger issue or ask about hosting a station.",
+  titleLead: "How can we",
+  titleAccent: "help?",
+  subtitle: "Get help with a booking, tell us about a charger problem or ask about opening a station.",
 } as const;

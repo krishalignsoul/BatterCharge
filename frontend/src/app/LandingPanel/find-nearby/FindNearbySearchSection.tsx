@@ -24,7 +24,7 @@ interface FindNearbySearchSectionProps {
   source: "google-places" | "openstreetmap" | "curated";
 }
 
-export function FindNearbySearchSection({
+export default function FindNearbySearchSection({
   query,
   onQueryChange,
   onSearchSubmit,
@@ -46,13 +46,13 @@ export function FindNearbySearchSection({
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div>
           
-          <h1 className="mt-4 text-3xl font-bold tracking-[-0.025em] text-foreground sm:text-5xl">
+          <h1 className="mt-4 text-h1 font-bold tracking-[-0.025em] text-foreground">
             {FIND_NEARBY_DATA.titleLead}{" "}
             <span className="font-bold text-brand-heading">
               {FIND_NEARBY_DATA.titleAccent}
             </span>
           </h1>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-body/80 sm:text-base">
+          <p className="mt-3 max-w-2xl text-paragraph leading-relaxed text-body/80">
             {FIND_NEARBY_DATA.subtitle}
           </p>
         </div>
@@ -70,13 +70,13 @@ export function FindNearbySearchSection({
                 onChange={(e) => onQueryChange(e.target.value)}
                 placeholder={FIND_NEARBY_DATA.searchPlaceholder}
                 aria-label={findNearbySearchSectionContent.searchLabel}
-                className="h-11 w-full rounded-full border border-foreground/15 bg-background pl-10 pr-4 text-sm text-foreground placeholder:text-body/55 focus:border-brand focus:outline-none"
+                className="h-11 w-full rounded-full border border-foreground/15 bg-background pl-10 pr-4 text-copy text-foreground placeholder:text-body/55 focus:border-brand focus:outline-none"
               />
             </div>
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-foreground px-5 text-xs font-semibold text-background transition-colors hover:bg-body disabled:opacity-60 sm:text-sm"
+              className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-foreground px-5 text-button font-semibold text-background transition-colors hover:bg-body disabled:opacity-60"
             >
               {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : findNearbySearchSectionContent.search}
             </button>
@@ -86,7 +86,7 @@ export function FindNearbySearchSection({
             type="button"
             onClick={onUseMyLocation}
             disabled={locating}
-            className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-brand/45 bg-brand/15 px-5 text-xs font-semibold text-foreground transition-colors hover:bg-brand/25 disabled:opacity-60 sm:text-sm"
+            className="inline-flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full border border-brand/45 bg-brand/15 px-5 text-button font-semibold text-foreground transition-colors hover:bg-brand/25 disabled:opacity-60"
           >
             {locating ? (
               <Loader2 className="h-4 w-4 animate-spin text-brand-ink" />
@@ -98,12 +98,12 @@ export function FindNearbySearchSection({
         </div>
 
         {locationError ? (
-          <p className="mt-2.5 text-xs font-medium text-body">{locationError}</p>
+          <p className="mt-2.5 text-caption font-medium text-body">{locationError}</p>
         ) : null}
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-foreground/10 pt-3.5">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-body/65">
+            <span className="mr-1 text-small font-semibold uppercase tracking-wider text-body/65">
               {findNearbySearchSectionContent.cities}
             </span>
             {CITY_PRESETS.map((city) => {
@@ -113,7 +113,7 @@ export function FindNearbySearchSection({
                   key={city.name}
                   type="button"
                   onClick={() => onCitySelect(city)}
-                  className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                  className={`cursor-pointer rounded-full px-3 py-1 text-caption font-medium transition-colors ${
                     active
                       ? "bg-foreground text-background"
                       : "bg-line/60 text-body hover:bg-line"
@@ -126,7 +126,7 @@ export function FindNearbySearchSection({
           </div>
 
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="mr-1 text-[11px] font-semibold uppercase tracking-wider text-body/65">
+            <span className="mr-1 text-small font-semibold uppercase tracking-wider text-body/65">
               {findNearbySearchSectionContent.connector}
             </span>
             {FIND_NEARBY_DATA.connectors.map((conn) => {
@@ -136,7 +136,7 @@ export function FindNearbySearchSection({
                   key={conn}
                   type="button"
                   onClick={() => onConnectorChange(conn)}
-                  className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                  className={`cursor-pointer rounded-full px-3 py-1 text-caption font-medium transition-colors ${
                     active
                       ? "bg-brand font-semibold text-foreground"
                       : "border border-foreground/12 bg-background text-body hover:border-brand"

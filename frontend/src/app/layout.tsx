@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { orbitron, aldrich } from "@/config/landingpanel/fonts";
+import { aldrich, fontCssVars, orbitron } from "@/config/landingpanel/fonts";
 import "@fontsource-variable/outfit";
 import { siteConfig } from "@/config/landingpanel/site.config";
 import "./globals.css";
@@ -22,6 +22,7 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       className={`${orbitron.variable} ${aldrich.variable} h-full scroll-smooth antialiased`}
+      style={fontCssVars}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}

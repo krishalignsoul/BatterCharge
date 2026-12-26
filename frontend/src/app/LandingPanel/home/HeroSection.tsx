@@ -1,23 +1,23 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { Button } from "@/components/Button/Button";
+import Button from "@/components/Button/Button";
 import { hero } from "@/content/LandingPanel/Home/hero";
 
-export function HeroSection() {
+export default function HeroSection() {
   return (
     <section aria-label={hero.sectionLabel} className="relative overflow-hidden bg-transparent">
       <div className="mx-auto grid h-[calc(100dvh-4rem-1px)] min-h-min max-w-7xl grid-rows-[auto_minmax(8rem,1fr)] items-center gap-4 px-4 py-[3dvh] min-[35rem]:grid-cols-[7fr_5fr] min-[35rem]:grid-rows-[auto] md:px-8 lg:gap-12">
         {/* Left: Content Header */}
         <div className="relative z-20">
-          <h1 className="text-[clamp(1.5rem,7.9vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-foreground min-[35rem]:text-[min(4.7vw,3.75rem)]">
+          <h1 className="text-[clamp(1.5rem,7.9vw,3rem)] font-bold leading-[1.08] tracking-[-0.03em] text-foreground min-[35rem]:text-[min(4.7vw,var(--font-size-title))]">
             {hero.titleLead}{" "}
             <span className="text-brand-heading">
               {hero.titleAccent}
             </span>
           </h1>
 
-          <p className="mt-[min(2.4dvh,1.25rem)] max-w-xl text-base leading-relaxed text-body/85 lg:text-lg [@media(max-height:400px)]:text-sm">
+          <p className="mt-[min(2.4dvh,1.25rem)] max-w-xl text-description leading-relaxed text-body/85 sm:max-lg:text-paragraph [@media(max-height:400px)]:text-copy">
             {hero.subtitle}
           </p>
 
@@ -28,7 +28,7 @@ export function HeroSection() {
 
             <Link
               href={hero.secondaryCtaHref}
-              className="inline-flex items-center rounded-full border border-foreground/20 bg-background px-6 py-3.5 text-xs font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand-ink sm:text-sm"
+              className="inline-flex items-center rounded-full border border-foreground/20 bg-background px-6 py-3.5 text-button font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:text-brand-ink"
             >
               {hero.secondaryCtaLabel}
             </Link>

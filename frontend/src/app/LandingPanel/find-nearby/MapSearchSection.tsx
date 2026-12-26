@@ -1,4 +1,4 @@
-import { LocationSearchBar } from "./LocationSearchBar";
+import LocationSearchBar from "./LocationSearchBar";
 import { FIND_NEARBY_DATA } from "@/content/LandingPanel/FindNearby/findNearby";
 
 type MapSearchProps = {
@@ -7,7 +7,7 @@ type MapSearchProps = {
   onSearch: (location: string) => void;
 };
 
-export function MapSearchSection({ loading, error, onSearch }: MapSearchProps) {
+export default function MapSearchSection({ loading, error, onSearch }: MapSearchProps) {
   return (
     <>
       <div
@@ -17,11 +17,11 @@ export function MapSearchSection({ loading, error, onSearch }: MapSearchProps) {
           background: "radial-gradient(ellipse closest-side, var(--color-background) 42%, color-mix(in srgb, var(--color-background) 90%, transparent) 60%, transparent 100%)",
         }}
       />
-      <h1 className="mb-3 text-[clamp(1.25rem,5.8vw,2rem)] font-bold leading-[1.08] tracking-[-0.04em] lg:mb-4 lg:text-5xl lg:[@media(max-height:680px)]:text-3xl">
+      <h1 className="mb-3 text-[clamp(1.25rem,5.8vw,2rem)] font-bold leading-[1.08] tracking-[-0.04em] lg:mb-4 lg:text-h1 lg:[@media(max-height:680px)]:text-h3">
         {FIND_NEARBY_DATA.titleLead}{" "}
         <span className="lg:block">{FIND_NEARBY_DATA.titleAccent}</span>
       </h1>
-      <p className="mb-6 hidden max-w-[370px] text-base font-medium leading-relaxed lg:[@media(min-height:681px)]:block">
+      <p className="mb-6 hidden max-w-[370px] text-paragraph font-medium leading-relaxed lg:[@media(min-height:681px)]:block">
         {FIND_NEARBY_DATA.subtitle}
       </p>
       <div className="pointer-events-auto">

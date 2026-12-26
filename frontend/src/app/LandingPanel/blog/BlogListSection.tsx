@@ -1,14 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { BlogCard } from "@/components/BlogCard/BlogCard";
-import { TimelineContent } from "@/components/TimelineContent/TimelineContent";
+import BlogCard from "@/components/BlogCard/BlogCard";
+import Container from "@/components/Container/Container";
+import TimelineContent from "@/components/TimelineContent/TimelineContent";
 import { BLOG_LIST_DATA as data } from "@/content/LandingPanel/Blog/blogList";
 import type { BlogCategory, BlogPostPreview } from "@/lib/blog.types";
 
 const filters = [data.all, ...data.categories] as const;
 
-export function BlogListSection({ posts }: { posts: BlogPostPreview[] }) {
+export default function BlogListSection({ posts }: { posts: BlogPostPreview[] }) {
   const [filter, setFilter] = useState<BlogCategory | typeof data.all>(data.all);
 
   // The featured article sits above the full list, so it only joins its own category.
@@ -17,9 +18,9 @@ export function BlogListSection({ posts }: { posts: BlogPostPreview[] }) {
 
   return (
     <section aria-labelledby="articles-title" className="border-t border-line py-16 lg:py-24">
-      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+      <Container>
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <h2 id="articles-title" className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+          <h2 id="articles-title" className="text-h1 sm:max-lg:text-h2 font-bold tracking-tight">
             {data.titleLead} <span className="text-brand-heading">{data.titleAccent}</span>
           </h2>
           <div role="group" aria-label={data.filterLabel} className="flex flex-wrap gap-2">
@@ -29,7 +30,7 @@ export function BlogListSection({ posts }: { posts: BlogPostPreview[] }) {
                 type="button"
                 aria-pressed={filter === name}
                 onClick={() => setFilter(name)}
-                className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-foreground/20 px-4 text-sm font-semibold text-foreground transition-colors hover:border-brand hover:text-brand-ink aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
+                className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-foreground/20 px-4 text-copy font-semibold text-foreground transition-colors hover:border-brand hover:text-brand-ink aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background"
               >
                 {name}
               </button>
@@ -46,7 +47,7 @@ export function BlogListSection({ posts }: { posts: BlogPostPreview[] }) {
             </TimelineContent>
           ))}
         </ul>
-      </div>
+      </Container>
     </section>
   );
 }

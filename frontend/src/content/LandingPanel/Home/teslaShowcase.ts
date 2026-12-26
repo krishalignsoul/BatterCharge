@@ -5,7 +5,7 @@ export const teslaShowcase = {
   titleLead: "Built for every",
   titleAccent: "electric vehicle",
   subtitle:
-    "Manage every charge in one app, from home charging to high-speed highway stations.",
+    "One app for all your charging, at home or at fast chargers on the highway.",
   carImageSrc: ASSETS.images.teslaCharging3d,
   carImageAlt: "Side-profile pearl-white Tesla Model 3 with open charging port",
   chargingIndicatorLabel: "Charging...",

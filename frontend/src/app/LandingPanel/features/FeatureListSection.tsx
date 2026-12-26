@@ -2,8 +2,9 @@
 
 import { featureListSectionContent } from "@/content/LandingPanel/Features/featureListSection";
 import { type CSSProperties, type PointerEvent, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { getContainerClassName } from "@/components/Container/Container";
 import { CHARGING_FEATURES, FEATURE_LIST_DATA as data } from "@/content/LandingPanel/Features/featureList";
-import { FeaturePhone } from "./FeaturePhone";
+import FeaturePhone from "./FeaturePhone";
 
 const mobileQuery = "(width < 64rem)";
 
@@ -13,7 +14,7 @@ function subscribeToWidth(update: () => void) {
   return () => media.removeEventListener("change", update);
 }
 
-export function FeatureListSection() {
+export default function FeatureListSection() {
   const mobile = useSyncExternalStore(subscribeToWidth, () => window.matchMedia(mobileQuery).matches, () => false);
   const drag = useRef<{ id: number; x: number; y: number } | null>(null);
   const track = useRef<HTMLElement>(null);
@@ -116,11 +117,11 @@ export function FeatureListSection() {
   return (
     <section
       ref={track}
-      className="bc-features-track mx-auto max-w-7xl px-5 sm:px-8"
+      className={getContainerClassName({ gutter: "lg", className: "bc-features-track" })}
       style={{ "--intervals": CHARGING_FEATURES.length - 1 } as CSSProperties}
     >
       <div ref={frame} className="bc-features-frame">
-        <h2 className="text-center text-2xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+        <h2 className="text-center text-h1 max-sm:text-h3 sm:max-lg:text-h2 font-bold tracking-tight">
           {data.titleLead} <span className="text-brand-heading">{data.titleAccent}</span>
         </h2>
         <div className="bc-features-grid">
@@ -161,8 +162,8 @@ export function FeatureListSection() {
                     <Icon size={23} aria-hidden />
                   </span>
                   <div>
-                    <h3 className="text-lg font-bold tracking-tight xl:text-xl">{title}</h3>
-                    <p className="mt-1 text-sm leading-relaxed text-body/85 xl:mt-2 xl:text-base">{text}</p>
+                    <h3 className="text-h6 xl:text-h5 font-bold tracking-tight">{title}</h3>
+                    <p className="mt-1 text-copy xl:text-paragraph leading-relaxed text-body/85 xl:mt-2">{text}</p>
                   </div>
                   {mobile && (
                     <div aria-hidden="true" className="bc-features-card-phone">
@@ -175,7 +176,7 @@ export function FeatureListSection() {
           </div>
         </div>
         <div role="status" className="bc-features-progress">
-          <span className="text-sm font-semibold tabular-nums">
+          <span className="text-copy font-semibold tabular-nums">
             {featureListSectionContent.step} {active + 1} {featureListSectionContent.of} {CHARGING_FEATURES.length}
           </span>
           <span aria-hidden="true" className="flex items-center gap-1.5">

@@ -1,6 +1,6 @@
 "use client";
 
-import {
+import React, {
   forwardRef,
   useEffect,
   useId,
@@ -9,8 +9,8 @@ import {
   useRef,
   useSyncExternalStore,
 } from "react";
-import type { CSSProperties } from "react";
 import { animate, useInView } from "framer-motion";
+import { cn } from "@/lib/utils";
 
 export type StatVisual =
   | { kind: "trend"; values: number[] }
@@ -46,11 +46,20 @@ export interface StatsBandProps {
   className?: string;
 }
 
-const motionTokens = {
-  ease: {
-    enter: [0.16, 1, 0.3, 1] as const,
-  },
-} as const;
+interface CountUpProps {
+  stat: Stat;
+  run: boolean;
+  delay: number;
+  duration: number;
+  reduced: boolean;
+  locale: string;
+}
+
+/** Fast start and slow finish for the counting numbers. */
+const countEase: [number, number, number, number] = [0.16, 1, 0.3, 1];
+/** Seconds each stat waits after the one before it. */
+const STAGGER = 0.09;
+const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
 
 const WORLD = {
   columns: 48,
@@ -91,13 +100,8 @@ const worldLand: boolean[] = WORLD_GRID.flatMap((row) =>
   Array.from(row, (ch) => ch === "1")
 );
 
-type Bezier = [number, number, number, number];
-const enter = [...motionTokens.ease.enter] as Bezier;
-const STAGGER = 0.09;
-
-const REDUCE = "(prefers-reduced-motion: reduce)";
 const subscribeReduced = (onChange: () => void) => {
-  const query = window.matchMedia(REDUCE);
+  const query = window.matchMedia(REDUCED_MOTION);
   query.addEventListener("change", onChange);
   return () => query.removeEventListener("change", onChange);
 };
@@ -106,7 +110,7 @@ const subscribeReduced = (onChange: () => void) => {
 function useReducedMotionSafe() {
   return useSyncExternalStore(
     subscribeReduced,
-    () => window.matchMedia(REDUCE).matches,
+    () => window.matchMedia(REDUCED_MOTION).matches,
     () => false
   );
 }
@@ -126,16 +130,7 @@ function useFormat(stat: Stat, locale: string) {
       return { unit: "", format: (value: number) => digits.format(value) };
     }
     const size = Math.abs(stat.value);
-    const scale =
-      size >= 1e12
-        ? 1e12
-        : size >= 1e9
-          ? 1e9
-          : size >= 1e6
-            ? 1e6
-            : size >= 1e3
-              ? 1e3
-              : 1;
+    const scale = [1e12, 1e9, 1e6, 1e3].find((step) => size >= step) ?? 1;
     const unit =
       scale === 1
         ? ""
@@ -146,21 +141,8 @@ function useFormat(stat: Stat, locale: string) {
   }, [stat.decimals, stat.notation, stat.value, locale]);
 }
 
-function CountUp({
-  stat,
-  run,
-  delay,
-  duration,
-  reduced,
-  locale,
-}: {
-  stat: Stat;
-  run: boolean;
-  delay: number;
-  duration: number;
-  reduced: boolean;
-  locale: string;
-}) {
+/** Counts up once on screen. Screen readers get the final number straight away. */
+function CountUp({ stat, run, delay, duration, reduced, locale }: CountUpProps) {
   const live = useRef<HTMLSpanElement>(null);
   const done = useRef(false);
   const { unit, format } = useFormat(stat, locale);
@@ -184,7 +166,7 @@ function CountUp({
     const controls = animate(0, stat.value, {
       duration,
       delay,
-      ease: enter,
+      ease: countEase,
       onUpdate: (latest) => {
         node.textContent = format(latest);
       },
@@ -258,7 +240,7 @@ function Uptime({ days }: { days: number[] }) {
             {
               "--j": index / days.length,
               "--h": Math.min(1, Math.max(0.3, 1 - (100 - uptime) * 0.7)),
-            } as CSSProperties
+            } as React.CSSProperties
           }
         />
       ))}
@@ -266,15 +248,7 @@ function Uptime({ days }: { days: number[] }) {
   );
 }
 
-function Distribution({
-  bins,
-  max,
-  marker,
-}: {
-  bins: number[];
-  max: number;
-  marker: number;
-}) {
+function Distribution({ bins, max, marker }: Omit<Extract<StatVisual, { kind: "distribution" }>, "kind">) {
   const peak = Math.max(...bins) || 1;
   const width = max / bins.length;
   return (
@@ -288,7 +262,7 @@ function Distribution({
             {
               "--j": index / bins.length,
               "--h": Math.max(0.04, count / peak),
-            } as CSSProperties
+            } as React.CSSProperties
           }
         />
       ))}
@@ -310,6 +284,7 @@ const cellOf = (lon: number, lat: number) => {
   ] as const;
 };
 
+/** Moves a point that falls in the sea to the closest land dot. */
 function nearestLand(lon: number, lat: number) {
   const [x, y] = cellOf(lon, lat);
   let best = y * WORLD.columns + x;
@@ -379,19 +354,13 @@ function Visual({ visual }: { visual: StatVisual }) {
     case "uptime":
       return <Uptime days={visual.days} />;
     case "distribution":
-      return (
-        <Distribution
-          bins={visual.bins}
-          max={visual.max}
-          marker={visual.marker}
-        />
-      );
+      return <Distribution bins={visual.bins} max={visual.max} marker={visual.marker} />;
     case "map":
       return <WorldMap points={visual.points} />;
   }
 }
 
-/** Animated stat cards with count-up figures, hover context, and inline proof visuals. */
+/** Shared stat cards with count-up figures, hover context, and inline proof visuals. */
 export const StatsBand = forwardRef<HTMLElement, StatsBandProps>(
   function StatsBand(
     {
@@ -414,7 +383,7 @@ export const StatsBand = forwardRef<HTMLElement, StatsBandProps>(
     return (
       <section
         ref={ref}
-        className={["bc-stats-band", className].filter(Boolean).join(" ")}
+        className={cn("bc-stats-band", className)}
         data-layout={layout}
         data-in-view={inView || reduced ? "" : undefined}
         aria-labelledby={title ? `${id}-title` : undefined}
@@ -442,14 +411,14 @@ export const StatsBand = forwardRef<HTMLElement, StatsBandProps>(
               {
                 "--count": Math.min(stats.length, 4),
                 "--draw": `${Math.round(duration * 420)}ms`,
-              } as CSSProperties
+              } as React.CSSProperties
             }
           >
             {stats.map((stat, index) => (
               <div
                 key={`${stat.label}-${index}`}
                 className="bc-stats-item"
-                style={{ "--i": index } as CSSProperties}
+                style={{ "--i": index } as React.CSSProperties}
                 tabIndex={stat.context ? 0 : undefined}
                 data-context={stat.context && stat.detail ? "" : undefined}
               >

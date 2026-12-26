@@ -2,30 +2,30 @@ import type { Stat } from "@/components/StatsBand/StatsBand";
 
 export const reliabilityFacts = {
   eyebrow: "BATTERCHARGE FACTS",
-  titleAccent: "Reliability",
-  titleRest: ", backed by numbers",
+  titleAccent: "Charging",
+  titleRest: " you can trust",
   subtitle:
-    "India-wide in use — ensuring seamless charging, live port accuracy, and one unified wallet built for scale.",
+    "Drivers across India use BatterCharge to find available chargers and pay from one wallet.",
   stats: [
     {
-      label: "Charging Stations",
+      label: "Charging stations",
       value: 5000,
       suffix: "+",
       detail:
-        "charging stations across highways and cities rely on BatterCharge — giving EV drivers live port status every day.",
-      context: "Verified live OCPP telemetry updated every 15 seconds across India.",
+        "charging stations in cities and on highways use BatterCharge, so you can see which chargers are available.",
+      context: "We update the status of chargers across India every 15 seconds.",
       visual: {
         kind: "trend",
         values: [850, 1450, 2240, 3180, 4150, 5000],
       },
     },
     {
-      label: "National Coverage",
+      label: "Across India",
       value: 100,
       suffix: "+ cities",
       detail:
-        "connected across India — so your daily commutes and long highway drives run smoothly without juggling apps.",
-      context: "Spanning metro hubs, IT corridors, and intercity expressways.",
+        "in India are connected, so one app works for your daily trips and your long highway drives.",
+      context: "From big cities and office areas to the highways between them.",
       visual: {
         kind: "map",
         points: [
@@ -41,13 +41,13 @@ export const reliabilityFacts = {
       },
     },
     {
-      label: "Port Accuracy",
+      label: "Correct charger status",
       value: 99.4,
       decimals: 1,
       suffix: "%",
       detail:
-        "BatterCharge shows which ports are available in real time so you can avoid busy or offline chargers.",
-      context: "BatterCharge checks each charger’s connection and flags offline chargers before you plan your route.",
+        "BatterCharge shows which chargers are available right now, so you can avoid ones that are busy or offline.",
+      context: "We check each charger’s connection and mark the offline ones before you plan your trip.",
       visual: {
         kind: "uptime",
         days: [
@@ -57,12 +57,12 @@ export const reliabilityFacts = {
       },
     },
     {
-      label: "Session Start",
+      label: "Quick start",
       value: 30,
       suffix: " seconds",
       detail:
-        "from plugging in to live charging — reserve your exact gun ahead of arrival or scan the station QR to start immediately.",
-      context: "Fast handshake over QR scan or pre-booked CCS2 slot.",
+        "from plugging in to charging. Book before you arrive, or scan the QR code at the station to start right away.",
+      context: "Start with a QR code or a slot you booked earlier.",
       visual: {
         kind: "distribution",
         bins: [4, 16, 36, 52, 38, 22, 11, 5, 3, 2],

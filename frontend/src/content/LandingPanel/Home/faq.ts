@@ -2,45 +2,45 @@ import type { FaqItem } from "@/lib/landing.types";
 
 export const faq = {
   badge: "FAQ",
-  headingDark: "Frequently Asked",
+  headingDark: "Common",
   headingAccent: "Questions",
   subtitle:
-    "Everything you need to know about finding, reserving, and paying for EV charging with BatterCharge.",
+    "Simple answers about finding, booking and paying for EV charging with BatterCharge.",
   items: [
     {
-      question: "Which EV charging networks work with BatterCharge?",
+      question: "Which charging networks can I use with BatterCharge?",
       answer:
-        "BatterCharge connects 40+ major charging networks across India — including Tata.ev, Statiq, ChargeZone, Jio-bp Pulse, Ather Grid, and Shell Recharge — so you never have to juggle multiple apps.",
+        "You can use 40+ major charging networks across India in one app. They include Tata.ev, Statiq, ChargeZone, Jio-bp Pulse, Ather Grid and Shell Recharge.",
     },
     {
-      question: "Can I reserve a specific charging port for a time that suits me?",
+      question: "Can I book a charger for the time I want?",
       answer:
-        "Yes. Choose a station and select a port with a connector that fits your EV (CCS2, Type 2, or CHAdeMO). Pick an available start time, then book for 30 minutes, 1 hour, or a custom duration.",
+        "Yes. Choose a station, then choose a charger with a plug that fits your EV (CCS2, Type 2 or CHAdeMO). Pick an available start time and book it for 30 minutes, 1 hour or a time you set.",
     },
     {
-      question: "How do payments and the unified wallet work?",
+      question: "How do I pay for charging?",
       answer:
-        "Add money once via UPI, credit/debit card, or net banking and pay automatically at any partner station with consolidated GST receipts.",
+        "Add money to your BatterCharge wallet with UPI, a debit or credit card, or net banking. When you charge at a partner station, the cost is paid from your wallet automatically. All your GST receipts stay in one place.",
     },
     {
-      question: "What happens if a charger goes offline before my slot?",
+      question: "What if my charger stops working before my slot?",
       answer:
-        "BatterCharge monitors live charger health in real time. If a gun goes offline, we notify you immediately, suggest the nearest available fast charger, and refund your booking automatically.",
+        "We keep checking that chargers are working. If your charger goes offline, we tell you right away, show you the nearest available fast charger and refund your booking automatically.",
     },
     {
-      question: "Is there any extra fee for using BatterCharge?",
+      question: "Do I have to pay to use the app?",
       answer:
-        "Downloading and using BatterCharge is free for EV drivers, with transparent per-kWh pricing shown upfront before you confirm your booking.",
+        "BatterCharge is free to download and use for EV drivers. You always see the price per unit (kWh) before you confirm your booking.",
     },
     {
-      question: "How do I cancel or reschedule a booked charging slot?",
+      question: "How do I cancel or change my booking?",
       answer:
-        "You can cancel or reschedule any upcoming slot directly from your active bookings tab up to 15 minutes before the start time for an instant wallet refund.",
+        "Open your active bookings in the app. You can cancel or change a slot up to 15 minutes before it starts, and the money goes back to your wallet right away.",
     },
     {
-      question: "Can I use BatterCharge for commercial EV fleets?",
+      question: "Can I use BatterCharge for my company’s vehicles?",
       answer:
-        "Yes. Fleet operators get a centralized dashboard with driver-level charging limits, shared wallet billing, and monthly consolidated GST invoices.",
+        "Yes. If your business runs many EVs, you can manage them all from one dashboard. Set a charging limit for each driver, pay from one shared wallet and get one GST invoice each month.",
     },
   ] satisfies FaqItem[],
 } as const;

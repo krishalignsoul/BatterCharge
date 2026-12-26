@@ -1,18 +1,20 @@
 "use client";
 
+import React, { useRef } from "react";
 import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { cn } from "@/lib/utils";
 
-interface RevealOnScrollProps {
-  children: React.ReactNode;
-  className?: string;
+export interface RevealOnScrollProps extends React.HTMLAttributes<HTMLDivElement> {
   delayMs?: number;
 }
 
+/** Slides content up and fades it in once when it scrolls into view. */
 export function RevealOnScroll({
-  children,
-  className = "",
   delayMs = 0,
+  className,
+  style,
+  children,
+  ...props
 }: RevealOnScrollProps) {
   const ref = useRef<HTMLDivElement>(null);
   const visible = useInView(ref, { once: true, amount: 0.14 });
@@ -20,12 +22,17 @@ export function RevealOnScroll({
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-700 ease-out ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0"
-      } ${className}`}
+      style={{ transitionDelay: `${delayMs}ms`, ...style }}
+      className={cn(
+        "transition-all duration-700 ease-out",
+        visible ? "translate-y-0 opacity-100" : "translate-y-8 opacity-0",
+        className
+      )}
+      {...props}
     >
       {children}
     </div>
   );
 }
+
+export default RevealOnScroll;

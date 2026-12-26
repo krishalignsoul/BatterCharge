@@ -1,4 +1,4 @@
-import { GridLines } from "@/app/LandingPanel/layout/GridLines";
+import GridLines from "@/app/LandingPanel/layout/GridLines";
 import Footer from "@/app/LandingPanel/layout/Footer";
 import Header from "@/app/LandingPanel/layout/Header";
 

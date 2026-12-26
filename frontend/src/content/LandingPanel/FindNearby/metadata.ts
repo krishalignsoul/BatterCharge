@@ -1,5 +1,5 @@
 export const pageMetadata = {
-  title: "Find Nearby EV Chargers",
+  title: "Find EV Chargers Near You",
   description:
-    "Locate fast EV charging stations across India on our interactive live map.",
+    "Find fast EV charging stations across India on our live map.",
 } as const;

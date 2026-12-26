@@ -4,22 +4,30 @@
  */
 "use client";
 
-import type { FormEvent, ReactNode } from "react";
+import React from "react";
 import { ArrowRight, ChevronDown, MessageSquare } from "lucide-react";
+import Button from "@/components/Button/Button";
+import Card from "@/components/Card/Card";
 import { siteConfig } from "@/config/landingpanel/site.config";
 import { CONTACT_FORM_DATA as data } from "@/content/LandingPanel/Contact/contactForm";
+import { cn } from "@/lib/utils";
 
-const iconStyle = "pointer-events-none absolute top-4.5 left-4 text-body";
+export interface ContactFormProps {
+  email: string;
+  partnership?: boolean;
+}
 
 interface FieldProps {
   label: string;
   fullWidth?: boolean;
-  children: ReactNode;
+  children: React.ReactNode;
 }
 
-function Field({ label, fullWidth, children }: FieldProps) {
+const iconStyles = "pointer-events-none absolute top-4.5 left-4 text-body";
+
+function Field({ label, fullWidth = false, children }: FieldProps) {
   return (
-    <label className={`min-w-0 ${fullWidth ? "sm:col-span-2" : ""}`}>
+    <label className={cn("min-w-0", fullWidth && "sm:col-span-2")}>
       <span className="bc-form-field">
         {children}
         <span aria-hidden className="bc-form-highlight" />
@@ -30,15 +38,11 @@ function Field({ label, fullWidth, children }: FieldProps) {
   );
 }
 
-interface ContactFormProps {
-  email: string;
-  partnership?: boolean;
-}
-
+/** Contact and partnership form. Submitting opens a ready-to-send draft in the visitor's email app. */
 export function ContactForm({ email, partnership = false }: ContactFormProps) {
   const form = partnership ? data.partnership : data.contact;
 
-  function openDraft(event: FormEvent<HTMLFormElement>) {
+  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const values = new FormData(event.currentTarget);
     const subject = `${siteConfig.name}${partnership ? " partnership" : ""} — ${values.get("topic")}`;
@@ -48,21 +52,18 @@ export function ContactForm({ email, partnership = false }: ContactFormProps) {
       values.get("message"),
     ].join("\r\n");
     window.location.assign(`mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
-  }
+  };
 
   return (
-    <section
-      id="contact-form"
-      className="bc-panel min-w-0 scroll-mt-20 p-5 sm:p-10 xl:p-12"
-    >
-      <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+    <Card as="section" id="contact-form" size="lg" className="min-w-0 scroll-mt-20">
+      <h2 className="text-h2 font-bold tracking-tight">
         {form.titleLead} <span className="text-brand-heading">{form.titleAccent}</span>
       </h2>
-      <p className="mt-3 text-sm text-body">{form.note}</p>
-      <form onSubmit={openDraft} className="mt-8 grid gap-6 sm:grid-cols-2">
+      <p className="mt-3 text-copy text-body">{form.note}</p>
+      <form onSubmit={handleSubmit} className="mt-8 grid gap-6 sm:grid-cols-2">
         {form.fields.map(({ name, label, type, placeholder, icon: Icon }) => (
           <Field key={name} label={`${label} *`} fullWidth={name === "name"}>
-            <Icon className={iconStyle} size={18} aria-hidden="true" />
+            <Icon className={iconStyles} size={18} aria-hidden="true" />
             <input
               className="bc-form-control pl-12"
               name={name}
@@ -84,16 +85,18 @@ export function ContactForm({ email, partnership = false }: ContactFormProps) {
           <ChevronDown className="bc-form-chevron" size={18} aria-hidden />
         </Field>
         <Field label={data.messageLabel} fullWidth>
-          <MessageSquare className={iconStyle} size={18} aria-hidden="true" />
+          <MessageSquare className={iconStyles} size={18} aria-hidden="true" />
           <textarea className="bc-form-control block min-h-32 pl-12" rows={4} name="message" maxLength={1000} placeholder={form.placeholder} />
         </Field>
         <div className="sm:col-span-2">
-          <button type="submit" className="inline-flex cursor-pointer items-center gap-3 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background transition-colors hover:bg-body">
+          <Button type="submit" size="lg">
             {data.submit} <ArrowRight size={17} aria-hidden="true" />
-          </button>
-          <p className="mt-3 text-xs text-body">{data.instructions}</p>
+          </Button>
+          <p className="mt-3 text-caption text-body">{data.instructions}</p>
         </div>
       </form>
-    </section>
+    </Card>
   );
 }
+
+export default ContactForm;

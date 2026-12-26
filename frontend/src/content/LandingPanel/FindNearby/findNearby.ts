@@ -1,17 +1,17 @@
 import type { ChargingStationItem, CityPreset } from "@/lib/station.types";
 
 export const FIND_NEARBY_DATA = {
-  badge: "LIVE STATION LOCATOR",
-  titleLead: "Find nearby",
-  titleAccent: "EV chargers",
+  badge: "Map of charging stations",
+  titleLead: "Find",
+  titleAccent: "EV chargers near you",
   subtitle:
-    "Search by city, area or pincode to compare charging speeds, connectors and prices.",
+    "Type a city, area or PIN code. Then compare charging speeds, plugs and prices.",
   buttonLabel: "Find chargers",
-  locationError: "Location not found. Try a city, area or pincode.",
-  lookupError: "Couldn’t load stations. Please try again.",
+  locationError: "We couldn’t find this place. Try a city, area or PIN code.",
+  lookupError: "We couldn’t load the stations. Please try again.",
   // These filters belong to the alternate FindNearbySearchSection.
-  searchPlaceholder: "Search city, area, or pincode (e.g. Surat, Bandra, Indiranagar)...",
-  nearMeLabel: "Use My Location",
+  searchPlaceholder: "Type a city, area or PIN code (like Surat, Bandra or Indiranagar)",
+  nearMeLabel: "Use my location",
   connectors: ["All", "CCS2", "Type 2", "CHAdeMO"] as const,
 } as const;
 

@@ -18,7 +18,7 @@ export interface TripPlannerProps {
   onRecent: (id: string) => void;
 }
 
-export function TripPlanner({
+export default function TripPlanner({
   start = tripPlannerContent.currentLocation, destination, vehicle, recent, status,
   onHistory, onEditLocation, onSwap, onModify, onClear, onRecent,
 }: TripPlannerProps) {

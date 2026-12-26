@@ -70,7 +70,7 @@ export const featurePhoneContent = {
   month: "December 2026",
   days: ["Today", "Sat", "Sun", "Mon", "Tue"],
   availableTimes: "Available times",
-  cancellationPolicy: "We hold your connector for 15 min after your slot starts. Free cancellation up to 1 hour before.",
+  cancellationPolicy: "We hold your connector for 15 min after your slot starts. Free cancellation up to 15 min before.",
   addEv: "Add EV",
   addVehicleHelp: "Add your EV so we can show chargers that fit it.",
   registrationLabel: "Enter vehicle number",

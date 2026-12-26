@@ -540,7 +540,7 @@ const screens = {
   61: Activity,
 };
 
-export function FeaturePhone({ screen, active }: { screen: Screen; active?: boolean }) {
+export default function FeaturePhone({ screen, active }: { screen: Screen; active?: boolean }) {
   return (
     <div className="bc-phone-frame relative h-[483px] w-[229px] overflow-hidden rounded-[36px] border-[5px] border-foreground bg-background text-foreground shadow-[-10px_24px_50px_color-mix(in_srgb,_var(--color-foreground)_22%,_transparent)] ring-2 ring-line">
       {/* Scale the entire 390 × 844 prototype together so each screen shares the same frame. */}

@@ -1,8 +1,8 @@
 export const findNearbySearchSectionContent = {
   stationsLabel: "Nearby stations",
-  emptyMessage: "No nearby stations found.",
-  searchLabel: "Search EV charging locations",
+  emptyMessage: "No stations found near here.",
+  searchLabel: "Search for EV charging stations",
   search: "Search",
   cities: "Cities:",
-  connector: "Connector:",
+  connector: "Plug:",
 } as const;

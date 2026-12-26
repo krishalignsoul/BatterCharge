@@ -6,14 +6,14 @@ export const FIRST_PUBLIC_CHARGE_POST: BlogPost = {
   slug: "your-first-public-charge",
   category: "On the road",
   title: "Your first public charge, step by step",
-  summary: "What to check before you leave, what to do at the charger and how to fix the most common hiccups.",
+  summary: "What to check before you leave, what to do at the charger and what to do if charging doesn’t start.",
   date: "2026-12-22",
   image: ASSETS.images.aboutChargingBreak,
   imageAlt: "A driver enjoying coffee overlooking the hills while her electric SUV charges",
   imagePosition: "object-[center_30%]",
   intro: [
-    "The first time you use a public charger, everything is new at once. There’s an unfamiliar cable, a screen with its own instructions and sometimes another driver waiting behind you.",
-    "It gets easier quickly. Most of the work happens before you arrive, and the session itself comes down to a few steps.",
+    "The first time you use a public charger, everything is new. The cable is new, the screen is new and another driver may be waiting behind you.",
+    "Don’t worry, it gets easy fast. You do most of the work before you arrive. At the charger, there are only a few steps.",
   ],
   sections: [
     {
@@ -22,22 +22,22 @@ export const FIRST_PUBLIC_CHARGE_POST: BlogPost = {
       blocks: [
         {
           kind: "text",
-          text: "Start with your car. Look in the owner’s manual or inside the charging flap to find out which connectors it takes. Most electric cars sold in India use Type 2 for AC charging and CCS2 for DC fast charging, but it’s worth checking yours.",
+          text: "First, find out which plug your car uses. Look in the owner’s manual or behind the charging flap. Most electric cars sold in India use Type 2 for slow (AC) charging and CCS2 for fast (DC) charging, but check yours to be sure.",
         },
-        { kind: "text", text: "Then check the station. You’re looking for five things:" },
+        { kind: "text", text: "Then check five things about the station:" },
         {
           kind: "list",
           items: [
-            "A connector that fits your car.",
-            "A charging speed that suits the time you have.",
-            "A port that’s available now, or a slot you can book.",
-            "Opening hours and access. Some chargers sit inside malls, hotels or offices that close at night.",
-            "The price per kWh, and whether parking costs extra.",
+            "It has a plug that fits your car.",
+            "It can charge your car in the time you have.",
+            "A charger is available now, or you can book a slot.",
+            "It will be open and you can get in. Some chargers are inside malls, hotels or offices that close at night.",
+            "You know the price per unit (kWh), and if you have to pay for parking.",
           ],
         },
         {
           kind: "text",
-          text: "In BatterCharge, you can add your EV to see chargers that match its plug, then compare prices and speeds. If you’d rather not leave it to chance, choose a connector and book a time before you set out.",
+          text: "In BatterCharge, you can add your EV to see chargers that fit it. Then compare prices and speeds. To be sure of your place, book a time before you leave.",
         },
       ],
     },
@@ -47,22 +47,22 @@ export const FIRST_PUBLIC_CHARGE_POST: BlogPost = {
       blocks: [
         {
           kind: "text",
-          text: "Park so the cable reaches your charging port without stretching. Cables on fast chargers are heavy and fairly short, so you may need to reverse in.",
+          text: "Park so that the cable reaches your car easily. Cables on fast chargers are heavy and quite short, so you may need to park in reverse.",
         },
         {
           kind: "list",
           ordered: true,
           items: [
-            "Switch the car off or put it in park.",
-            "Look over the cable and connector. If anything is cracked, burnt or loose, use a different charger.",
-            "Push the connector in firmly until it clicks.",
-            "Start the session by scanning the station’s QR code or following the steps on its screen.",
-            "Wait until the car or the charger confirms that charging has begun before you walk away.",
+            "Switch off the car or put it in park.",
+            "Look at the cable and plug. If anything is cracked, burnt or loose, use another charger.",
+            "Push the plug in firmly until it clicks.",
+            "Scan the QR code at the station, or follow the steps on its screen, to start charging.",
+            "Wait until the car or the charger shows that charging has started. Then you can walk away.",
           ],
         },
         {
           kind: "note",
-          text: "Give it a few moments. The car and the charger run safety checks with each other before any power flows, so a short pause after plugging in is normal.",
+          text: "Charging may take a few moments to start. This is normal. The car and the charger do safety checks first.",
         },
       ],
     },
@@ -72,11 +72,11 @@ export const FIRST_PUBLIC_CHARGE_POST: BlogPost = {
       blocks: [
         {
           kind: "text",
-          text: "A failed start usually has a simple cause. Unplug, wait a moment and push the connector in again, since a loose fit is easy to miss. Check that the car isn’t set to charge later on a timer. If there’s a second connector or another charger free, try that one.",
+          text: "The problem is often simple. Unplug, wait a moment and push the plug in again, because it may be loose. Check that your car isn’t set to charge at a later time. If another plug or charger is available, try that one.",
         },
         {
           kind: "text",
-          text: "Still stuck? Call the support number on the charger and give them the charger ID printed on the front. If you booked through BatterCharge and the charger goes offline before your slot, we’ll tell you, suggest the nearest available fast charger and refund the booking.",
+          text: "Still not working? Call the help number on the charger and tell them the charger ID printed on it. If you booked with BatterCharge and the charger goes offline before your slot, we will tell you, show you the nearest available fast charger and refund your booking.",
         },
       ],
     },
@@ -86,19 +86,19 @@ export const FIRST_PUBLIC_CHARGE_POST: BlogPost = {
       blocks: [
         {
           kind: "text",
-          text: "On a DC fast charger, you don’t usually need to wait for 100%. Charging slows down as the battery fills, and the last stretch can take a long time. Around 80% is a good point to move on unless you need the extra range to reach your next stop.",
+          text: "On a fast (DC) charger, you usually don’t need to wait for 100%. Charging gets slower as the battery fills, and the last part can take a long time. Around 80% is a good time to stop, unless you need more to reach your next stop.",
         },
         {
           kind: "text",
-          text: "Stop the session before you pull the connector out. The car holds the plug in place while it’s charging, so if it won’t budge, check that the session has ended and the car is unlocked. Put the cable back in its holder and move your car so the next driver can plug in.",
+          text: "Stop charging before you pull the plug out. The car locks the plug while it charges. If the plug won’t come out, check that charging has stopped and the car is unlocked. Then put the cable back in its holder and move your car, so the next driver can charge.",
         },
       ],
     },
   ],
   cta: {
     title: "Ready to try it?",
-    text: "Search your city or area to compare chargers nearby.",
-    button: "Find nearby chargers",
+    text: "Search your city or area to see chargers near you.",
+    button: "Find chargers near you",
     href: LANDING_ROUTES.findNearby,
   },
 };

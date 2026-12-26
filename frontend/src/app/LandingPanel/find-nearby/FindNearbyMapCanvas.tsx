@@ -74,7 +74,7 @@ export interface FindNearbyMapCanvasProps {
   onSelectStation: (station: ChargingStationItem) => void;
 }
 
-export function FindNearbyMapCanvas({
+export default function FindNearbyMapCanvas({
   padding,
   exploring,
   onReleaseFocus,

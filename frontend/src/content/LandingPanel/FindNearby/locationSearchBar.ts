@@ -1,6 +1,6 @@
 export const locationSearchBarContent = {
-  searchLabel: "Search by location",
-  placeholder: "Where to?",
-  locationLabel: "City, area or pincode",
+  searchLabel: "Search by place",
+  placeholder: "Enter a city or area",
+  locationLabel: "City, area or PIN code",
   searching: "Searching",
 } as const;

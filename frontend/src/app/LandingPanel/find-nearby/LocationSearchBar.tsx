@@ -10,7 +10,7 @@ interface LocationSearchBarProps {
   buttonLabel: string;
 }
 
-export function LocationSearchBar({
+export default function LocationSearchBar({
   onSearch,
   loading,
   error,
@@ -43,14 +43,14 @@ export function LocationSearchBar({
         />
         <button
           type="submit"
-          className="flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-search-action px-4 text-sm font-bold text-surface transition-colors hover:bg-search-hover sm:px-5"
+          className="flex h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-search-action px-4 text-copy font-bold text-surface transition-colors hover:bg-search-hover sm:px-5"
         >
           {loading && <Loader2 aria-label={locationSearchBarContent.searching} className="size-4 animate-spin" />}
           {buttonLabel}
         </button>
       </div>
       {error && (
-        <p role="alert" className="mt-2 w-fit rounded-detail bg-surface px-4 py-2 text-sm shadow-md">
+        <p role="alert" className="mt-2 w-fit rounded-detail bg-surface px-4 py-2 text-copy shadow-md">
           {error}
         </p>
       )}

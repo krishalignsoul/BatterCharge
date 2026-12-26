@@ -1,7 +1,9 @@
 "use client";
 
 import { useRef } from "react";
-import { TimelineContent } from "@/components/TimelineContent/TimelineContent";
+import { getCardClassName } from "@/components/Card/Card";
+import Container from "@/components/Container/Container";
+import TimelineContent from "@/components/TimelineContent/TimelineContent";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { BatteryCharging, Car, Check, MapPin, PlugZap, Zap } from "lucide-react";
 import { featureBentoGrid } from "@/content/LandingPanel/Features/featureBentoGrid";
@@ -40,7 +42,7 @@ function StationRadar({ running }: PreviewProps) {
 
 function BookingSlots({ running }: PreviewProps) {
   return (
-    <div className="grid w-full max-w-36 grid-cols-3 gap-1 text-[10px] font-medium tabular-nums sm:w-auto sm:max-w-none sm:gap-2 sm:text-sm">
+    <div className="grid w-full max-w-36 grid-cols-3 gap-1 text-[10px] font-medium tabular-nums sm:w-auto sm:max-w-none sm:gap-2 sm:text-copy">
       {featureBentoGrid.slots.map((time, i) => (
         <div key={time} className="relative rounded-xl border border-line py-2.5 text-center text-body sm:px-3">
           {time}
@@ -209,11 +211,11 @@ function FeaturePreview({ Preview }: { Preview: (typeof cards)[number]["Preview"
 
 export default function FeatureBentoGrid() {
   return (
-    <section aria-label={featureBentoGrid.heading} className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-24">
+    <Container as="section" gutter="lg" aria-label={featureBentoGrid.heading} className="py-16 lg:py-24">
       <TimelineContent
         as="h2"
         rootMargin="0px 0px -96px 0px"
-        className="mb-9 text-3xl font-bold tracking-tight motion-reduce:transition-none sm:text-4xl lg:text-5xl"
+        className="mb-9 text-h1 sm:max-lg:text-h2 font-bold tracking-tight motion-reduce:transition-none"
       >
         {featureBentoGrid.heading} <span className="text-brand-heading">{featureBentoGrid.highlight}</span>
       </TimelineContent>
@@ -224,14 +226,18 @@ export default function FeatureBentoGrid() {
             as="article"
             rootMargin="0px 0px -96px 0px"
             animationNum={index % 3}
-            className={`flex min-w-0 flex-col overflow-hidden rounded-panel border border-line p-3 shadow-panel motion-reduce:transition-none sm:p-5 lg:p-7 ${style}`}
+            className={getCardClassName({
+              variant: "outlined",
+              size: "sm",
+              className: `flex min-w-0 flex-col overflow-hidden motion-reduce:transition-none ${style}`,
+            })}
           >
             <FeaturePreview Preview={Preview} />
-            <h3 className="mt-2 text-base font-bold tracking-tight sm:mt-4 sm:text-xl lg:text-2xl">{title}</h3>
-            <p className="mt-1 text-xs leading-relaxed opacity-80 sm:text-sm lg:text-base">{text}</p>
+            <h3 className="mt-2 text-description sm:text-h5 lg:text-h4 font-bold tracking-tight sm:mt-4">{title}</h3>
+            <p className="mt-1 text-caption sm:text-copy lg:text-paragraph leading-relaxed opacity-80">{text}</p>
           </TimelineContent>
         ))}
       </div>
-    </section>
+    </Container>
   );
 }

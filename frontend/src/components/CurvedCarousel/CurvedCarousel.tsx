@@ -1,11 +1,12 @@
 "use client";
 
-import { Children, useCallback, useEffect, useId, useRef, useState, type ReactNode } from "react";
+import React, { Children, useCallback, useEffect, useId, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import { cn } from "@/lib/utils";
 
-interface CurvedCarouselProps {
+export interface CurvedCarouselProps {
   label: string;
-  children: ReactNode;
+  children: React.ReactNode;
   className?: string;
   /** Disable the default surface when children provide their own card. */
   wrapInCard?: boolean;
@@ -18,7 +19,13 @@ interface CurvedCarouselProps {
   emptyMessage?: string;
 }
 
-/** Each child fills one card. Set intervalMs to 0 for manual navigation. */
+const controlStyles =
+  "pointer-events-auto grid size-9 cursor-pointer place-items-center rounded-full border border-foreground/15 bg-surface text-foreground shadow-md hover:bg-lime-wash";
+
+/** Turns any position, even a negative one, into a slide index so the carousel can loop. */
+const wrapIndex = (position: number, count: number) => ((position % count) + count) % count;
+
+/** Shared looping carousel. Each child fills one card. Set intervalMs to 0 for manual navigation. */
 export function CurvedCarousel({
   label,
   children,
@@ -40,10 +47,12 @@ export function CurvedCarousel({
   const [focused, setFocused] = useState(false);
   const touchStart = useRef<number | null>(null);
   const [lastSelection, setLastSelection] = useState({ index: -1, count: 0 });
+
+  // Follow the selected item from outside, taking the shorter way round.
   if (lastSelection.index !== selectedIndex || lastSelection.count !== count) {
     setLastSelection({ index: selectedIndex, count });
     if (selectedIndex >= 0 && selectedIndex < count) {
-      const steps = ((selectedIndex - position) % count + count) % count;
+      const steps = wrapIndex(selectedIndex - position, count);
       setPosition(position + (steps > count / 2 ? steps - count : steps));
     }
   }
@@ -52,7 +61,7 @@ export function CurvedCarousel({
     if (count < 2) return;
     const next = position + direction;
     setPosition(next);
-    onIndexChange?.(((next % count) + count) % count);
+    onIndexChange?.(wrapIndex(next, count));
   }, [count, position, onIndexChange]);
 
   useEffect(() => {
@@ -82,13 +91,12 @@ export function CurvedCarousel({
   const radius = count >= 5 ? 2 : count >= 3 ? 1 : 0;
   // Keep every entering and leaving card mounted for a jump from either edge to centre.
   const bufferedRadius = count <= 1 ? 0 : radius + Math.max(1, radius);
-  const controls = "pointer-events-auto grid size-9 cursor-pointer place-items-center rounded-full border border-foreground/15 bg-surface text-foreground shadow-md hover:bg-lime-wash";
 
   return (
     <section
       aria-label={label}
       aria-roledescription="carousel"
-      className={`overflow-x-clip ${className ?? ""}`}
+      className={cn("overflow-x-clip", className)}
     >
       <div className="mb-2 flex items-center justify-center gap-2 empty:hidden">
         {onToggle && (
@@ -98,7 +106,7 @@ export function CurvedCarousel({
             aria-controls={listId}
             aria-label={`${collapsed ? "Show" : "Collapse"} ${label}`}
             onClick={onToggle}
-            className="pointer-events-auto flex min-h-8 cursor-pointer items-center rounded-full bg-surface px-4 text-sm font-semibold shadow-md"
+            className="pointer-events-auto flex min-h-8 cursor-pointer items-center rounded-full bg-surface px-4 text-copy font-semibold shadow-md"
           >
             {collapsed ? `${label} (${count})` : <span className="h-1.5 w-10 rounded-full bg-foreground/45" />}
           </button>
@@ -106,7 +114,7 @@ export function CurvedCarousel({
         {showPlaybackControl && !collapsed && intervalMs > 0 && count > 1 && (
           <button
             type="button"
-            className={`${controls} motion-reduce:hidden`}
+            className={cn(controlStyles, "motion-reduce:hidden")}
             aria-label={paused ? "Play slideshow" : "Pause slideshow"}
             onClick={() => setPaused(!paused)}
           >
@@ -116,7 +124,7 @@ export function CurvedCarousel({
       </div>
       <div id={listId} hidden={collapsed} className="relative">
         {!count ? (
-          <p className="mx-auto w-fit rounded-full bg-surface px-5 py-3 text-sm shadow-sm">{emptyMessage}</p>
+          <p className="mx-auto w-fit rounded-full bg-surface px-5 py-3 text-copy shadow-sm">{emptyMessage}</p>
         ) : (
           <ul
             className="bc-carousel-track"
@@ -134,12 +142,12 @@ export function CurvedCarousel({
             {Array.from({ length: bufferedRadius * 2 + 1 }, (_, i) => {
               const offset = i - bufferedRadius;
               const slot = position + offset;
-              const index = ((slot % count) + count) % count;
+              const index = wrapIndex(slot, count);
               const depth = Math.abs(offset);
               return (
                 <li
                   key={slot}
-                  className={wrapInCard ? "bc-card bc-carousel-card" : "bc-carousel-card"}
+                  className={cn(wrapInCard && "bc-card", "bc-carousel-card")}
                   style={{ "--offset": offset, "--depth": depth } as React.CSSProperties}
                   data-depth={depth}
                   inert={depth > radius}
@@ -153,10 +161,20 @@ export function CurvedCarousel({
         )}
         {count > 1 && (
           <>
-            <button type="button" aria-label="Previous slide" className={`${controls} absolute left-1 top-1/2 -translate-y-1/2`} onClick={() => move(-1)}>
+            <button
+              type="button"
+              aria-label="Previous slide"
+              className={cn(controlStyles, "absolute left-1 top-1/2 -translate-y-1/2")}
+              onClick={() => move(-1)}
+            >
               <ChevronLeft size={18} />
             </button>
-            <button type="button" aria-label="Next slide" className={`${controls} absolute right-1 top-1/2 -translate-y-1/2`} onClick={() => move(1)}>
+            <button
+              type="button"
+              aria-label="Next slide"
+              className={cn(controlStyles, "absolute right-1 top-1/2 -translate-y-1/2")}
+              onClick={() => move(1)}
+            >
               <ChevronRight size={18} />
             </button>
           </>
@@ -165,3 +183,5 @@ export function CurvedCarousel({
     </section>
   );
 }
+
+export default CurvedCarousel;

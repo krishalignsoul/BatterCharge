@@ -8,10 +8,10 @@ export const ABOUT_STORIES = [
     label: "Our vision",
     title: "Who we are",
     intro:
-      "We build tools for EV drivers and the people who run charging stations. Our work starts with a question every driver asks before a stop. Will I be able to charge when I get there?",
+      "We make an app for EV drivers and tools for people who run charging stations. Our work starts with a question every driver asks: will I be able to charge when I get there?",
     description:
-      "Drivers can check availability, connector types and prices before setting out. We also work with property owners, charging networks and fleet operators to bring chargers to the places people already visit.",
-    goal: "Our goal is to make charging as predictable on an unfamiliar highway as it is close to home.",
+      "Before they leave, drivers can check which chargers are available, which plug they have and what they cost. We also work with property owners, charging networks and companies with many EVs to put chargers in places people already visit.",
+    goal: "We want charging on a new highway to be as easy as charging near your home.",
   },
   {
     image: ASSETS.images.aboutChargingBreak,
@@ -20,10 +20,10 @@ export const ABOUT_STORIES = [
     label: "Our mission",
     title: "Why we do it",
     intro:
-      "A charging stop can be a chance to stretch your legs, grab a coffee or take in the view. It’s harder to enjoy that break when you’re wondering whether the next charger is within reach.",
+      "A charging stop is a good time to walk, have a coffee or enjoy the view. But it’s hard to relax when you don’t know if you can reach the next charger.",
     description:
-      "That’s why we help drivers plan each stop around their car’s range and the time they have. Before they leave, they can see how much charge they’ll need, what it will cost and when they can get back on the road.",
-    goal: "We want every driver to feel confident taking the scenic route.",
+      "So we help drivers plan each stop. We look at how far their car can go and how much time they have. Before they leave, they can see how much charge they need, what it will cost and when they can drive again.",
+    goal: "We want every driver to enjoy the long way without worry.",
   },
   {
     // https://unsplash.com/photos/2jRNVr0ac7s
@@ -32,22 +32,22 @@ export const ABOUT_STORIES = [
     label: "For drivers",
     title: "Your first charge",
     intro:
-      "Two chargers can sit side by side and only one might fit your car. That’s a frustrating thing to discover when you’ve already pulled into the bay.",
+      "Two chargers can stand next to each other, but only one may fit your car. Nobody wants to find that out after parking.",
     description:
-      "Add your EV to BatterCharge to find compatible chargers, check charging rates and book a slot that suits your schedule.",
-    goal: "Your first public charge should feel as easy as your fiftieth.",
+      "Add your EV to BatterCharge. You can then find chargers that fit it, check prices and book a time that works for you.",
+    goal: "Your first public charge should be as easy as your fiftieth.",
   },
   {
     // https://unsplash.com/photos/cG15wsS8fqU
     image: ASSETS.images.aboutPartners,
     imageAlt: "A row of public EV chargers beside marked parking bays",
-    label: "For station hosts",
+    label: "For station owners",
     title: "Where people park",
     intro:
-      "A hotel guest has all night to charge. Someone stopping for lunch might have just half an hour. The right charger for a site depends on how people spend their time there.",
+      "A hotel guest can charge all night. Someone who stops for lunch may have only half an hour. The right charger depends on how long people stay.",
     description:
-      "We work with property owners and charging networks to bring those stops onto the map. Drivers can check opening hours, access and charging speed before they turn into the car park.",
-    goal: "A good charging spot fits naturally into someone’s day.",
+      "We work with property owners and charging networks to put these places on the map. Drivers can check the opening hours, who can enter and the charging speed before they arrive.",
+    goal: "A good charging station is in a place where people already stop.",
   },
   {
     // https://unsplash.com/photos/-MoieDStIh4
@@ -56,9 +56,9 @@ export const ABOUT_STORIES = [
     label: "On the road",
     title: "Beyond the city",
     intro:
-      "On a familiar commute, you probably know where to plug in. On a weekend drive through the hills, it helps to know how much battery you’ll have left at the next stop.",
+      "On your daily drive, you know where to charge. On a weekend trip to the hills, it helps to know how much battery you will have at the next stop.",
     description:
-      "Our trip planner shows suggested stops along your route, with an estimated arrival charge and charging time for each one. You can compare nearby stations and choose where to take a break.",
-    goal: "We want more drivers to feel at home on unfamiliar roads.",
+      "Our trip planner suggests stops on your route. For each stop, it shows about how much battery you will have when you arrive and how long charging will take. You can compare stations and choose where to take a break.",
+    goal: "We want drivers to feel comfortable on new roads.",
   },
 ] as const;

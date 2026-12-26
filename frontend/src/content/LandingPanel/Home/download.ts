@@ -2,7 +2,7 @@ import { siteConfig } from "@/config/landingpanel/site.config";
 
 export const download = {
   titleLead: "Download",
-  description: "Find nearby chargers, compare prices and manage your charging sessions.",
+  description: "Find chargers near you, compare prices and manage your charging in one app.",
   open: "Open",
   search: "Search",
   stores: [

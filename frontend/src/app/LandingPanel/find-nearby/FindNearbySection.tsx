@@ -5,9 +5,9 @@ import { CITY_PRESETS, CURATED_STATIONS, FIND_NEARBY_DATA } from "@/content/Land
 import type { ChargingStationItem } from "@/lib/station.types";
 import { useMapPadding } from "@/hooks/LandingPanel/useMapPadding";
 import { lookupStations } from "@/lib/api/chargingStations";
-import { MapSearchSection } from "./MapSearchSection";
-import { FindNearbyMapCanvas } from "./FindNearbyMapCanvas";
-import { FindNearbyStationsList } from "./FindNearbyStationsList";
+import MapSearchSection from "./MapSearchSection";
+import FindNearbyMapCanvas from "./FindNearbyMapCanvas";
+import FindNearbyStationsList from "./FindNearbyStationsList";
 
 const GOOGLE_MAPS_KEY = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY?.trim() || "";
 
@@ -42,7 +42,7 @@ export default function FindNearbySection() {
 
     async function loadStations() {
       try {
-        const data = await lookupStations(search?.location ?? CITY_PRESETS[0].name, signal);
+        const data = await lookupStations(search?.location ?? CITY_PRESETS[0].name);
         if (signal.aborted) return;
         if (!data) {
           setError(FIND_NEARBY_DATA.locationError);

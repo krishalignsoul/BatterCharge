@@ -1,13 +1,14 @@
 import Image from "next/image";
+import Container from "@/components/Container/Container";
 import { ABOUT_HERO_DATA as data } from "@/content/LandingPanel/About/aboutHero";
 
-export function AboutHeroSection() {
+export default function AboutHeroSection() {
   return (
-    <section className="mx-auto max-w-7xl px-4 pt-14 pb-8 text-center sm:px-8 lg:pt-24 lg:pb-12">
-      <h1 className="text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
+    <Container as="section" className="pt-14 pb-8 text-center lg:pt-24 lg:pb-12">
+      <h1 className="text-hero font-bold tracking-tight">
         {data.titleLead} <span className="text-brand-heading">{data.titleAccent}</span>
       </h1>
-      <p className="mx-auto mt-5 max-w-xl leading-relaxed text-body sm:text-lg">
+      <p className="mx-auto mt-5 max-w-xl leading-relaxed text-body text-description">
         {data.subtitle}
       </p>
       <Image
@@ -19,6 +20,6 @@ export function AboutHeroSection() {
         sizes="(min-width: 1280px) 1216px, 100vw"
         preload
       />
-    </section>
+    </Container>
   );
 }

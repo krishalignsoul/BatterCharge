@@ -1,13 +1,14 @@
-import { AppPreview } from "@/components/AppPreview/AppPreview";
-import Link from "next/link";
+import AppPreview from "@/components/AppPreview/AppPreview";
+import Button from "@/components/Button/Button";
+import Container from "@/components/Container/Container";
 import { LANDING_ROUTES } from "@/constants/routes";
 import { ArrowRight } from "lucide-react";
 import { FEATURES_HERO_DATA as data } from "@/content/LandingPanel/Features/featuresHero";
 
-export function FeaturesHeroSection() {
+export default function FeaturesHeroSection() {
   return (
     <section className="relative isolate overflow-hidden border-b border-line">
-      <div className="mx-auto grid max-w-7xl items-center gap-10 px-5 py-12 sm:px-8 lg:grid-cols-[42%_1fr] lg:py-20">
+      <Container gutter="lg" className="grid items-center gap-10 py-12 lg:grid-cols-[42%_1fr] lg:py-20">
         <div className="relative flex items-center justify-center max-lg:order-last max-lg:h-80">
           <div aria-hidden="true" className="absolute aspect-square w-[min(85%,300px)] lg:w-[min(95%,410px)] rounded-full border border-brand/30 bg-brand/10 outline-1 outline-offset-[22px] outline-brand/15" />
           <div className="motion-safe:animate-[fadeUp_650ms_ease-out] max-lg:scale-[0.65]">
@@ -20,11 +21,11 @@ export function FeaturesHeroSection() {
             {data.reserve} <span className="text-brand-heading">{data.slot}</span><br />
             {data.track} <span className="text-brand-heading">{data.charge}</span>
           </h1>
-          <Link href={LANDING_ROUTES.findNearby} className="mt-8 inline-flex items-center gap-3 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background hover:bg-body">
+          <Button href={LANDING_ROUTES.findNearby} size="lg" className="mt-8">
             {data.button} <ArrowRight size={17} aria-hidden />
-          </Link>
+          </Button>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

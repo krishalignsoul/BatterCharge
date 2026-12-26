@@ -17,8 +17,8 @@ export const TEAM_MEMBERS = [
 ] as const;
 
 export const TEAM_GALLERY_DATA = {
-  titleLead: "Meet the minds behind the",
-  titleAccent: "magic",
-  subtitle: "Our team of passionate designers, engineers, and strategists are dedicated to building the best products in the world.",
-  caption: "Drag a badge to make it swing. Tap or click to flip it.",
+  titleLead: "Meet the people behind",
+  titleAccent: "BatterCharge",
+  subtitle: "Our designers, engineers and planners work together to make EV charging easy for everyone.",
+  caption: "Drag a card to swing it. Tap or click to turn it over.",
 } as const;

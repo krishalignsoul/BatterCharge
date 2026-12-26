@@ -11,7 +11,7 @@ export interface StationCardProps {
   onSelectStation: (station: ChargingStationItem | null) => void;
 }
 
-export function StationCard({ station, selected, onSelectStation }: StationCardProps) {
+export default function StationCard({ station, selected, onSelectStation }: StationCardProps) {
   return (
     <article className="bc-card bc-station-content">
       <button
@@ -69,7 +69,7 @@ export function StationCard({ station, selected, onSelectStation }: StationCardP
           <span className="truncate" title={station.address}>{station.address}</span>
         )}
         {station.rating != null && (
-          <span className="flex shrink-0 items-center gap-1 text-xs font-semibold">
+          <span className="flex shrink-0 items-center gap-1 text-caption font-semibold">
             <Star size={11} className="fill-rating text-rating" aria-label={stationCardContent.rating} />
             {station.rating}
           </span>

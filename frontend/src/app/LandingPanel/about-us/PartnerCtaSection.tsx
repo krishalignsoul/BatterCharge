@@ -1,17 +1,18 @@
-import Link from "next/link";
+import Button from "@/components/Button/Button";
+import Container from "@/components/Container/Container";
 import { LANDING_ROUTES } from "@/constants/routes";
 import { ArrowUpRight } from "lucide-react";
 import { PARTNER_CTA_DATA as data } from "@/content/LandingPanel/About/partnerCta";
 
-export function PartnerCtaSection() {
+export default function PartnerCtaSection() {
   return (
-    <section className="mx-auto max-w-5xl px-5 py-16 text-center lg:py-28">
-      <h2 className="text-4xl font-bold tracking-tight sm:text-6xl">
+    <Container as="section" size="md" gutter="lg" className="py-16 text-center lg:py-28">
+      <h2 className="text-title sm:max-lg:text-hero font-bold tracking-tight">
         {data.titleLead} <br /> {data.titleConnector} <span className="text-brand-heading">{data.titleAccent}</span>
       </h2>
-      <Link href={LANDING_ROUTES.partner} className="mt-8 inline-flex items-center gap-3 rounded-full bg-foreground px-6 py-3.5 text-sm font-semibold text-background hover:bg-body">
+      <Button href={LANDING_ROUTES.partner} size="lg" className="mt-8">
         {data.button} <ArrowUpRight size={18} aria-hidden />
-      </Link>
-    </section>
+      </Button>
+    </Container>
   );
 }

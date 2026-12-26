@@ -13,6 +13,8 @@ export const ASSETS = {
     batterchargeLogo: "/LandingPanel/images/logo icon 1.png",
     batterchargeWordmark: "/LandingPanel/images/battercharge-wordmark.png",
     footerWordmark: "/LandingPanel/images/battercharge-wordmark-3.png",
+    footerRoad: "/LandingPanel/images/footer-road-fade.webp",
+    footerCar: "/LandingPanel/images/footer-car.webp",
     cableSegment: "/LandingPanel/images/cable-segment.png",
     dockedGun: "/LandingPanel/images/docked-gun.png",
     dockedGunFront: "/LandingPanel/images/docked-gun-front.png",

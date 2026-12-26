@@ -2,20 +2,20 @@ import type { AppFeatureChip, StatItem } from "@/lib/landing.types";
 
 // Supporting copy for the home page facts and download sections.
 export const IMPACT_DATA = {
-  headline: "Faster charging for every EV driver",
+  headline: "Easy charging for every EV driver",
   subtitle:
-    "One unified EV charging platform built to eliminate app clutter, dead chargers, and highway range anxiety across India.",
+    "One app for EV charging across India. No need for many apps, and less worry about broken chargers or running out of battery on the highway.",
   stats: [
-    { value: "5,000+", label: "Charging Stations" },
-    { value: "100+", label: "Cities Covered" },
-    { value: "1M+", label: "kWh Delivered" },
+    { value: "5,000+", label: "Charging stations" },
+    { value: "100+", label: "Cities" },
+    { value: "1M+", label: "Units (kWh) of charging" },
   ] satisfies StatItem[],
 } as const;
 
 export const APP_FEATURES_DATA = {
-  title: "What's waiting for you on BatterCharge?",
+  title: "What can you do with BatterCharge?",
   subtitle:
-    "Every tool EV drivers need for daily commutes and intercity highway trips — built into one clean app.",
+    "Everything you need for daily trips and long highway drives, in one simple app.",
   leftFeatures: [
     { label: "Fast Chargers", icon: "zap" },
     { label: "Slot Booking", icon: "calendar" },
@@ -32,17 +32,17 @@ export const APP_FEATURES_DATA = {
 
 export const PASS_BANNER_DATA = {
   badge: "BATTERCHARGE PASS",
-  title: "Zero convenience fees & flat discounts on every kWh",
+  title: "No convenience fees and a discount on every unit (kWh)",
   description:
-    "Unlock priority slot reservations, member-only per-kWh rates, and unified fleet billing across 5,000+ partner stations.",
-  primaryCta: "Explore Pass",
+    "Get early access to slots, lower prices for members and one bill for all your company’s EVs at 5,000+ partner stations.",
+  primaryCta: "See the Pass",
   secondaryCta: "Partner With Us",
 } as const;
 
 export const DOWNLOAD_CTA_DATA = {
-  title: "Ready to power up your drive?",
+  title: "Ready to charge?",
   subtitle:
-    "Download BatterCharge on iOS or Android and start charging across India with one app and one wallet.",
-  qrTitle: "Scan to Download",
-  qrSubtitle: "Point your phone camera to install BatterCharge.",
+    "Download BatterCharge on your iPhone or Android phone. Charge across India with one app and one wallet.",
+  qrTitle: "Scan to download",
+  qrSubtitle: "Point your phone camera at the code to get the app.",
 } as const;

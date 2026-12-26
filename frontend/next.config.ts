@@ -1,7 +1,6 @@
 import type { NextConfig } from "next";
 import { ASSETS } from "./src/constants/assets";
 import { LANDING_ROUTES } from "./src/constants/routes";
-import { API_ENDPOINTS } from "./src/lib/api/endpoints";
 
 const landingPage = "/:page(home|features|find-nearby|contact-us|about-us|partner-with-us|blog)";
 
@@ -14,7 +13,6 @@ const nextConfig: NextConfig = {
   // Keep existing bookmarks and cached pages working after the asset move.
   async rewrites() {
     return [
-      { source: API_ENDPOINTS.chargers, destination: "/LandingPanel/find-nearby/chargers" },
       { source: landingPage, destination: "/LandingPanel/:page" },
       { source: "/blog/:slug", destination: `${LANDING_ROUTES.blog}/:slug` },
       { source: "/images/battercharge-footer-wordmark.jpg", destination: ASSETS.images.batterchargeWordmark },

@@ -1,9 +1,10 @@
 import type { FooterColumn } from "@/lib/landing.types";
+import { siteConfig } from "@/config/landingpanel/site.config";
 import { LANDING_ROUTES } from "@/constants/routes";
 
 export const FOOTER_DATA = {
-  ctaHeading: "Ready to replace 6 charging apps with one?",
-  ctaSubtext: "Join the BatterCharge early access list for drivers and fleets.",
+  ctaHeading: "Use one charging app instead of 6.",
+  ctaSubtext: "Join our early access list. It is open to drivers and to businesses with many EVs.",
   inputPlaceholder: "Enter your email",
   ctaButton: "Get Early Access",
   columns: [
@@ -27,7 +28,7 @@ export const FOOTER_DATA = {
     {
       title: "SUPPORT",
       links: [
-        { label: "Help Center", href: LANDING_ROUTES.faq },
+        { label: "Help", href: LANDING_ROUTES.faq },
         { label: "Contact Us", href: LANDING_ROUTES.contact },
         { label: "Privacy Policy", href: LANDING_ROUTES.cta },
         { label: "Terms of Service", href: LANDING_ROUTES.cta },
@@ -38,10 +39,10 @@ export const FOOTER_DATA = {
 
 export const footerContent = {
   socials: [
-    { label: "in", name: "LinkedIn", href: process.env.NEXT_PUBLIC_LINKEDIN_URL?.trim() },
-    { label: "X", name: "X", href: process.env.NEXT_PUBLIC_X_URL?.trim() },
-    { label: "IG", name: "Instagram", href: process.env.NEXT_PUBLIC_INSTAGRAM_URL?.trim() },
+    { label: "in", name: "LinkedIn", href: siteConfig.socials.linkedin },
+    { label: "X", name: "X", href: siteConfig.socials.x },
+    { label: "IG", name: "Instagram", href: siteConfig.socials.instagram },
   ],
   privacy: "Privacy Policy",
-  terms: "Terms & Conditions",
+  terms: "Terms of Service",
 } as const;

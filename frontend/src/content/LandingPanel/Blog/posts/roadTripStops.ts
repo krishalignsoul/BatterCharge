@@ -6,110 +6,110 @@ export const ROAD_TRIP_STOPS_POST: BlogPost = {
   slug: "planning-charging-stops-for-a-road-trip",
   category: "On the road",
   title: "How to plan charging stops for a long drive",
-  summary: "Work out your real range, choose stops you’ll enjoy and always have a second option.",
+  summary: "Know how far your car can really go, choose good stops and always have a second choice.",
   date: "2026-11-28",
   image: ASSETS.images.aboutRoad,
   imageAlt: "A winding road through green mountain ridges",
   intro: [
-    "On a familiar commute, you probably know where to plug in. A weekend drive through the hills is different. The distances are longer, the chargers are further apart and the weather has its own plans.",
-    "Ten minutes of planning before you leave takes most of the worry out of it.",
+    "On your daily drive, you know where to charge. A weekend trip to the hills is different. You drive further, there are fewer chargers and the weather can change.",
+    "Plan for ten minutes before you leave, and you will worry much less.",
   ],
   sections: [
     {
       id: "use-your-real-range",
-      title: "Use your real range",
+      title: "Know your real range",
       blocks: [
         {
           kind: "text",
-          text: "The range in the brochure comes from a standard test. Your own number will usually be lower on a highway. Look at the average consumption on your car’s display after a few longer drives and plan with that.",
+          text: "Range means how far your car can go on one charge. The number in the brochure comes from a test. On a highway, your car will usually go less far. After a few long drives, look at the average energy use on your car’s screen and plan with that.",
         },
-        { kind: "text", text: "Some things will eat into it:" },
+        { kind: "text", text: "These things make your range shorter:" },
         {
           kind: "list",
           items: [
-            "High speeds, because air resistance rises quickly as you go faster.",
-            "Long climbs. You’ll get some energy back on the way down through regenerative braking, but not all of it.",
-            "Heavy use of the air conditioner or heater.",
-            "A full car, a roof box or tyres that are low on air.",
+            "Driving fast. The car uses much more energy to push through the air.",
+            "Driving up long hills. The car gets some energy back when you brake on the way down, but not all of it.",
+            "Using the AC or heater a lot.",
+            "A full car, luggage on the roof or tyres with low air.",
           ],
         },
       ],
     },
     {
       id: "work-in-legs",
-      title: "Break the trip into legs",
+      title: "Split the trip into parts",
       blocks: [
         {
           kind: "text",
-          text: "Think of the drive as a series of shorter trips between chargers. For each leg, aim to arrive with a comfortable reserve. We’d suggest at least 15 to 20%, and more in the hills or where stations are far apart.",
+          text: "Think of your drive as a few short trips between chargers. Always arrive with some battery left. We suggest at least 15 to 20%, and more in the hills or where stations are far from each other.",
         },
         {
           kind: "text",
-          text: "Two shorter stops often beat one long one. DC charging is quickest when the battery is fairly low and slows down as it fills, so stopping at around 80% can save time overall.",
+          text: "Two short stops are often better than one long stop. Fast (DC) charging is quickest when the battery is low, and gets slower as it fills. So stopping at around 80% can save you time.",
         },
         {
           kind: "note",
-          text: "Start with a full battery if you can. An overnight charge at home or at your hotel saves you the first stop.",
+          text: "Start with a full battery if you can. If you charge at night at home or at your hotel, you may need one stop less.",
         },
       ],
     },
     {
       id: "choose-good-stops",
-      title: "Choose stops you’ll enjoy",
+      title: "Choose good stops",
       blocks: [
         {
           kind: "text",
-          text: "You’ll be there for a while, so pick somewhere with food, clean toilets and shade. Line up a charging stop with lunch and you may hardly notice it.",
+          text: "You will be there for some time, so choose a place with food, clean toilets and shade. If you charge while you eat lunch, you won’t feel like you are waiting.",
         },
-        { kind: "text", text: "Check a few details for every station on your list:" },
+        { kind: "text", text: "Check these things for every station:" },
         {
           kind: "list",
           items: [
-            "It has your connector and enough power for a quick stop.",
-            "It has more than one charging point, in case one is busy or down.",
-            "It’s open when you expect to arrive.",
-            "It’s on your side of the highway, or easy to reach from it.",
+            "It has the right plug for your car and can charge fast.",
+            "It has more than one charger, in case one is busy or not working.",
+            "It is open when you will arrive.",
+            "It is on your side of the highway, or easy to reach.",
           ],
         },
         {
           kind: "text",
-          text: "The BatterCharge trip planner suggests stops along your route and shows an estimated arrival charge and charging time for each one. You can compare nearby stations and swap a stop for one you like better.",
+          text: "The BatterCharge trip planner suggests stops on your route. It shows about how much battery you will have at each stop and how long charging will take. You can compare stations and change a stop if you like another one more.",
         },
       ],
     },
     {
       id: "have-a-backup",
-      title: "Always have a backup",
+      title: "Always have a second choice",
       blocks: [
         {
           kind: "text",
-          text: "Even a good station can have a bad day. For each stop, note a second charger that you could reach with the charge you’ll have left. Check that the first one is still working before you drive past the alternative.",
+          text: "Even a good station can stop working. For each stop, find a second charger that you can reach with the battery you have left. Before you drive past the second one, check that the first one is still working.",
         },
         {
           kind: "text",
-          text: "Book a slot where you can, particularly on long weekends and festival holidays when highways are busy. Save the route on your phone too, because the signal can drop between towns.",
+          text: "Book a slot if you can, mainly on long weekends and festival holidays when highways are busy. Save the route on your phone too, because you may lose signal between towns.",
         },
       ],
     },
     {
       id: "if-you-run-low",
-      title: "If you’re running low",
+      title: "If your battery is low",
       blocks: [
         {
           kind: "text",
-          text: "Slow down gently and turn off anything you don’t need. A lower, steady speed makes the biggest difference. Head for the nearest compatible charger instead of the one you planned on, even if it’s slower. A short top-up at an AC charger can be enough to reach a faster one.",
+          text: "Slow down gently and turn off anything you don’t need. Driving at a lower, steady speed helps the most. Go to the nearest charger that fits your car, even if it is slower than the one you planned. A short charge there can be enough to reach a faster charger.",
         },
         {
           kind: "text",
-          text: "Keep your roadside assistance number handy as well. You probably won’t need it, but it’s good to know it’s there.",
+          text: "Keep your roadside help number with you too. You probably won’t need it, but it is good to have.",
         },
       ],
     },
   ],
   cta: {
-    title: "Plan your next drive",
-    text: "See how BatterCharge helps you find stops, reserve a slot and track your costs.",
-    button: "Explore features",
+    title: "Plan your next trip",
+    text: "See how BatterCharge helps you find stops, book a slot and check your costs.",
+    button: "See all features",
     href: LANDING_ROUTES.features,
   },
 };

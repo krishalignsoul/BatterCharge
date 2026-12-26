@@ -3,32 +3,32 @@ import { CalendarCheck, Lightbulb, MapPin, Route, Users } from "lucide-react";
 export const JOURNEY_DATA = {
   titleLead: "Our",
   titleAccent: "journey",
-  subtitle: "How a question about finding a charger grew into BatterCharge.",
+  subtitle: "How one simple question became BatterCharge.",
   milestones: [
     {
       icon: Lightbulb,
-      title: "Our start in 2024",
-      description: "We started BatterCharge to answer a question EV drivers ask before setting out. Will the right charger be available when I get there?",
+      title: "We started in 2024",
+      description: "EV drivers ask one question before every trip: will the right charger be available when I get there? We started BatterCharge to answer it.",
     },
     {
       icon: Users,
       title: "Our team grew",
-      description: "Our designers and developers worked together to bring station search, trip planning and booking into one app.",
+      description: "Our designers and developers worked together to put station search, trip planning and booking in one app.",
     },
     {
       icon: MapPin,
       title: "One map for drivers",
-      description: "We brought stations from different networks onto one map so drivers could compare nearby options without switching apps.",
+      description: "We put stations from different networks on one map. Now drivers can compare them without opening many apps.",
     },
     {
       icon: CalendarCheck,
-      title: "A spot reserved",
-      description: "We introduced slot booking so drivers could choose a connector and reserve a time before leaving home.",
+      title: "Booking a slot",
+      description: "We added slot booking, so drivers can choose a charger and book a time before they leave home.",
     },
     {
       icon: Route,
       title: "BatterCharge today",
-      description: "Today, we work with charging networks and station hosts to help drivers find a place to plug in, from the daily commute to a weekend away.",
+      description: "Today, we work with charging networks and station owners. Together we help drivers find a place to charge, on daily trips and on holidays.",
     },
   ],
 } as const;

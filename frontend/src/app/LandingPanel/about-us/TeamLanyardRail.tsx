@@ -337,7 +337,7 @@ const BadgeFaces = React.memo(function BadgeFaces({ item, tone }: { item: Lanyar
   );
 });
 
-export function TeamLanyardRail({
+export default function TeamLanyardRail({
   items,
   eyebrow,
   heading,
@@ -1071,5 +1071,3 @@ export function TeamLanyardRail({
     </section>
   );
 }
-
-export default TeamLanyardRail;

@@ -1,4 +1,5 @@
 import { Lightbulb } from "lucide-react";
+import Container from "@/components/Container/Container";
 import { BLOG_ARTICLE_DATA as data } from "@/content/LandingPanel/Blog/blogArticle";
 import type { BlogBlock, BlogPost } from "@/lib/blog.types";
 
@@ -18,7 +19,7 @@ function ArticleBlock({ block }: { block: BlogBlock }) {
     }
     case "note":
       return (
-        <p className="flex gap-4 rounded-detail bg-mint p-5 text-base text-foreground sm:p-6">
+        <p className="flex gap-4 rounded-detail bg-mint p-5 text-description text-foreground sm:text-paragraph sm:p-6">
           <Lightbulb size={22} aria-hidden className="mt-0.5 shrink-0 text-brand-ink" />
           <span>{block.text}</span>
         </p>
@@ -31,7 +32,7 @@ function ArticleBlock({ block }: { block: BlogBlock }) {
           tabIndex={0}
           className="overflow-x-auto rounded-detail border border-line bg-surface shadow-panel"
         >
-          <table className="w-full border-collapse text-left text-sm sm:text-base">
+          <table className="w-full border-collapse text-left text-paragraph">
             <caption className="sr-only">{block.caption}</caption>
             <thead className="bg-foreground text-background">
               <tr>
@@ -68,11 +69,11 @@ function ArticleBlock({ block }: { block: BlogBlock }) {
   }
 }
 
-export function ArticleBodySection({ intro, sections }: Pick<BlogPost, "intro" | "sections">) {
+export default function ArticleBodySection({ intro, sections }: Pick<BlogPost, "intro" | "sections">) {
   return (
-    <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-8 sm:py-16 lg:grid-cols-[16rem_minmax(0,44rem)] lg:gap-16 lg:py-20 xl:gap-24">
+    <Container className="grid gap-10 py-12 sm:py-16 lg:grid-cols-[16rem_minmax(0,44rem)] lg:gap-16 lg:py-20 xl:gap-24">
       <nav aria-labelledby="contents-title" className="hidden lg:sticky lg:top-28 lg:block lg:self-start">
-        <p id="contents-title" className="text-xs font-bold tracking-[0.18em] text-brand-ink uppercase">
+        <p id="contents-title" className="text-caption font-bold tracking-[0.18em] text-brand-ink uppercase">
           {data.contents}
         </p>
         <ol className="mt-4 border-l border-line">
@@ -80,7 +81,7 @@ export function ArticleBodySection({ intro, sections }: Pick<BlogPost, "intro" |
             <li key={id}>
               <a
                 href={`#${id}`}
-                className="-ml-px block border-l-2 border-transparent py-2 pl-4 text-sm font-medium text-body transition-colors hover:border-brand hover:text-brand-ink"
+                className="-ml-px block border-l-2 border-transparent py-2 pl-4 text-copy font-medium text-body transition-colors hover:border-brand hover:text-brand-ink"
               >
                 {title}
               </a>
@@ -88,15 +89,15 @@ export function ArticleBodySection({ intro, sections }: Pick<BlogPost, "intro" |
           ))}
         </ol>
       </nav>
-      <div className="mx-auto w-full min-w-0 max-w-[44rem] leading-relaxed text-body sm:text-lg sm:leading-relaxed">
-        <div className="space-y-5 text-lg leading-relaxed text-foreground sm:text-xl sm:leading-relaxed">
+      <div className="mx-auto w-full min-w-0 max-w-[44rem] leading-relaxed text-body text-description sm:leading-relaxed">
+        <div className="space-y-5 text-h6 sm:text-h5 leading-relaxed text-foreground sm:leading-relaxed">
           {intro.map((text) => (
             <p key={text}>{text}</p>
           ))}
         </div>
         {sections.map(({ id, title, blocks }) => (
           <section key={id} aria-labelledby={id} className="mt-12 lg:mt-14">
-            <h2 id={id} className="scroll-mt-24 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            <h2 id={id} className="scroll-mt-24 text-h3 font-bold tracking-tight text-foreground">
               {title}
             </h2>
             <div className="mt-5 space-y-5">
@@ -107,6 +108,6 @@ export function ArticleBodySection({ intro, sections }: Pick<BlogPost, "intro" |
           </section>
         ))}
       </div>
-    </div>
+    </Container>
   );
 }

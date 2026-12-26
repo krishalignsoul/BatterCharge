@@ -4,29 +4,29 @@ import { LANDING_ROUTES } from "@/constants/routes";
 
 export const OPENING_A_STATION_POST: BlogPost = {
   slug: "before-you-open-a-charging-station",
-  category: "For station hosts",
+  category: "For station owners",
   title: "Before you open a charging station",
-  summary: "Site, power, permissions, pricing and upkeep. The questions to answer before you spend on equipment.",
+  summary: "Place, power, permissions, costs and repairs. Check these things before you buy a charger.",
   date: "2026-11-20",
   image: ASSETS.images.aboutEngineers,
   imageAlt: "Two engineers reviewing a tablet beside an EV charger",
   imagePosition: "object-[center_25%]",
   intro: [
-    "A charging station looks simple from the driver’s seat. Behind it are a power connection, a payment system, a maintenance plan and someone who answers the phone when a cable won’t release.",
-    "Getting those pieces in order before you buy a charger will save you money and time later.",
+    "For a driver, a charging station looks simple. But the owner needs a power connection, a payment system, a plan for repairs and someone to answer the phone when a driver needs help.",
+    "Plan these things before you buy a charger. It will save you time and money later.",
   ],
   sections: [
     {
       id: "is-the-site-right",
-      title: "Is the site right?",
+      title: "Is it a good place?",
       blocks: [
         {
           kind: "text",
-          text: "Good charging sites are easy to reach, safe at night and close to something people want to do. Look at the traffic that passes, the EVs you already see nearby and the other chargers in the area. A station that’s often full may be a sign of demand. Three quiet ones may be a warning.",
+          text: "A good place is easy to reach, safe at night and near shops, food or other things people need. Look at how many cars pass, how many EVs you see and which chargers are already there. If a station nearby is often full, more people may need chargers. If three stations are empty, be careful.",
         },
         {
           kind: "text",
-          text: "If you don’t own the land, settle the agreement early. Make sure it covers how long you can stay, who pays for electrical work and what happens to the equipment if you leave.",
+          text: "If you don’t own the land, make a written agreement early. It should say how long you can stay, who pays for the electrical work and what happens to the chargers if you leave.",
         },
       ],
     },
@@ -36,21 +36,21 @@ export const OPENING_A_STATION_POST: BlogPost = {
       blocks: [
         {
           kind: "text",
-          text: "In India, you don’t need an electricity distribution licence to run a public charging station, because the government treats charging as a service. You still have to meet the technical, safety and performance standards that apply, along with any local rules.",
+          text: "In India, you don’t need an electricity distribution licence to run a public charging station, because the government sees charging as a service. But you must still follow the technical, safety and performance rules, and any local rules.",
         },
-        { kind: "text", text: "Speak to these people before you order anything:" },
+        { kind: "text", text: "Talk to these people before you buy anything:" },
         {
           kind: "list",
           items: [
-            "Your electricity distribution company, about a new connection, the available load, the timeline and the EV tariff in your state.",
-            "A licensed electrical contractor, about cabling, earthing and protection.",
-            "Your local authority, about building and fire safety approvals.",
-            "Your insurer, about cover for the equipment and the public.",
+            "Your electricity company. Ask about a new connection, how much power you can get, how long it takes and the EV rate in your state.",
+            "A licensed electrical contractor. Ask about cables, earthing and safety.",
+            "Your local authority. Ask about building and fire safety permissions.",
+            "Your insurance company. Ask about cover for your chargers and for the people who use them.",
           ],
         },
         {
           kind: "note",
-          text: "Rules and tariffs change, and they differ between states. Check the current Ministry of Power guidelines and ask your distribution company before you commit to a budget.",
+          text: "Rules and electricity rates can change, and each state is different. Before you fix your budget, read the latest Ministry of Power guidelines and ask your electricity company.",
         },
       ],
     },
@@ -60,22 +60,22 @@ export const OPENING_A_STATION_POST: BlogPost = {
       blocks: [
         {
           kind: "text",
-          text: "The charger is only one line in the budget. Depending on the site, the power connection and civil work can be a large part of the total. List your one-time and monthly costs separately.",
+          text: "The charger is only one of your costs. The power connection and building work can also cost a lot. Make two lists: costs you pay once, and costs you pay every month.",
         },
         {
           kind: "table",
           caption: "Costs to plan for",
-          columns: ["One-time", "Every month"],
+          columns: ["Pay once", "Pay every month"],
           rows: [
-            ["Chargers and installation", "Electricity, including any fixed charges"],
-            ["Power connection and cabling", "Rent or revenue share"],
-            ["Civil work, canopy and signs", "Software and connectivity"],
-            ["Approvals and inspections", "Maintenance, cleaning and support"],
+            ["Chargers and fitting them", "Electricity, with any fixed charges"],
+            ["Power connection and cables", "Rent, or a share of your income"],
+            ["Building work, roof and signs", "Software and internet"],
+            ["Permissions and safety checks", "Repairs, cleaning and customer help"],
           ],
         },
         {
           kind: "text",
-          text: "Your income depends mostly on how many units you sell, so test your plan against a slow month as well as a good one. Usage often takes time to build.",
+          text: "Your income depends mostly on how many units you sell. Check that your plan works in a slow month too, not only in a good one. It often takes time to get regular customers.",
         },
       ],
     },
@@ -85,11 +85,11 @@ export const OPENING_A_STATION_POST: BlogPost = {
       blocks: [
         {
           kind: "text",
-          text: "Drivers remember the charger that didn’t work. Decide who will check the station, how quickly a fault gets fixed and who answers when a driver calls for help.",
+          text: "Drivers remember a charger that didn’t work. Decide who will check the station, how fast problems will be fixed and who will answer when a driver calls.",
         },
         {
           kind: "text",
-          text: "Software does much of the daily work. It lets you see whether each charger is online, set prices and keep track of sessions and payments. Ask whether your equipment supports OCPP, an open standard that lets chargers and management software from different companies work together. It keeps your options open if you want to change either one later.",
+          text: "Software does much of the daily work. It shows if each charger is online, and lets you set prices and check payments. Ask the seller if the charger supports OCPP. This is a common standard that lets chargers and software from different companies work together. It makes it easier to change your charger or software later.",
         },
       ],
     },
@@ -99,18 +99,18 @@ export const OPENING_A_STATION_POST: BlogPost = {
       blocks: [
         {
           kind: "text",
-          text: "A new station needs to be on the map from the first day. List the exact location, connectors, charging speed, price and opening hours, and keep them up to date. An honest listing brings people back.",
+          text: "Put your station on the map from the first day. Show the exact place, plugs, charging speed, price and opening hours. Keep these details correct, and drivers will trust you and come back.",
         },
         {
           kind: "text",
-          text: "BatterCharge works with property owners, charging networks and fleet operators to bring stations onto one map. We can also talk through the software and hardware you’ll need to run your own charging business.",
+          text: "BatterCharge works with property owners, charging networks and companies with many EVs to put stations on one map. We can also help you understand the software and hardware you need for your own charging business.",
         },
       ],
     },
   ],
   cta: {
-    title: "Planning a station?",
-    text: "Tell us about your location and what you’d like to build.",
+    title: "Want to open a station?",
+    text: "Tell us about your place and what you want to build.",
     button: "Partner with us",
     href: LANDING_ROUTES.partner,
   },
