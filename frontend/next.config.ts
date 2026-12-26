@@ -3,7 +3,7 @@ import { ASSETS } from "./src/constants/assets";
 import { LANDING_ROUTES } from "./src/constants/routes";
 import { API_ENDPOINTS } from "./src/lib/api/endpoints";
 
-const landingPage = "/:page(home|features|find-nearby|contact-us|about-us|partner-with-us)";
+const landingPage = "/:page(home|features|find-nearby|contact-us|about-us|partner-with-us|blog)";
 
 const nextConfig: NextConfig = {
   async redirects() {
@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
     return [
       { source: API_ENDPOINTS.chargers, destination: "/LandingPanel/find-nearby/chargers" },
       { source: landingPage, destination: "/LandingPanel/:page" },
+      { source: "/blog/:slug", destination: `${LANDING_ROUTES.blog}/:slug` },
       { source: "/images/battercharge-footer-wordmark.jpg", destination: ASSETS.images.batterchargeWordmark },
       { source: "/common/battercharge-wordmark.png", destination: ASSETS.images.batterchargeWordmark },
       { source: "/images/:path*", destination: "/LandingPanel/images/:path*" },

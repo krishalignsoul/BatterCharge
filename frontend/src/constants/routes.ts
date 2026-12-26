@@ -9,6 +9,7 @@ export const LANDING_ROUTES = {
   contact: "/LandingPanel/contact-us",
   about: "/LandingPanel/about-us",
   features: "/LandingPanel/features",
+  blog: "/LandingPanel/blog",
   reviews: "/#reviews",
   download: "/#download",
 } as const;

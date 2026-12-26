@@ -19,6 +19,7 @@ export const FOOTER_DATA = {
       title: "COMPANY",
       links: [
         { label: "About", href: LANDING_ROUTES.about },
+        { label: "Blog", href: LANDING_ROUTES.blog },
         { label: "BatterCharge Pass", href: LANDING_ROUTES.pass },
         { label: "Download App", href: LANDING_ROUTES.download },
       ],
