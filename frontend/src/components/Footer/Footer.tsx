@@ -79,6 +79,7 @@ export function Footer({
     <footer
       className={cn(
         "relative z-10 overflow-hidden border-t border-line bg-transparent pt-16 text-foreground",
+        scene && "bc-drive-footer lg:flex lg:flex-col",
         className
       )}
       {...props}
@@ -163,7 +164,7 @@ export function Footer({
         </div>
       </Container>
 
-      <div className="p-4 sm:p-8 lg:p-12">
+      <div className="bc-drive-wordmark p-4 sm:p-8 lg:p-12">
         <svg
           aria-hidden="true"
           viewBox="314 46 1510 204"

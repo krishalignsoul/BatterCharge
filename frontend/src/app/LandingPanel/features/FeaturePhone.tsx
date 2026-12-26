@@ -1,8 +1,8 @@
+import Phone from "@/components/Phone/Phone";
 import { featurePhoneContent } from "@/content/LandingPanel/Features/featurePhone";
 import {
   ArrowLeft,
   ArrowUpRight,
-  BatteryFull,
   Bell,
   Car,
   ChartNoAxesColumn,
@@ -15,10 +15,7 @@ import {
   PlugZap,
   Route,
   Search,
-  Signal,
   SlidersHorizontal,
-  UserRound,
-  Wifi,
   X,
   Zap,
 } from "lucide-react";
@@ -219,7 +216,7 @@ function Filters() {
             </div>
           </div>
         </div>
-        <Actions left="Clear all" right="Apply Now" />
+        <Actions left={featurePhoneContent.clearFilters} right={featurePhoneContent.applyFilters} />
       </div>
     </div>
   );
@@ -365,7 +362,7 @@ function Details() {
           <Connector key={index} index={index} />
         ))}
       </div>
-      <Actions left="CCS2 · 30 kW" right={featurePhoneContent.bookingTitle} />
+      <Actions left={featurePhoneContent.selectedCharger} right={featurePhoneContent.bookingTitle} />
     </>
   );
 }
@@ -415,7 +412,7 @@ function Booking() {
       <p className="mt-4 rounded-2xl bg-mint p-3 text-sm text-brand-ink">
         {featurePhoneContent.cancellationPolicy}
       </p>
-      <Actions left="Sat, 10:30 AM" right="Continue" />
+      <Actions left={featurePhoneContent.selectedTime} right={featurePhoneContent.continueBooking} />
     </>
   );
 }
@@ -456,7 +453,7 @@ function AddEV() {
           </div>
         ))}
       </div>
-      <Actions left="Cancel" right="Proceed" />
+      <Actions left={featurePhoneContent.cancel} right={featurePhoneContent.proceed} />
     </>
   );
 }
@@ -478,7 +475,7 @@ function Activity() {
             <p className="mb-2 mt-5 text-sm text-muted">{name}</p>
             <div className="text-[36px]">
               {i ? (
-                "₹2,450"
+                featurePhoneContent.chargingCost
               ) : (
                 <>
                   {featurePhoneContent.energy} <small className="text-sm">{featurePhoneContent.energyUnit}</small>
@@ -542,41 +539,23 @@ const screens = {
 
 export default function FeaturePhone({ screen, active }: { screen: Screen; active?: boolean }) {
   return (
-    <div className="bc-phone-frame relative h-[483px] w-[229px] overflow-hidden rounded-[36px] border-[5px] border-foreground bg-background text-foreground shadow-[-10px_24px_50px_color-mix(in_srgb,_var(--color-foreground)_22%,_transparent)] ring-2 ring-line">
-      {/* Scale the entire 390 × 844 prototype together so each screen shares the same frame. */}
-      <div className="relative h-[844px] w-[390px] origin-top-left scale-[0.56]">
-        <div className="absolute inset-x-8 top-4 z-10 flex items-center gap-2 font-semibold">
-          <span className="mr-auto">{featurePhoneContent.clock}</span>
-          <Signal size={18} />
-          <Wifi size={18} />
-          <BatteryFull size={20} />
-        </div>
-        {CHARGING_FEATURES.map(({ screen: key }) => {
-          if (active !== undefined && key !== screen) return null;
-          const Content = screens[key];
-          return (
-            <div
-              key={key}
-              className={`absolute inset-0 overflow-hidden px-4 pt-[58px] motion-safe:transition-[opacity,scale] motion-safe:duration-300 ${key === screen && active !== false ? "opacity-100" : "scale-[0.98] opacity-0"}`}
-            >
-              <Content />
-              {(key === 6 || key === 17 || key === 61) && (
-                <div className="absolute inset-x-4 bottom-7 flex justify-between rounded-full bg-surface p-2.5 shadow-floating">
-                  {[MapPin, Route, ChartNoAxesColumn, UserRound].map((Icon, i) => (
-                    <span
-                      key={i}
-                      className={`grid size-[52px] place-items-center rounded-full ${[6, 17, 61][i] === key ? selected : "bg-mist"}`}
-                    >
-                      <Icon size={21} />
-                    </span>
-                  ))}
-                </div>
-              )}
-            </div>
-          );
-        })}
-        <div className="absolute inset-x-0 bottom-2 mx-auto h-[5px] w-[136px] rounded-full bg-foreground" />
-      </div>
-    </div>
+    <Phone
+      clock={featurePhoneContent.clock}
+      tabs={featurePhoneContent.tabs}
+      activeTab={active === false ? undefined : featurePhoneContent.activeTabs[screen]}
+    >
+      {CHARGING_FEATURES.map(({ screen: key }) => {
+        if (active !== undefined && key !== screen) return null;
+        const Content = screens[key];
+        return (
+          <div
+            key={key}
+            className={`absolute inset-0 overflow-hidden px-4 pt-[58px] motion-safe:transition-[opacity,scale] motion-safe:duration-300 ${key === screen && active !== false ? "opacity-100" : "scale-[0.98] opacity-0"}`}
+          >
+            <Content />
+          </div>
+        );
+      })}
+    </Phone>
   );
 }

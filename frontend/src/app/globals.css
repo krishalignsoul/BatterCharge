@@ -1852,6 +1852,43 @@ select.bc-form-control:valid ~ .bc-form-label {
   }
 }
 
+/* On large screens the scene sits behind the wordmark, so the whole footer fits below the header. */
+@media (width >= 64rem) {
+  .bc-drive-footer .bc-drive {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+  }
+
+  .bc-drive-footer .bc-drive-stage {
+    margin-top: 0;
+  }
+
+  .bc-drive-footer .bc-drive-wordmark {
+    position: relative;
+    z-index: 1;
+    margin-top: auto;
+    /* Sits lower on shorter screens, so the footer still fits. */
+    padding-block: 1rem clamp(10.8vw, 100svh - 13.5vw - 28.2rem, 14.9vw);
+  }
+
+  .bc-drive-footer .bc-drive-wordmark svg {
+    opacity: 0.55;
+    filter: brightness(0) invert(1);
+  }
+
+  .bc-drive-footer .bc-drive-car {
+    z-index: 2;
+  }
+}
+
+/* One screen tall, less the 4rem header and its border. */
+@media (width >= 64rem) and (min-aspect-ratio: 4 / 3) {
+  .bc-drive-footer {
+    min-height: calc(100svh - 4rem - 1px);
+  }
+}
+
 /* The road is shorter on phones, so the car needs less time to keep the same speed. */
 @media (width < 44rem) {
   .bc-drive-car {

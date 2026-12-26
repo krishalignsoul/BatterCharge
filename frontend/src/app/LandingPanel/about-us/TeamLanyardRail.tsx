@@ -68,6 +68,11 @@ const SWING_DAMP = 2.2;
 const LAG = 0.12;
 const REEL_K = 220;
 const REEL_ZETA = 0.5;
+const SLIDE_K = 130;
+// How fast a badge goes back to its place after it is dragged or pulled. Smaller is slower.
+const SLIDE_BACK_K = 10;
+const REEL_BACK_K = 26;
+const REEL_BACK_ZETA = 0.9;
 const REST_Y = [9, -10, 7, -8, 10, -7, 8, -9];
 const REST_Z = [-1.6, 1.2, -2, 1.5, -1, 1.8, -1.3, 2];
 const DROPS = [6, 20, 0, 13, 22, 4, 16, 9];
@@ -200,14 +205,14 @@ type Sim = {
   lift: number[]; vlift: number[]; tl: number[];
   pop: number[]; vpop: number[]; tp: number[];
   st: number[]; vst: number[];
-  drag: number; grab: number; pull: number; free: number; last: number; raf: number; carousel: boolean | null;
+  drag: number; grab: number; pull: number; pulled: number; free: number; last: number; raf: number; carousel: boolean | null;
 };
 
 function emptySim(): Sim {
   return {
     x: [], vx: [], px: [], tx: [], sw: [], vsw: [], beta: [], ry: [], vry: [], tr: [], rz: [], vrz: [], tz: [],
     lift: [], vlift: [], tl: [], pop: [], vpop: [], tp: [], st: [], vst: [],
-    drag: -1, grab: 0, pull: -1, free: 0, last: 0, raf: 0, carousel: null,
+    drag: -1, grab: 0, pull: -1, pulled: -1, free: 0, last: 0, raf: 0, carousel: null,
   };
 }
 
@@ -477,13 +482,14 @@ export default function TeamLanyardRail({
     // sub-steps of at most ~6 ms keep the springs accurate when frames arrive slowly (60 fps → 3)
     const sub = Math.max(3, Math.ceil(dt / 0.006));
     const h = dt / sub;
+    const slideK = carousel ? SLIDE_K : SLIDE_BACK_K;
     let busy = false;
     for (let k = 0; k < sub; k++) {
       for (let i = 0; i < n; i++) {
         const before = s.vx[i] ?? 0;
         if (i !== s.drag) {
           const restoring = now > s.free;
-          const ax = restoring ? -130 * ((s.x[i] ?? 0) - (s.tx[i] ?? 0)) - 2 * Math.sqrt(130) * 0.86 * before : -3.2 * before;
+          const ax = restoring ? -slideK * ((s.x[i] ?? 0) - (s.tx[i] ?? 0)) - 2 * Math.sqrt(slideK) * 0.86 * before : -3.2 * before;
           s.vx[i] = before + ax * h;
           s.x[i] = (s.x[i] ?? 0) + (s.vx[i] ?? 0) * h;
         }
@@ -536,7 +542,8 @@ export default function TeamLanyardRail({
         spring(s.lift, s.vlift, s.tl[i] ?? 0, i, 200, 0.75, h);
         spring(s.pop, s.vpop, s.tp[i] ?? 0, i, 160, 0.55, h);
         if (i !== s.pull) {
-          spring(s.st, s.vst, 0, i, REEL_K, REEL_ZETA, h);
+          if (i === s.pulled) spring(s.st, s.vst, 0, i, REEL_BACK_K, REEL_BACK_ZETA, h);
+          else spring(s.st, s.vst, 0, i, REEL_K, REEL_ZETA, h);
           s.st[i] = Math.max(-g.cordRest * 0.85, s.st[i] ?? 0);
         }
       }
@@ -582,6 +589,7 @@ export default function TeamLanyardRail({
     else {
       s.raf = 0;
       s.last = 0;
+      s.pulled = -1;
       for (let i = 0; i < n; i++) {
         if (now > s.free) { s.x[i] = s.tx[i] ?? 0; s.vx[i] = 0; s.px[i] = 0; }
         s.sw[i] = 0; s.vsw[i] = 0; s.beta[i] = 0; s.st[i] = 0; s.vst[i] = 0;
@@ -620,6 +628,7 @@ export default function TeamLanyardRail({
   const tug = React.useCallback((i: number, amount: number) => {
     const s = sim.current;
     if (live.current.reduced || i < 0 || i >= live.current.count) return;
+    if (i === s.pulled) s.pulled = -1;
     s.vst[i] = (s.vst[i] ?? 0) + amount;
     kick();
   }, [kick]);
@@ -842,6 +851,7 @@ export default function TeamLanyardRail({
     if (p.mode === "pull") {
       const i = s.pull;
       s.pull = -1;
+      s.pulled = i;
       if (L.reduced) { s.st[i] = 0; s.vst[i] = 0; s.sw[i] = 0; s.vsw[i] = 0; s.beta[i] = 0; paint(i); }
       else kick();
       return;

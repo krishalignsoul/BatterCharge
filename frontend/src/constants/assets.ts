@@ -10,6 +10,7 @@ export const ASSETS = {
     aboutGroup: "/LandingPanel/images/about-group.webp",
     aboutPartners: "/LandingPanel/images/about-partners.jpg",
     aboutRoad: "/LandingPanel/images/about-road.jpg",
+    appCar: "/LandingPanel/images/app-car.webp",
     batterchargeLogo: "/LandingPanel/images/logo icon 1.png",
     batterchargeWordmark: "/LandingPanel/images/battercharge-wordmark.png",
     footerWordmark: "/LandingPanel/images/battercharge-wordmark-3.png",

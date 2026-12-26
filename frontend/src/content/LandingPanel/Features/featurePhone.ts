@@ -1,3 +1,4 @@
+import { appPreviewContent } from "@/content/LandingPanel/Home/appPreview";
 import { tripPlannerContent } from "@/content/LandingPanel/FindNearby/tripPlanner";
 
 export const featurePhoneContent = {
@@ -23,6 +24,8 @@ export const featurePhoneContent = {
   vehicles: ["Tata Nexon EV", "MG ZS EV"],
   connectorType: "CCS2",
   addVehicle: "Add vehicle",
+  clearFilters: "Clear all",
+  applyFilters: "Apply Now",
   tripPlanner: tripPlannerContent.title,
   tripTabs: [tripPlannerContent.newTrip, tripPlannerContent.status],
   startingPoint: tripPlannerContent.start,
@@ -64,6 +67,7 @@ export const featurePhoneContent = {
   chargerFilters: ["All", "Available", "AC", "DC"],
   charger: "Charger 1",
   pricePerKwh: "₹14/kWh",
+  selectedCharger: "CCS2 · 30 kW",
   bookingTitle: "Book a slot",
   stationPrice: "HPCL · 1.8 km · ₹14/kWh",
   selectDate: "Select date",
@@ -71,6 +75,8 @@ export const featurePhoneContent = {
   days: ["Today", "Sat", "Sun", "Mon", "Tue"],
   availableTimes: "Available times",
   cancellationPolicy: "We hold your connector for 15 min after your slot starts. Free cancellation up to 15 min before.",
+  selectedTime: "Sat, 10:30 AM",
+  continueBooking: "Continue",
   addEv: "Add EV",
   addVehicleHelp: "Add your EV so we can show chargers that fit it.",
   registrationLabel: "Enter vehicle number",
@@ -83,12 +89,15 @@ export const featurePhoneContent = {
   models: [["Tata · Nexon EV", 465], ["Tata · Punch EV", 421], ["MG · ZS EV", 461], ["MG · Windsor EV", 332]],
   rangeLabel: "Range",
   distanceUnit: tripPlannerContent.distanceUnit,
+  cancel: "Cancel",
+  proceed: "Proceed",
   activity: "Activity",
   activityDetails: "Bookings, energy and spend",
   period: "This Month⌄",
   metrics: ["Energy", "Charging cost"],
   energy: "124",
   energyUnit: "kWh",
+  chargingCost: "₹2,450",
   activityTabs: ["Confirmed", "Cancelled", "History"],
   stations: ["Example Charging Station", "GreenVolt Supercharge Hub"],
   confirmed: "Confirmed",
@@ -98,5 +107,8 @@ export const featurePhoneContent = {
   reservation: [["20 kWh", "reserved"], ["₹360", "paid"], ["20 min", "estimated"]],
   directions: "Directions",
   viewDetails: "View Details ↗",
-  clock: "9:41",
+  clock: appPreviewContent.clock,
+  tabs: appPreviewContent.tabs,
+  // Screens that show the tab bar, by their number in featureList.ts.
+  activeTabs: { 6: "Home", 17: "Map", 61: "Stats" } as Partial<Record<number, string>>,
 } as const;

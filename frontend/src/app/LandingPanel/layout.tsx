@@ -8,7 +8,7 @@ export default function LandingLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <div className="relative flex min-h-screen flex-col has-[#nearby-map]:min-h-dvh has-[#nearby-map]:[&>footer]:hidden text-foreground">
+    <div className="relative flex min-h-screen flex-col has-[#nearby-map]:min-h-dvh has-[#nearby-map]:[&>footer]:hidden has-[#nearby-map]:[&>div:first-child]:h-16 text-foreground">
       <GridLines />
       <Header />
       <main className="relative z-10 flex-1">{children}</main>
